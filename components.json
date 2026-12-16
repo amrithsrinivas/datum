@@ -1,0 +1,211 @@
+{
+  "version": "1.0.0",
+  "units": {
+    "size": "logical px",
+    "motion": "ms",
+    "angle": "degrees clockwise from twelve",
+    "color": "sRGB #RRGGBB or #RRGGBBAA"
+  },
+  "key": {
+    "height": "size.key",
+    "compact": "size.compact",
+    "touchTarget": "size.touch",
+    "radius": "size.corner",
+    "inset": 1,
+    "lip": 2,
+    "focusWidth": 2,
+    "focusGap": 3,
+    "materials": {
+      "command": "bone",
+      "navigation": "metal",
+      "transport": "resin",
+      "primary": "signal",
+      "channelA": "marine",
+      "channelB": "rose"
+    },
+    "states": {
+      "rest": {
+        "travel": 0
+      },
+      "hover": {
+        "brightness": 1.07
+      },
+      "down": {
+        "travel": "size.travel",
+        "time": "motion.down"
+      },
+      "release": {
+        "travel": 0,
+        "time": "motion.up",
+        "curve": [
+          0.16,
+          0.9,
+          0.23,
+          1.22
+        ]
+      },
+      "latched": {
+        "travel": 1,
+        "face": "resin",
+        "glyph": "pilot"
+      },
+      "disabled": {
+        "opacity": 0.46,
+        "interactive": false
+      }
+    },
+    "activate": [
+      "release-inside",
+      "Enter",
+      "Space"
+    ],
+    "cancel": [
+      "release-outside",
+      "pointer-cancel",
+      "focus-loss"
+    ],
+    "faceRadius": 4,
+    "paddingX": 11,
+    "iconGap": 7
+  },
+  "dial": {
+    "side": 82,
+    "minAngle": -135,
+    "sweep": 270,
+    "dragSpan": 170,
+    "pointer": [
+      12,
+      25,
+      3
+    ],
+    "keys": [
+      "ArrowLeft",
+      "ArrowDown",
+      "ArrowUp",
+      "ArrowRight",
+      "Home",
+      "End"
+    ]
+  },
+  "fader": {
+    "rail": 6,
+    "thumb": [
+      20,
+      25
+    ],
+    "inset": 10,
+    "orientation": "horizontal",
+    "clamp": true
+  },
+  "switch": {
+    "width": 36,
+    "height": 20,
+    "thumb": 16,
+    "inset": 2,
+    "travel": 16,
+    "time": "motion.up"
+  },
+  "meter": {
+    "segments": 25,
+    "gap": 2,
+    "height": 10,
+    "lit": "pilot",
+    "surface": "glass"
+  },
+  "draft": {
+    "pitch": "size.mesh",
+    "majorEvery": 5,
+    "line": 1,
+    "origin": "center of a cell",
+    "emptyBrowser": true,
+    "loadedBrowser": false
+  },
+  "layout": {
+    "toolbar": 52,
+    "status": 30,
+    "inspector": "size.inspector",
+    "minWorkspaceFraction": 0.6,
+    "baseline": [
+      1280,
+      800
+    ],
+    "primaryPerGroup": 1,
+    "compactAt": 1040,
+    "stackAt": 760,
+    "groupGap": 16,
+    "keyGap": 4,
+    "inset": 16,
+    "row": 30,
+    "field": 32
+  },
+  "type": {
+    "body": [
+      "Inter",
+      450,
+      14,
+      20
+    ],
+    "action": [
+      "Inter",
+      560,
+      12,
+      16
+    ],
+    "group": [
+      "Inter",
+      640,
+      14,
+      20
+    ],
+    "legend": [
+      "IBM Plex Mono",
+      500,
+      11,
+      15
+    ],
+    "display": [
+      "IBM Plex Mono",
+      500,
+      38,
+      46
+    ],
+    "title": [
+      "Inter",
+      560,
+      24,
+      30
+    ]
+  },
+  "reducedMotion": {
+    "travel": 0,
+    "transition": 0,
+    "preserve": [
+      "shadow",
+      "text",
+      "latched",
+      "focus"
+    ]
+  },
+  "sound": {
+    "default": false,
+    "requiresUserGesture": true
+  },
+  "field": {
+    "radius": 4,
+    "paddingYX": [
+      5,
+      8
+    ],
+    "border": 1,
+    "font": 13
+  },
+  "glass": {
+    "radius": 7,
+    "border": 2,
+    "paddingYX": [
+      12,
+      14
+    ],
+    "dotPitch": 3
+  }
+}
