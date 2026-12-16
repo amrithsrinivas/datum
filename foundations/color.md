@@ -28,6 +28,6 @@ Measured contrast of solid colors, rounded to two decimals, before grain, gradie
 | Ink on paper | 12.97∶1 | 10.85∶1 |
 | Trace on draft | 6.56∶1 | 8.88∶1 |
 
-Aim for at least 4.5∶1 for small text and 3∶1 for essential non-text boundaries against adjacent surfaces. Check the final composite. Put an opaque local backing behind annotations that cross bright lines. Keep text off translucent seams. The orange key and its ink measure 5.83∶1. Offer a persistent manual theme choice. A host can use system appearance on first launch.
+Aim for at least 4.5∶1 for small text and 3∶1 for essential non-text boundaries against adjacent surfaces. Check the final composite. Put an opaque local backing behind annotations that cross bright lines. Keep text off translucent seams. The orange key and its ink measure 5.83∶1. Follow [the shared appearance policy](../tokens/environment.json). First launch uses Steel independently of system light or dark mode. Restore a valid per-user, per-app choice before rendering. Offer both finishes and persist only an explicit choice. Missing, invalid or inaccessible storage falls back to Steel. Keep the session usable if persistence fails.
 
 Treat color as information. Keep warning, price, syntax and chart scales under product roles. Provide symbols, units or labels alongside hue. Test custom series on both paper colors and against each other in monochrome. Preserve imported images and document colors unless the reader explicitly requests recoloring. Do not recolor embedded web pages.

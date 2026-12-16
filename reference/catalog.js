@@ -40,9 +40,13 @@ function show(){
 $('jump').onchange=e=>location.hash=e.target.value;
 window.onhashchange=show;
 show();
+function syncFinish(){
+  for(const name of ['aluminum','steel'])press($(name),DatumAppearance.current===name);
+}
+syncFinish();
 for(const id of ['aluminum','steel'])$(id).onclick=()=>{
-  document.body.dataset.theme=id;
-  for(const name of ['aluminum','steel'])press($(name),id===name);
+  DatumAppearance.choose(id);
+  syncFinish();
   status($(id).textContent+' finish');
 };
 let cycle=0;

@@ -6,6 +6,13 @@
 4. Repeat with sound off, reduced motion and high contrast. Verify contrast on rendered materials and test with a screen reader.
 5. Watch someone start, pause, adjust and resume without coaching. Record where they hesitate. If they press an inert surface, flatten it. If they overlook a command, improve its placement and label before increasing its size.
 
+## Appearance checks
+
+- Launch with no preference and the device in light mode. Expect Steel before content appears and no preference written.
+- Select Aluminum, close and reopen. Expect Aluminum. Repeat for Steel. Switching the device appearance must leave the selected finish unchanged.
+- Simulate an invalid preference and a denied read. Expect Steel. Deny writes and confirm that switching still works during the session.
+- Verify that reset, navigation, exports and temporary preview overrides leave the saved choice untouched.
+
 ## Acceptance checklist
 
 - Capture identical initial and edited states in both finishes at 1280 × 800 and 960 × 720, plus 390 × 844 for phone layouts. Check 200% text scale, scroll, clipping, overlays and long data.

@@ -1,6 +1,6 @@
 # Token guide
 
-The quickest integration is [resolved.json](resolved.json). Read the version, choose aluminum or steel, then bind to that subtree. Both contain the same paths. No resolver or build step is required.
+The quickest integration is [resolved.json](resolved.json). Read the version and top-level appearance first. Restore a valid saved finish or use appearance.default (steel), then bind to that subtree. The source of this policy is [environment.json](environment.json). followSystem is false. Both allowSwitching and persistPreference are true. Each application owns its preference storage. Save on explicit selection only. The names are lowercase and case-sensitive. Both contain the same paths. No resolver or build step is required.
 
 | Lookup within the finish | Value and use |
 | --- | --- |

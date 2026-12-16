@@ -1,4 +1,4 @@
-# Datum 2.0.0 · Complete design guide
+# Datum 2.1.0 · Complete design guide
 
 Generated from the repository. Use the linked files for visual comparison.
 
@@ -28,6 +28,15 @@ Start with [DESIGN](DESIGN.md) and [workspace selection](layout/workspaces.md). 
 
 Use the resolved numerical values to settle approximation. Respect system-owned controls and user accessibility requirements. If images cannot be viewed, use the numerical recipes and report the unverified visual comparison. Do not load the entire consolidated guide in addition to the same modules.
 
+## Required appearance policy
+
+All applications, starters and entry points must use [environment.appearance](tokens/environment.json). The resolved export exposes it as top-level appearance before either finish is selected.
+
+1. Before the first visible frame read the current user's app-specific preference. Restore an explicit `steel` or `aluminum` choice, including choices saved by prior versions. If absent, corrupt or unreadable, use appearance.default, currently **Steel**. Ignore system light/dark mode. Continue honoring accessibility settings.
+2. Offer both finishes in an accessible settings or theme control. Apply a choice immediately across all surfaces without resetting navigation, focus or edits. Save the explicit choice to durable app preferences. If saving fails, keep the selection active in memory.
+3. Never write the default during startup, reset the finish with a document or overwrite preferences during a preview, test or one-off launch override. Do not derive the default from palette order or a toolkit's initial state.
+4. Verify fresh start with the OS set to light, Aluminum after relaunch, Steel after switching back, and invalid or unavailable storage. Confirm no flash of the wrong finish.
+
 ## 3 · Implement once and reuse
 
 - Map the selected finish into a central host theme. Bind shared values by semantic role, with product data roles in the host's own namespace. Load local assets and ship the applicable font notices. Draw native layers or use the optional skin atlas. Never place a screenshot behind clickable regions.
@@ -51,7 +60,7 @@ Run the host's checks, render both finishes in equivalent states and compare ind
 ## Required across products
 
 1. Build from one continuous matte chassis with a broad upper-left light. Reserve raised relief for movable controls. Keep content quiet and untextured. Use the exact [materials](foundations/materials.md), [type](foundations/typography.md) and [paint order](PAINT.md).
-2. Use semantic roles. Aluminum and Steel change surface colors while preserving control finish, value, selection, layout and focus. Signal marks at most one primary next action in the active decision. A pilot reports a labeled state.
+2. Start in Steel unless a valid saved choice exists. Follow [the appearance policy](tokens/environment.json) before first paint. Remember explicit choices across launches. Use semantic roles. Aluminum and Steel change surface colors while preserving control finish, value, selection, layout and focus. Signal marks at most one primary next action in the active decision. A pilot reports a labeled state.
 3. A raised key sits inside a fixed socket. The face and legend move together. A drag updates its control, printed reading and actual result in the same frame. Support keyboard operation and an exact alternative to continuous gestures.
 4. Keep every action reversible where feasible. Preserve work through errors, theme switches, resizing and cancellation. Never use ambient motion, simulated progress, sound or color as the only feedback.
 5. Preserve platform accessibility, text editing, navigation and system-owned dialogs. Keep controls usable in high contrast and reduced motion. Honor user preferences ahead of decorative fidelity.
@@ -114,7 +123,7 @@ Measured contrast of solid colors, rounded to two decimals, before grain, gradie
 | Ink on paper | 12.97∶1 | 10.85∶1 |
 | Trace on draft | 6.56∶1 | 8.88∶1 |
 
-Aim for at least 4.5∶1 for small text and 3∶1 for essential non-text boundaries against adjacent surfaces. Check the final composite. Put an opaque local backing behind annotations that cross bright lines. Keep text off translucent seams. The orange key and its ink measure 5.83∶1. Offer a persistent manual theme choice. A host can use system appearance on first launch.
+Aim for at least 4.5∶1 for small text and 3∶1 for essential non-text boundaries against adjacent surfaces. Check the final composite. Put an opaque local backing behind annotations that cross bright lines. Keep text off translucent seams. The orange key and its ink measure 5.83∶1. Follow [the shared appearance policy](tokens/environment.json). First launch uses Steel independently of system light or dark mode. Restore a valid per-user, per-app choice before rendering. Offer both finishes and persist only an explicit choice. Missing, invalid or inaccessible storage falls back to Steel. Keep the session usable if persistence fails.
 
 Treat color as information. Keep warning, price, syntax and chart scales under product roles. Provide symbols, units or labels alongside hue. Test custom series on both paper colors and against each other in monochrome. Preserve imported images and document colors unless the reader explicitly requests recoloring. Do not recolor embedded web pages.
 
@@ -738,6 +747,13 @@ Follow [workspace math](layout/workspaces.md). The 2D CSS grid in the catalog de
 4. Repeat with sound off, reduced motion and high contrast. Verify contrast on rendered materials and test with a screen reader.
 5. Watch someone start, pause, adjust and resume without coaching. Record where they hesitate. If they press an inert surface, flatten it. If they overlook a command, improve its placement and label before increasing its size.
 
+## Appearance checks
+
+- Launch with no preference and the device in light mode. Expect Steel before content appears and no preference written.
+- Select Aluminum, close and reopen. Expect Aluminum. Repeat for Steel. Switching the device appearance must leave the selected finish unchanged.
+- Simulate an invalid preference and a denied read. Expect Steel. Deny writes and confirm that switching still works during the session.
+- Verify that reset, navigation, exports and temporary preview overrides leave the saved choice untouched.
+
 ## Acceptance checklist
 
 - Capture identical initial and edited states in both finishes at 1280 × 800 and 960 × 720, plus 390 × 844 for phone layouts. Check 200% text scale, scroll, clipping, overlays and long data.
@@ -813,7 +829,7 @@ Use [bounds.json](reference/bounds.json) for identical crops in either finish. E
 
 # Token guide
 
-The quickest integration is [resolved.json](tokens/resolved.json). Read the version, choose aluminum or steel, then bind to that subtree. Both contain the same paths. No resolver or build step is required.
+The quickest integration is [resolved.json](tokens/resolved.json). Read the version and top-level appearance first. Restore a valid saved finish or use appearance.default (steel), then bind to that subtree. The source of this policy is [environment.json](tokens/environment.json). followSystem is false. Both allowSwitching and persistPreference are true. Each application owns its preference storage. Save on explicit selection only. The names are lowercase and case-sensitive. Both contain the same paths. No resolver or build step is required.
 
 | Lookup within the finish | Value and use |
 | --- | --- |
@@ -1688,6 +1704,12 @@ Each block below is one file. Resolve references according to the token guide.
 
 ```json
 {
+  "appearance": {
+    "default": "steel",
+    "followSystem": false,
+    "persistPreference": true,
+    "allowSwitching": true
+  },
   "profiles": {
     "compact": {
       "key": "{primitives.size.compact}",

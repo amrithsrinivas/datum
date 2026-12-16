@@ -5,14 +5,15 @@
 <title>Datum · Component library</title>
 <link rel="stylesheet" href="css/datum.css">
 <link rel="stylesheet" href="catalog.css">
-<body class="dt" data-theme="aluminum">
+<body class="dt">
+<script src="appearance.js" data-preference="datum-catalog-theme"></script>
 <header class="plate line">
-  <div class="brand line"><i aria-hidden="true"></i>Datum <small class="mono">2.0</small></div>
+  <div class="brand line"><i aria-hidden="true"></i>Datum <small class="mono">2.1</small></div>
   <div class="subtitle">Component library</div>
   <label class="switch push"><input type="checkbox" id="sound">Sound</label>
   <div class="slot" id="themes" aria-label="Finish" role="group">
-    <button class="key metal compact" aria-pressed="true" id="aluminum"><span><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg>Aluminum</span></button>
-    <button class="key metal compact" aria-pressed="false" id="steel"><span><svg class="ico" viewBox="0 0 24 24"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"/></svg>Steel</span></button>
+    <button class="key metal compact" id="aluminum"><span><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg>Aluminum</span></button>
+    <button class="key metal compact" id="steel"><span><svg class="ico" viewBox="0 0 24 24"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"/></svg>Steel</span></button>
   </div>
 </header>
 <div id="shell">
@@ -137,7 +138,7 @@
 </section>
 </main>
 </div>
-<footer class="plate line mono"><i class="led ok"></i><span id="status" role="status">Ready</span><span class="push">Datum &nbsp; / &nbsp; 2.0.0</span></footer>
+<footer class="plate line mono"><i class="led ok"></i><span id="status" role="status">Ready</span><span class="push">Datum &nbsp; / &nbsp; 2.1.0</span></footer>
 <dialog class="dialog deck" aria-labelledby="dialogTitle" id="dialog"><h2 id="dialogTitle" class="plate">Apply changes?</h2><p id="description">This affects only the local example.</p><form method="dialog" class="line"><button class="key metal push" value="cancel" autofocus><span>Cancel</span></button><button class="key signal" value="ok"><span id="confirmText">Apply</span></button></form></dialog>
 <script src="datum.js"></script><script src="catalog.js"></script>
 </body></html>

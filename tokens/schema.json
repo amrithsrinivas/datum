@@ -2868,7 +2868,8 @@
         "reducedMotion",
         "highContrast",
         "icon",
-        "densityUnit"
+        "densityUnit",
+        "appearance"
       ],
       "additionalProperties": false,
       "properties": {
@@ -2997,6 +2998,36 @@
         "densityUnit": {
           "type": "string",
           "minLength": 1
+        },
+        "appearance": {
+          "type": "object",
+          "required": [
+            "default",
+            "followSystem",
+            "persistPreference",
+            "allowSwitching"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "default": {
+              "enum": [
+                "steel",
+                "aluminum"
+              ]
+            },
+            "followSystem": {
+              "type": "boolean",
+              "const": false
+            },
+            "persistPreference": {
+              "type": "boolean",
+              "const": true
+            },
+            "allowSwitching": {
+              "type": "boolean",
+              "const": true
+            }
+          }
         }
       }
     }

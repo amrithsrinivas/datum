@@ -1,5 +1,9 @@
 # Release history
 
+## 2.1.0
+
+Steel is the first-launch finish across Datum. The shared appearance policy is exported in [resolved tokens](tokens/resolved.json), the root token file and CSS. Existing valid choices survive updates. The reference catalog now remembers explicit selections. Hosts pinned to 2.0.0 should update their pin, bind their startup logic to appearance.default and retain existing saved values. The two palettes and control dimensions are unchanged.
+
 ## 2.0.0
 
 Datum becomes a standalone Git dependency. Adds layered design tokens, a theme-resolved export, component chapters, task-specific instructions, an offline reference catalog and a verification suite. Preserves the two original material sheets and the original base palette, sizes and timings.

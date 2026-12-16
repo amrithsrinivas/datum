@@ -1,4 +1,10 @@
 {
+  "appearance": {
+    "default": "steel",
+    "followSystem": false,
+    "persistPreference": true,
+    "allowSwitching": true
+  },
   "profiles": {
     "compact": {
       "key": "{primitives.size.compact}",

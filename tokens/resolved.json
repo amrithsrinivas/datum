@@ -1,5 +1,11 @@
 {
-  "version": "2.0.0",
+  "version": "2.1.0",
+  "appearance": {
+    "default": "steel",
+    "followSystem": false,
+    "persistPreference": true,
+    "allowSwitching": true
+  },
   "aluminum": {
     "primitives": {
       "colors": {
@@ -1188,6 +1194,12 @@
       }
     },
     "environment": {
+      "appearance": {
+        "default": "steel",
+        "followSystem": false,
+        "persistPreference": true,
+        "allowSwitching": true
+      },
       "profiles": {
         "compact": {
           "key": 28,
@@ -2433,6 +2445,12 @@
       }
     },
     "environment": {
+      "appearance": {
+        "default": "steel",
+        "followSystem": false,
+        "persistPreference": true,
+        "allowSwitching": true
+      },
       "profiles": {
         "compact": {
           "key": 28,

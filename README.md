@@ -8,6 +8,8 @@
 | --- | --- |
 | [![Light chassis and physical controls](reference/Aluminum.png)](reference/Aluminum.png) | [![Dark chassis and physical controls](reference/Steel.png)](reference/Steel.png) |
 
+**Steel is the first-launch finish.** Restore a saved Steel or Aluminum choice before the first visible frame and remember explicit changes per app and user. The [appearance token](tokens/environment.json) controls the fallback independently of system appearance.
+
 ## Quick start
 
 1. Check out Datum in your project, preferably at `DatumSpec/`. Choose one method below. The checkout is self-contained. No package install, application framework or running service is required.
@@ -21,9 +23,9 @@ From a Git project's root, set `DATUM_URL` to the repository's clone URL. A deve
 
 ```sh
 git submodule add "$DATUM_URL" DatumSpec
-git -C DatumSpec checkout v2.0.0
+git -C DatumSpec checkout v2.1.0
 git add .gitmodules DatumSpec
-git commit -m "Pin Datum 2.0.0"
+git commit -m "Pin Datum 2.1.0"
 ```
 
 For a trusted local repository only, Git may restrict file-based submodule transfers. In that case use the following in place of the first command. It changes the setting for that invocation only. Keep local absolute paths out of shared projects.
@@ -39,14 +41,14 @@ When joining an existing project with this dependency already declared, run `git
 For a non-Git project or a locally managed dependency, run the following from the project directory. A local filesystem path works directly as DATUM_URL. If the host is a Git repository and you choose this approach, ignore the nested checkout in the host and document its required version.
 
 ```sh
-git clone --branch v2.0.0 "$DATUM_URL" DatumSpec
+git clone --branch v2.1.0 "$DATUM_URL" DatumSpec
 ```
 
 ### Activate for coding agents
 
 Append this to the project's root AGENTS.md or equivalent. Adjust the relative path if you renamed the checkout.
 
-> This project uses Datum. Before designing, implementing or modifying any frontend, read DatumSpec/AGENTS.md and apply it across the host project. Preserve the project’s technology and architecture. Follow Datum’s materials, tokens, component definitions, interaction physics and layout principles. Verify the result in both finishes against the supplied visual references.
+> This project uses Datum. Before designing, implementing or modifying any frontend, read DatumSpec/AGENTS.md and apply it across the host project. Start in Steel unless a valid saved preference exists. Remember explicit finish changes. Preserve the project’s technology and architecture. Follow Datum’s materials, tokens, component definitions, interaction physics and layout principles. Verify the result in both finishes against the supplied visual references.
 
 ## Choose a reading path
 

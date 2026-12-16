@@ -23,6 +23,20 @@ class Release(unittest.TestCase):
                 self.assertEqual(original[key],resolved[mode]['primitives'][key])
         self.assertEqual(read('components.json')['key']['materials']['primary'],'signal')
 
+    def test_appearance(self):
+        policy=self.source['environment']['appearance']
+        self.assertEqual(policy,dict(default='steel',followSystem=False,persistPreference=True,allowSwitching=True))
+        self.assertEqual(read('tokens.json')['appearance'],policy)
+        resolved=read('tokens/resolved.json')
+        self.assertEqual(resolved['appearance'],policy)
+        for mode in MODES:
+            self.assertEqual(resolved[mode]['environment']['appearance'],policy)
+        alternate=copy.deepcopy(self.source)
+        alternate['environment']['appearance']['default']='aluminum'
+        css=compile_outputs(alternate)['reference/css/tokens.css']
+        self.assertIn('--dt-default-finish: aluminum;',css)
+        self.assertIn('.dt, .dt[data-theme="aluminum"]',css)
+
     def test_alias_errors(self):
         for bad in ['{semantic.primary}','{materials.keys.missing}']:
             s=copy.deepcopy(self.source)

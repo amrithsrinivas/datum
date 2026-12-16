@@ -733,6 +733,10 @@ components.visualization.lane,32,32
 components.system.emptyWidth,360,360
 components.system.stateGap,12,12
 components.system.placeholderHeight,12,12
+environment.appearance.default,steel,steel
+environment.appearance.followSystem,false,false
+environment.appearance.persistPreference,true,true
+environment.appearance.allowSwitching,true,true
 environment.profiles.compact.key,28,28
 environment.profiles.compact.row,28,28
 environment.profiles.compact.hit,28,28

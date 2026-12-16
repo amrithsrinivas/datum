@@ -4,11 +4,11 @@ Open [index.html](index.html) locally. Use the left navigation or narrow-screen 
 
 ## Optional CSS implementation
 
-Load css/datum.css. Preserve its sibling tokens.css and the relative paths to fonts and grain in assets. Add the class dt and data-theme="aluminum" or "steel" to an ancestor. Scope your own layout classes separately. The host supplies its content, state and accessible control names.
+Load css/datum.css. Preserve its sibling tokens.css and the relative paths to fonts and grain in assets. Add the class dt to an ancestor. The generated CSS defaults to Steel. Set data-theme to the restored finish before painting. For a body root with class dt, the optional appearance.js helper reads the generated default and restores a preference. Load it as the first child of body with a unique data-preference attribute, such as data-preference="my-app.theme". On a user command call DatumAppearance.choose with the lowercase finish name. In other hosts use the platform preference API. Scope your own layout classes separately. The host supplies its content, state and accessible control names.
 
 ```html
 <link rel="stylesheet" href="DatumSpec/reference/css/datum.css">
-<div class="dt" data-theme="steel">
+<div class="dt">
   <div class="deck panel">
     <button type="button" class="key signal"><span>Apply</span></button>
   </div>

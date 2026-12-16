@@ -103,6 +103,28 @@ async function matchedKeys(browser){
   }
   await p.close();
 }
+async function appearance(browser){
+  const p=await open(browser,1280,800,{colorScheme:'light'});
+  const key='datum-catalog-theme';
+  const check=async finish=>{
+    assert.equal(await p.getAttribute('body','data-theme'),finish);
+    assert.equal(await p.getAttribute('#'+finish,'aria-pressed'),'true');
+    assert.equal(await p.evaluate(()=>getComputedStyle(document.body).getPropertyValue('--dt-finish').trim()),finish);
+  };
+  await check('steel');
+  assert.equal(await p.evaluate(k=>localStorage.getItem(k),key),null);
+  for(const finish of ['aluminum','steel']){
+    await p.click('#'+finish);
+    await p.emulateMedia({colorScheme:finish==='steel'?'light':'dark'});
+    await p.reload();await check(finish);
+  }
+  await p.evaluate(k=>localStorage.setItem(k,'unknown'),key);
+  await p.reload();await check('steel');
+  await p.addInitScript(()=>Object.defineProperty(window,'localStorage',{get(){throw new Error('unavailable')}}));
+  await p.reload();await check('steel');
+  await p.click('#aluminum');await check('aluminum');
+  await p.close();
+}
 async function behavior(browser){
   const p=await open(browser,1280,800);
   const start=p.locator('#start'),box=await start.boundingBox();
@@ -124,7 +146,7 @@ async function behavior(browser){
   await show(p,'adjustment');
   await p.focus('#fader');await p.keyboard.press('Home');await p.keyboard.press('ArrowRight');
   assert.equal(await p.inputValue('#exact'),'1');
-  await p.click('#steel');assert.equal(await p.inputValue('#exact'),'1');
+  await p.click('#aluminum');assert.equal(await p.inputValue('#exact'),'1');
   const dial=await p.locator('.dial').boundingBox();
   await p.mouse.move(dial.x+40,dial.y+40);await p.mouse.down();await p.mouse.move(dial.x+40,dial.y-45);
   assert.equal(await p.inputValue('#exact'),'51');
@@ -152,6 +174,7 @@ async function behavior(browser){
 (async()=>{
  const browser=await chromium.launch({channel:process.env.CHROME_CHANNEL||'chrome'});
  try{
+   await appearance(browser);
    await behavior(browser);
    await matchedKeys(browser);
    for(const scale of [1,2]){

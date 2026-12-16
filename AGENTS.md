@@ -22,6 +22,15 @@ Start with [DESIGN](DESIGN.md) and [workspace selection](layout/workspaces.md). 
 
 Use the resolved numerical values to settle approximation. Respect system-owned controls and user accessibility requirements. If images cannot be viewed, use the numerical recipes and report the unverified visual comparison. Do not load the entire consolidated guide in addition to the same modules.
 
+## Required appearance policy
+
+All applications, starters and entry points must use [environment.appearance](tokens/environment.json). The resolved export exposes it as top-level appearance before either finish is selected.
+
+1. Before the first visible frame read the current user's app-specific preference. Restore an explicit `steel` or `aluminum` choice, including choices saved by prior versions. If absent, corrupt or unreadable, use appearance.default, currently **Steel**. Ignore system light/dark mode. Continue honoring accessibility settings.
+2. Offer both finishes in an accessible settings or theme control. Apply a choice immediately across all surfaces without resetting navigation, focus or edits. Save the explicit choice to durable app preferences. If saving fails, keep the selection active in memory.
+3. Never write the default during startup, reset the finish with a document or overwrite preferences during a preview, test or one-off launch override. Do not derive the default from palette order or a toolkit's initial state.
+4. Verify fresh start with the OS set to light, Aluminum after relaunch, Steel after switching back, and invalid or unavailable storage. Confirm no flash of the wrong finish.
+
 ## 3 · Implement once and reuse
 
 - Map the selected finish into a central host theme. Bind shared values by semantic role, with product data roles in the host's own namespace. Load local assets and ship the applicable font notices. Draw native layers or use the optional skin atlas. Never place a screenshot behind clickable regions.
