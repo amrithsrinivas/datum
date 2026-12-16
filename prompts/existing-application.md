@@ -1,0 +1,3 @@
+# Restyle an existing application
+
+> Read DatumSpec/AGENTS.md and follow its linked guidance for this task. Use the project’s own technology and conventions. Restyle [scope] in the current application. Inventory its routes, inputs, state, shortcuts and tests. Preserve existing functionality. Centralize shared materials and controls in the host theme. Migrate the highest-use path and then every remaining surface in scope, including menus, dialogs, loading and recovery. Compare equivalent before and after states, fix regressions and report any uncovered screens. Check both finishes at the same content state. Test keyboard and pointer or touch, narrow layouts and reduced motion. Identify missing evidence explicitly.

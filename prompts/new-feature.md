@@ -1,0 +1,3 @@
+# Add a workflow
+
+> Read DatumSpec/AGENTS.md and follow its linked guidance for this task. Use the project’s own technology and conventions. Add [feature and acceptance criteria] to [existing screen]. Reuse existing Datum primitives. Place controls beside the object they affect. Keep the interaction reversible where possible. Account for loading, empty content, failure, and exact adjustment as relevant. Ensure other workflows, edits, theme and selection survive. Verify the acceptance criteria and report what changed. Check both finishes at the same content state. Test keyboard and pointer or touch, narrow layouts and reduced motion. Identify missing evidence explicitly.

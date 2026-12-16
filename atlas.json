@@ -1,19 +1,72 @@
 {
-  "texture":"assets/skins.png",
-  "scale":2,
-  "space":"sRGB",
-  "alpha":"straight",
-  "columns":6,
-  "cellLogical":[160,110],
-  "origin":"upper-left",
-  "key":{
-    "states":["rest","down"],
-    "baseIndex":{"bone":0,"resin":2,"signal":4,"metal":6,"marine":8,"rose":10,"latched":12,"graphite":14},
-    "sourceFace":[112,40],
-    "sliceInset":8,
-    "shadowOutsetLTRB":[9,8,9,13]
+  "texture": "assets/skins/skins.png",
+  "scale": 2,
+  "space": "sRGB",
+  "alpha": "straight",
+  "columns": 6,
+  "cellLogical": [
+    160,
+    110
+  ],
+  "origin": "upper-left",
+  "key": {
+    "states": [
+      "rest",
+      "down"
+    ],
+    "baseIndex": {
+      "bone": 0,
+      "resin": 2,
+      "signal": 4,
+      "metal": 6,
+      "marine": 8,
+      "rose": 10,
+      "latched": 12,
+      "graphite": 14
+    },
+    "sourceFace": [
+      112,
+      40
+    ],
+    "sliceInset": 8,
+    "shadowOutsetLTRB": [
+      9,
+      8,
+      9,
+      13
+    ]
   },
-  "dial":{"index":16,"source":[92,92],"outset":5,"pointerIncluded":false},
-  "glass":{"index":17,"sourceFace":[112,52],"sliceInset":8,"shadowOutsetLTRB":[9,8,9,13]},
-  "icons":{"first":18,"order":"assets/icons.json","source":[32,32],"defaultSize":17,"tint":"current foreground"}
+  "dial": {
+    "index": 16,
+    "source": [
+      92,
+      92
+    ],
+    "outset": 5,
+    "pointerIncluded": false
+  },
+  "glass": {
+    "index": 17,
+    "sourceFace": [
+      112,
+      52
+    ],
+    "sliceInset": 8,
+    "shadowOutsetLTRB": [
+      9,
+      8,
+      9,
+      13
+    ]
+  },
+  "icons": {
+    "first": 18,
+    "order": "assets/icons/order.json",
+    "source": [
+      32,
+      32
+    ],
+    "defaultSize": 17,
+    "tint": "current foreground"
+  }
 }

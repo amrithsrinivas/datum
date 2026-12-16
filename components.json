@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0",
+  "version": "2.0.0",
   "units": {
     "size": "logical px",
     "motion": "ms",
@@ -7,10 +7,10 @@
     "color": "sRGB #RRGGBB or #RRGGBBAA"
   },
   "key": {
-    "height": "size.key",
-    "compact": "size.compact",
-    "touchTarget": "size.touch",
-    "radius": "size.corner",
+    "height": 32,
+    "compact": 28,
+    "touchTarget": 44,
+    "radius": 5,
     "inset": 1,
     "lip": 2,
     "focusWidth": 2,
@@ -31,12 +31,12 @@
         "brightness": 1.07
       },
       "down": {
-        "travel": "size.travel",
-        "time": "motion.down"
+        "travel": 2,
+        "time": 45
       },
       "release": {
         "travel": 0,
-        "time": "motion.up",
+        "time": 125,
         "curve": [
           0.16,
           0.9,
@@ -46,8 +46,8 @@
       },
       "latched": {
         "travel": 1,
-        "face": "resin",
-        "glyph": "pilot"
+        "face": "#323337",
+        "glyph": "#ff7c35"
       },
       "disabled": {
         "opacity": 0.46,
@@ -103,27 +103,34 @@
     "thumb": 16,
     "inset": 2,
     "travel": 16,
-    "time": "motion.up"
+    "time": 125
   },
   "meter": {
     "segments": 25,
     "gap": 2,
     "height": 10,
-    "lit": "pilot",
-    "surface": "glass"
+    "lit": "#ff7c35",
+    "surface": "#16191d"
   },
   "draft": {
-    "pitch": "size.mesh",
+    "pitch": 20,
     "majorEvery": 5,
     "line": 1,
     "origin": "center of a cell",
-    "emptyBrowser": true,
-    "loadedBrowser": false
+    "scope": "empty",
+    "worldSteps": [
+      1,
+      2,
+      5
+    ],
+    "fadeAtPixels": 3,
+    "hideAtPixels": 1,
+    "exampleMillimeters": 10
   },
   "layout": {
     "toolbar": 52,
     "status": 30,
-    "inspector": "size.inspector",
+    "inspector": 268,
     "minWorkspaceFraction": 0.6,
     "baseline": [
       1280,
@@ -136,7 +143,8 @@
     "keyGap": 4,
     "inset": 16,
     "row": 30,
-    "field": 32
+    "field": 32,
+    "scope": "desktop-editor"
   },
   "type": {
     "body": [
@@ -197,7 +205,8 @@
       8
     ],
     "border": 1,
-    "font": 13
+    "font": 13,
+    "background": "#e7e8e6"
   },
   "glass": {
     "radius": 7,
@@ -207,5 +216,69 @@
       14
     ],
     "dotPitch": 3
+  },
+  "selection": {
+    "mark": 16,
+    "gap": 8,
+    "chip": 24,
+    "selected": "#005bbc"
+  },
+  "navigation": {
+    "row": 32,
+    "rail": 216,
+    "tab": 32,
+    "underline": 2,
+    "indent": 16
+  },
+  "data": {
+    "row": 30,
+    "cellPad": 8,
+    "header": 32,
+    "bar": 2
+  },
+  "feedback": {
+    "badge": 20,
+    "lamp": 8,
+    "noticePad": 12,
+    "noticeGap": 8
+  },
+  "overlay": {
+    "dialogMax": 480,
+    "menuPad": 4,
+    "radius": 4,
+    "scrim": "#00000042",
+    "shadow": [
+      2,
+      8,
+      20,
+      "#00000047"
+    ],
+    "tooltipPad": [
+      5,
+      8
+    ]
+  },
+  "organization": {
+    "seam": 1,
+    "splitHit": 12,
+    "grip": 4,
+    "scrollbar": 8
+  },
+  "content": {
+    "proseCh": 68,
+    "formMax": 560,
+    "blockGap": 16,
+    "codeSize": 13
+  },
+  "visualization": {
+    "trace": 2,
+    "nodeWidth": 160,
+    "port": 8,
+    "lane": 32
+  },
+  "system": {
+    "emptyWidth": 360,
+    "stateGap": 12,
+    "placeholderHeight": 12
   }
 }

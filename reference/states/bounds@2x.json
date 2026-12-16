@@ -1,0 +1,1464 @@
+{
+  "scale": 2,
+  "order": "left, top, width, height in logical pixels",
+  "sections": {
+    "actions": [
+      {
+        "name": "Command bank\n−+\n1 copy\nPrint",
+        "type": "panel",
+        "rect": [
+          0,
+          0,
+          892,
+          162.59375
+        ]
+      },
+      {
+        "name": "less",
+        "type": "key metal icon",
+        "rect": [
+          36,
+          70.75,
+          32,
+          32
+        ]
+      },
+      {
+        "name": "more",
+        "type": "key metal icon",
+        "rect": [
+          71,
+          70.75,
+          32,
+          32
+        ]
+      },
+      {
+        "name": "make",
+        "type": "key signal",
+        "rect": [
+          739.03125,
+          70.75,
+          83.96875,
+          32
+        ]
+      },
+      {
+        "name": "expand",
+        "type": "key metal icon",
+        "rect": [
+          827,
+          70.75,
+          32,
+          32
+        ]
+      },
+      {
+        "name": "DensityCompact28 pxStandard3",
+        "type": "panel",
+        "rect": [
+          0,
+          162.59375,
+          892,
+          168.59375
+        ]
+      },
+      {
+        "name": "Compact28 px",
+        "type": "spec",
+        "rect": [
+          33,
+          238.34375,
+          61.59375,
+          54.84375
+        ]
+      },
+      {
+        "name": "Compact",
+        "type": "key metal",
+        "rect": [
+          33,
+          238.34375,
+          61.59375,
+          28
+        ]
+      },
+      {
+        "name": "Standard32 px",
+        "type": "spec",
+        "rect": [
+          122.59375,
+          236.34375,
+          61.46875,
+          58.84375
+        ]
+      },
+      {
+        "name": "Standard",
+        "type": "key metal",
+        "rect": [
+          122.59375,
+          236.34375,
+          61.46875,
+          32
+        ]
+      },
+      {
+        "name": "Touch44 px",
+        "type": "spec",
+        "rect": [
+          212.0625,
+          230.34375,
+          45.203125,
+          70.84375
+        ]
+      },
+      {
+        "name": "Touch",
+        "type": "key metal",
+        "rect": [
+          212.0625,
+          230.34375,
+          45.203125,
+          44
+        ]
+      },
+      {
+        "name": "Unavailable and destructive ",
+        "type": "panel",
+        "rect": [
+          0,
+          331.1875,
+          892,
+          129.75
+        ]
+      },
+      {
+        "name": "undoPrint",
+        "type": "key",
+        "rect": [
+          33,
+          398.9375,
+          54.421875,
+          32
+        ]
+      },
+      {
+        "name": "clear",
+        "type": "key",
+        "rect": [
+          95.421875,
+          398.9375,
+          103.8125,
+          32
+        ]
+      }
+    ],
+    "selection": [
+      {
+        "name": "Include in export\nLabelsGuid",
+        "type": "panel",
+        "rect": [
+          0,
+          0,
+          892,
+          129.75
+        ]
+      },
+      {
+        "name": "",
+        "type": "",
+        "rect": [
+          33,
+          75.75,
+          16,
+          16
+        ]
+      },
+      {
+        "name": "",
+        "type": "",
+        "rect": [
+          105.453125,
+          75.75,
+          16,
+          16
+        ]
+      },
+      {
+        "name": "",
+        "type": "",
+        "rect": [
+          180.671875,
+          75.75,
+          16,
+          16
+        ]
+      },
+      {
+        "name": "chip",
+        "type": "chip push",
+        "rect": [
+          789.859375,
+          71.75,
+          69.140625,
+          24
+        ]
+      },
+      {
+        "name": "OrientationPortraitLandscape",
+        "type": "panel",
+        "rect": [
+          0,
+          129.75,
+          892,
+          129.75
+        ]
+      },
+      {
+        "name": "",
+        "type": "",
+        "rect": [
+          33,
+          205.5,
+          16,
+          16
+        ]
+      },
+      {
+        "name": "",
+        "type": "",
+        "rect": [
+          110.40625,
+          205.5,
+          16,
+          16
+        ]
+      },
+      {
+        "name": "Modes and independent settin",
+        "type": "panel",
+        "rect": [
+          0,
+          259.5,
+          892,
+          135.75
+        ]
+      },
+      {
+        "name": "Move",
+        "type": "key",
+        "rect": [
+          36,
+          330.25,
+          55.453125,
+          32
+        ]
+      },
+      {
+        "name": "Scale",
+        "type": "key",
+        "rect": [
+          94.453125,
+          330.25,
+          55.296875,
+          32
+        ]
+      },
+      {
+        "name": "",
+        "type": "",
+        "rect": [
+          739.078125,
+          336.25,
+          36,
+          20
+        ]
+      }
+    ],
+    "adjustment": [
+      {
+        "name": "Linked controls\nLevel65 %\n\n0",
+        "type": "panel",
+        "rect": [
+          0,
+          0,
+          892,
+          263.640625
+        ]
+      },
+      {
+        "name": "Level65 %",
+        "type": "display stretch",
+        "rect": [
+          33,
+          67.75,
+          364,
+          111.890625
+        ]
+      },
+      {
+        "name": "65 %",
+        "type": "readout",
+        "rect": [
+          49,
+          102.046875,
+          332,
+          45.59375
+        ]
+      },
+      {
+        "name": "meter",
+        "type": "meter",
+        "rect": [
+          49,
+          155.640625,
+          332,
+          10
+        ]
+      },
+      {
+        "name": "",
+        "type": "dial",
+        "rect": [
+          405,
+          82.6875,
+          82,
+          82
+        ]
+      },
+      {
+        "name": "fader",
+        "type": "slider",
+        "rect": [
+          495,
+          100.265625,
+          364,
+          32
+        ]
+      },
+      {
+        "name": "exact",
+        "type": "field",
+        "rect": [
+          112.328125,
+          201.640625,
+          57,
+          32
+        ]
+      },
+      {
+        "name": "subtract",
+        "type": "key metal icon",
+        "rect": [
+          791,
+          201.640625,
+          32,
+          32
+        ]
+      },
+      {
+        "name": "add",
+        "type": "key metal icon",
+        "rect": [
+          827,
+          201.640625,
+          32,
+          32
+        ]
+      },
+      {
+        "name": "IntervalStartEnd25–80",
+        "type": "panel",
+        "rect": [
+          0,
+          263.640625,
+          892,
+          150.046875
+        ]
+      },
+      {
+        "name": "low",
+        "type": "slider",
+        "rect": [
+          33,
+          351.6875,
+          388.5,
+          32
+        ]
+      },
+      {
+        "name": "high",
+        "type": "slider",
+        "rect": [
+          429.5,
+          351.6875,
+          388.5,
+          32
+        ]
+      }
+    ],
+    "inputs": [
+      {
+        "name": "Search and autocompleteMater",
+        "type": "panel",
+        "rect": [
+          0,
+          0,
+          892,
+          161.59375
+        ]
+      },
+      {
+        "name": "find",
+        "type": "field",
+        "rect": [
+          33,
+          91.59375,
+          826,
+          32
+        ]
+      },
+      {
+        "name": "ValidationPart nameWidth (mm",
+        "type": "panel",
+        "rect": [
+          0,
+          161.59375,
+          892,
+          180.4375
+        ]
+      },
+      {
+        "name": "",
+        "type": "field",
+        "rect": [
+          33,
+          253.1875,
+          409,
+          32
+        ]
+      },
+      {
+        "name": "width",
+        "type": "field",
+        "rect": [
+          450,
+          253.1875,
+          409,
+          32
+        ]
+      },
+      {
+        "name": "NotesLeave the outside edge ",
+        "type": "panel",
+        "rect": [
+          0,
+          342.03125,
+          892,
+          152.375
+        ]
+      },
+      {
+        "name": "Leave the outside edge unpai",
+        "type": "field",
+        "rect": [
+          33,
+          395.875,
+          826,
+          68.53125
+        ]
+      }
+    ],
+    "navigation": [
+      {
+        "name": "Breadcrumb and toolsLibrary ",
+        "type": "panel",
+        "rect": [
+          0,
+          0,
+          892,
+          149.75
+        ]
+      },
+      {
+        "name": "TabsFrontBackFront · Printed",
+        "type": "panel",
+        "rect": [
+          0,
+          149.75,
+          892,
+          183.046875
+        ]
+      },
+      {
+        "name": "tabs",
+        "type": "tabs",
+        "rect": [
+          33,
+          217.5,
+          826,
+          33
+        ]
+      },
+      {
+        "name": "layer",
+        "type": "paper panel",
+        "rect": [
+          33,
+          250.5,
+          826,
+          52.296875
+        ]
+      },
+      {
+        "name": "PaginationPrevious1 / 5Next",
+        "type": "panel",
+        "rect": [
+          0,
+          332.796875,
+          892,
+          129.75
+        ]
+      },
+      {
+        "name": "prev",
+        "type": "key metal",
+        "rect": [
+          33,
+          400.546875,
+          73.28125,
+          32
+        ]
+      },
+      {
+        "name": "next",
+        "type": "key metal",
+        "rect": [
+          155.28125,
+          400.546875,
+          50.59375,
+          32
+        ]
+      }
+    ],
+    "data": [
+      {
+        "name": "Inspection tablePartWidth ↑R",
+        "type": "panel",
+        "rect": [
+          0,
+          0,
+          892,
+          250.75
+        ]
+      },
+      {
+        "name": "PartWidth ↑ResultPin8.00 mmP",
+        "type": "table paper",
+        "rect": [
+          33,
+          67.75,
+          826,
+          153
+        ]
+      },
+      {
+        "name": "",
+        "type": "undefined",
+        "rect": [
+          41,
+          107.25,
+          16,
+          16
+        ]
+      },
+      {
+        "name": "",
+        "type": "undefined",
+        "rect": [
+          41,
+          137.25,
+          16,
+          16
+        ]
+      },
+      {
+        "name": "",
+        "type": "undefined",
+        "rect": [
+          41,
+          167.25,
+          16,
+          16
+        ]
+      },
+      {
+        "name": "",
+        "type": "undefined",
+        "rect": [
+          41,
+          197.25,
+          16,
+          16
+        ]
+      },
+      {
+        "name": "Tree and inspectorAssemblyPi",
+        "type": "panel",
+        "rect": [
+          0,
+          250.75,
+          892,
+          281.96875
+        ]
+      },
+      {
+        "name": "AssemblyPinCollarGuideBody",
+        "type": "tree paper",
+        "rect": [
+          33,
+          318.5,
+          826,
+          157.375
+        ]
+      }
+    ],
+    "feedback": [
+      {
+        "name": "ProgressFiles checked13 / 25",
+        "type": "panel",
+        "rect": [
+          0,
+          0,
+          892,
+          213.34375
+        ]
+      },
+      {
+        "name": "Files checked13 / 25",
+        "type": "display",
+        "rect": [
+          33,
+          67.75,
+          826,
+          83.59375
+        ]
+      },
+      {
+        "name": "13 / 25",
+        "type": "push readout",
+        "rect": [
+          696.6875,
+          81.75,
+          146.3125,
+          45.59375
+        ]
+      },
+      {
+        "name": "bar",
+        "type": "meter",
+        "rect": [
+          49,
+          127.34375,
+          794,
+          10
+        ]
+      },
+      {
+        "name": "progress",
+        "type": "slider",
+        "rect": [
+          33,
+          151.34375,
+          826,
+          32
+        ]
+      },
+      {
+        "name": "Notifications2Changes saved✓",
+        "type": "panel",
+        "rect": [
+          0,
+          213.34375,
+          892,
+          206.046875
+        ]
+      },
+      {
+        "name": "2Changes saved✓ Current",
+        "type": "notice",
+        "rect": [
+          33,
+          281.09375,
+          826,
+          44.296875
+        ]
+      },
+      {
+        "name": "2",
+        "type": "badge",
+        "rect": [
+          47,
+          293.234375,
+          20.609375,
+          20
+        ]
+      },
+      {
+        "name": "Sync paused. Local copy reta",
+        "type": "notice alert",
+        "rect": [
+          33,
+          337.390625,
+          826,
+          52
+        ]
+      },
+      {
+        "name": "retry",
+        "type": "key compact push",
+        "rect": [
+          284.375,
+          349.390625,
+          54.203125,
+          28
+        ]
+      }
+    ],
+    "overlays": [
+      {
+        "name": "Decisions and contextual hel",
+        "type": "panel",
+        "rect": [
+          0,
+          0,
+          892,
+          156.59375
+        ]
+      },
+      {
+        "name": "launch",
+        "type": "key",
+        "rect": [
+          33,
+          67.75,
+          92.09375,
+          32
+        ]
+      },
+      {
+        "name": "Popover",
+        "type": "key metal",
+        "rect": [
+          133.09375,
+          67.75,
+          71.171875,
+          32
+        ]
+      },
+      {
+        "name": "hint",
+        "type": "key metal",
+        "rect": [
+          212.265625,
+          67.75,
+          65.984375,
+          32
+        ]
+      },
+      {
+        "name": "Menu and drawerShow detailsH",
+        "type": "panel",
+        "rect": [
+          0,
+          156.59375,
+          892,
+          176.890625
+        ]
+      },
+      {
+        "name": "Show detailsHide details",
+        "type": "menu stretch",
+        "rect": [
+          33,
+          226.90625,
+          398,
+          74
+        ]
+      },
+      {
+        "name": "sheet",
+        "type": "sheet plate stretch",
+        "rect": [
+          439,
+          224.34375,
+          420,
+          79.140625
+        ]
+      }
+    ],
+    "organization": [
+      {
+        "name": "Adjustable splitSourceResult",
+        "type": "panel",
+        "rect": [
+          0,
+          0,
+          892,
+          251.75
+        ]
+      },
+      {
+        "name": "Source",
+        "type": "paper panel",
+        "rect": [
+          33,
+          67.75,
+          407,
+          112
+        ]
+      },
+      {
+        "name": "sep",
+        "type": "splitter",
+        "rect": [
+          440,
+          67.75,
+          12,
+          112
+        ]
+      },
+      {
+        "name": "Result",
+        "type": "paper panel",
+        "rect": [
+          452,
+          67.75,
+          407,
+          112
+        ]
+      },
+      {
+        "name": "smaller",
+        "type": "key metal compact",
+        "rect": [
+          33,
+          193.75,
+          77.046875,
+          28
+        ]
+      },
+      {
+        "name": "bigger",
+        "type": "key metal compact",
+        "rect": [
+          118.046875,
+          193.75,
+          57.90625,
+          28
+        ]
+      },
+      {
+        "name": "Disclosure and scrollingOutp",
+        "type": "panel",
+        "rect": [
+          0,
+          251.75,
+          892,
+          229.75
+        ]
+      },
+      {
+        "name": "channels",
+        "type": "paper scroll",
+        "rect": [
+          33,
+          351.5,
+          826,
+          100
+        ]
+      }
+    ],
+    "content": [
+      {
+        "name": "Field notes   /   03Reading ",
+        "type": "panel paper",
+        "rect": [
+          0,
+          0,
+          892,
+          160.1875
+        ]
+      },
+      {
+        "name": "Media and codegain = clamp(i",
+        "type": "panel",
+        "rect": [
+          0,
+          160.1875,
+          892,
+          261.75
+        ]
+      },
+      {
+        "name": "",
+        "type": "media panel",
+        "rect": [
+          33,
+          227.9375,
+          826,
+          86
+        ]
+      },
+      {
+        "name": "gain = clamp(input, 0, 1)",
+        "type": "code paper panel",
+        "rect": [
+          33,
+          326.9375,
+          826,
+          52
+        ]
+      },
+      {
+        "name": "Rae 09:41Keep both takes?Ale",
+        "type": "panel paper thread",
+        "rect": [
+          0,
+          421.9375,
+          892,
+          157.1875
+        ]
+      }
+    ],
+    "visualization": [
+      {
+        "name": "Trace and timeline\n10000 s4 ",
+        "type": "panel",
+        "rect": [
+          0,
+          0,
+          892,
+          318.3125
+        ]
+      },
+      {
+        "name": "scrub",
+        "type": "slider stretch",
+        "rect": [
+          33,
+          255.3125,
+          758.59375,
+          32
+        ]
+      },
+      {
+        "name": "Node canvasInput  Output",
+        "type": "panel",
+        "rect": [
+          0,
+          318.3125,
+          892,
+          166.046875
+        ]
+      },
+      {
+        "name": "Input  Output",
+        "type": "draft line panel",
+        "rect": [
+          33,
+          386.0625,
+          826,
+          68.296875
+        ]
+      },
+      {
+        "name": "Input",
+        "type": "node",
+        "rect": [
+          49,
+          402.0625,
+          160,
+          36.296875
+        ]
+      },
+      {
+        "name": "Output",
+        "type": "node",
+        "rect": [
+          683,
+          402.0625,
+          160,
+          36.296875
+        ]
+      }
+    ],
+    "system-states": [
+      {
+        "name": "Workspace transitionsEmptyLo",
+        "type": "panel",
+        "rect": [
+          0,
+          0,
+          892,
+          125.75
+        ]
+      },
+      {
+        "name": "Empty",
+        "type": "key compact",
+        "rect": [
+          33,
+          67.75,
+          60.296875,
+          28
+        ]
+      },
+      {
+        "name": "Loading",
+        "type": "key compact",
+        "rect": [
+          101.296875,
+          67.75,
+          69.53125,
+          28
+        ]
+      },
+      {
+        "name": "Error",
+        "type": "key compact",
+        "rect": [
+          178.828125,
+          67.75,
+          51.96875,
+          28
+        ]
+      },
+      {
+        "name": "Offline",
+        "type": "key compact",
+        "rect": [
+          238.796875,
+          67.75,
+          61.6875,
+          28
+        ]
+      },
+      {
+        "name": "Onboarding",
+        "type": "key compact",
+        "rect": [
+          308.484375,
+          67.75,
+          90.828125,
+          28
+        ]
+      },
+      {
+        "name": "Recovery",
+        "type": "key compact",
+        "rect": [
+          407.3125,
+          67.75,
+          77.53125,
+          28
+        ]
+      },
+      {
+        "name": "Ready",
+        "type": "key compact",
+        "rect": [
+          492.84375,
+          67.75,
+          59.65625,
+          28
+        ]
+      },
+      {
+        "name": "sampleState",
+        "type": "panel draft",
+        "rect": [
+          0,
+          125.75,
+          892,
+          270
+        ]
+      },
+      {
+        "name": "empty",
+        "type": "empty",
+        "rect": [
+          317.078125,
+          212.453125,
+          257.828125,
+          96.59375
+        ]
+      },
+      {
+        "name": "Create drawing",
+        "type": "key signal",
+        "rect": [
+          390.625,
+          277.046875,
+          110.734375,
+          32
+        ]
+      }
+    ],
+    "bench": [
+      {
+        "name": "Fig. 01   /   Key assembly\n ",
+        "type": "draft drawing",
+        "rect": [
+          0,
+          0,
+          892,
+          322.390625
+        ]
+      },
+      {
+        "name": "test",
+        "type": "panel line",
+        "rect": [
+          0,
+          322.390625,
+          892,
+          75
+        ]
+      },
+      {
+        "name": "Cycles 000",
+        "type": "display",
+        "rect": [
+          551.1875,
+          338.390625,
+          127.890625,
+          43
+        ]
+      },
+      {
+        "name": "reset",
+        "type": "key metal",
+        "rect": [
+          695.078125,
+          343.890625,
+          55.921875,
+          32
+        ]
+      },
+      {
+        "name": "start",
+        "type": "key signal",
+        "rect": [
+          759,
+          343.890625,
+          100,
+          32
+        ]
+      },
+      {
+        "name": "Material finishesBone#E9E7E2",
+        "type": "panel",
+        "rect": [
+          0,
+          397.390625,
+          892,
+          144.59375
+        ]
+      },
+      {
+        "name": "Bone#E9E7E2",
+        "type": "spec",
+        "rect": [
+          33,
+          459.140625,
+          119.328125,
+          58.84375
+        ]
+      },
+      {
+        "name": "Bone",
+        "type": "key ",
+        "rect": [
+          33,
+          459.140625,
+          119.328125,
+          32
+        ]
+      },
+      {
+        "name": "Resin#323337",
+        "type": "spec",
+        "rect": [
+          174.328125,
+          459.140625,
+          119.328125,
+          58.84375
+        ]
+      },
+      {
+        "name": "Resin",
+        "type": "key black",
+        "rect": [
+          174.328125,
+          459.140625,
+          119.328125,
+          32
+        ]
+      },
+      {
+        "name": "Metal#C5C8CB",
+        "type": "spec",
+        "rect": [
+          315.65625,
+          459.140625,
+          119.34375,
+          58.84375
+        ]
+      },
+      {
+        "name": "Metal",
+        "type": "key metal",
+        "rect": [
+          315.65625,
+          459.140625,
+          119.34375,
+          32
+        ]
+      },
+      {
+        "name": "Marine#4FA4CD",
+        "type": "spec",
+        "rect": [
+          457,
+          459.140625,
+          119.328125,
+          58.84375
+        ]
+      },
+      {
+        "name": "Marine",
+        "type": "key blue",
+        "rect": [
+          457,
+          459.140625,
+          119.328125,
+          32
+        ]
+      },
+      {
+        "name": "Rose#EAB8B9",
+        "type": "spec",
+        "rect": [
+          598.328125,
+          459.140625,
+          119.328125,
+          58.84375
+        ]
+      },
+      {
+        "name": "Rose",
+        "type": "key pink",
+        "rect": [
+          598.328125,
+          459.140625,
+          119.328125,
+          32
+        ]
+      },
+      {
+        "name": "Signal#FF601E",
+        "type": "spec",
+        "rect": [
+          739.65625,
+          459.140625,
+          119.34375,
+          58.84375
+        ]
+      },
+      {
+        "name": "Signal",
+        "type": "key signal",
+        "rect": [
+          739.65625,
+          459.140625,
+          119.34375,
+          32
+        ]
+      },
+      {
+        "name": "Interaction statesPreviewRes",
+        "type": "panel",
+        "rect": [
+          0,
+          541.984375,
+          892,
+          144.59375
+        ]
+      },
+      {
+        "name": "PreviewRest",
+        "type": "spec",
+        "rect": [
+          33,
+          603.734375,
+          119.328125,
+          58.84375
+        ]
+      },
+      {
+        "name": "Preview",
+        "type": "key metal rest",
+        "rect": [
+          33,
+          603.734375,
+          119.328125,
+          32
+        ]
+      },
+      {
+        "name": "PreviewHover",
+        "type": "spec",
+        "rect": [
+          174.328125,
+          603.734375,
+          119.328125,
+          58.84375
+        ]
+      },
+      {
+        "name": "Preview",
+        "type": "key metal hover",
+        "rect": [
+          174.328125,
+          603.734375,
+          119.328125,
+          32
+        ]
+      },
+      {
+        "name": "PreviewDown",
+        "type": "spec",
+        "rect": [
+          315.65625,
+          603.734375,
+          119.34375,
+          58.84375
+        ]
+      },
+      {
+        "name": "Preview",
+        "type": "key metal down",
+        "rect": [
+          315.65625,
+          603.734375,
+          119.34375,
+          32
+        ]
+      },
+      {
+        "name": "PreviewLatched",
+        "type": "spec",
+        "rect": [
+          457,
+          603.734375,
+          119.328125,
+          58.84375
+        ]
+      },
+      {
+        "name": "Preview",
+        "type": "key metal latched",
+        "rect": [
+          457,
+          603.734375,
+          119.328125,
+          32
+        ]
+      },
+      {
+        "name": "PreviewFocus",
+        "type": "spec",
+        "rect": [
+          598.328125,
+          603.734375,
+          119.328125,
+          58.84375
+        ]
+      },
+      {
+        "name": "Preview",
+        "type": "key metal focus",
+        "rect": [
+          598.328125,
+          603.734375,
+          119.328125,
+          32
+        ]
+      },
+      {
+        "name": "PreviewDisabled",
+        "type": "spec",
+        "rect": [
+          739.65625,
+          603.734375,
+          119.34375,
+          58.84375
+        ]
+      },
+      {
+        "name": "Preview",
+        "type": "key metal disabled",
+        "rect": [
+          739.65625,
+          603.734375,
+          119.34375,
+          32
+        ]
+      }
+    ],
+    "assets": [
+      {
+        "name": "Type scale48.0 mmOutput sett",
+        "type": "panel",
+        "rect": [
+          0,
+          0,
+          892,
+          241.828125
+        ]
+      },
+      {
+        "name": "48.0 mm",
+        "type": "readout",
+        "rect": [
+          33,
+          67.75,
+          826,
+          45.59375
+        ]
+      },
+      {
+        "name": "Icon setsunmoonmutesoundcube",
+        "type": "panel",
+        "rect": [
+          0,
+          241.828125,
+          892,
+          271.28125
+        ]
+      },
+      {
+        "name": "TexturesGrain tile ↗Control ",
+        "type": "panel",
+        "rect": [
+          0,
+          513.109375,
+          892,
+          118.046875
+        ]
+      }
+    ]
+  }
+}

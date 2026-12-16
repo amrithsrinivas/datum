@@ -1,0 +1,31 @@
+{
+  "profiles": {
+    "compact": {
+      "key": "{primitives.size.compact}",
+      "row": 28,
+      "hit": 28
+    },
+    "standard": {
+      "key": "{primitives.size.key}",
+      "row": "{components.data.row}",
+      "hit": 32
+    },
+    "touch": {
+      "key": "{primitives.size.touch}",
+      "row": 44,
+      "hit": "{primitives.size.touch}"
+    }
+  },
+  "reducedMotion": "{components.reducedMotion}",
+  "highContrast": {
+    "removeGrain": true,
+    "useSystemColors": true,
+    "outline": 2
+  },
+  "icon": {
+    "viewBox": 24,
+    "size": 17,
+    "stroke": 1.7
+  },
+  "densityUnit": "logical px"
+}

@@ -1,0 +1,3 @@
+# Translate to another renderer
+
+> Read DatumSpec/AGENTS.md and follow its linked guidance for this task. Use the project’s own technology and conventions. Implement the shared Datum controls needed by [workflow] in the host renderer. First create temporary matched samples of a 112 × 32 Signal key, Metal key states, a reading and an adjustment. Use the numerical paint recipes and local textures. Compare matched crops at 1× and 2×. Correct shared primitives, remove temporary samples from production and complete the workflow with live accessible controls. Report unavoidable differences by component. Check both finishes at the same content state. Test keyboard and pointer or touch, narrow layouts and reduced motion. Identify missing evidence explicitly.

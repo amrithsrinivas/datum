@@ -1,0 +1,3 @@
+# Repair visual and interaction differences
+
+> Read DatumSpec/AGENTS.md and follow its linked guidance for this task. Use the project’s own technology and conventions. Repair [findings or scope] in the host application. Reproduce the issues first. Correct shared tokens, material layers and controls before local exceptions. Compare matched component crops at the same scale. Exercise normal, focused, pressed, disabled and recovery states. Preserve working controls, system behavior and unsaved content. Return before and after evidence, remaining differences and test results. Check both finishes at the same content state. Test keyboard and pointer or touch, narrow layouts and reduced motion. Identify missing evidence explicitly.

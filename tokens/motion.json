@@ -1,0 +1,21 @@
+{
+  "down": 45,
+  "up": 125,
+  "change": 160,
+  "confirm": 320,
+  "releaseCurve": [
+    0.16,
+    0.9,
+    0.23,
+    1.22
+  ],
+  "ease": [
+    0.25,
+    0.1,
+    0.25,
+    1
+  ],
+  "travel": "{primitives.size.travel}",
+  "soundDefault": false,
+  "hapticsDefault": false
+}

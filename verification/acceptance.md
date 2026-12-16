@@ -1,0 +1,18 @@
+# Preflight for a new product
+
+1. Place a screenshot beside an existing app in each finish. Confirm the same action, selection, status, focus and fault semantics.
+2. Check the workspace share and remove low-frequency controls until the primary work has room. Verify long labels, narrow windows, touch and 200% zoom.
+3. Complete one task using only a keyboard. Verify visible focus, cancellation, Undo, error recovery and the ability to operate any dial without dragging.
+4. Repeat with sound off, reduced motion and high contrast. Verify contrast on rendered materials and test with a screen reader.
+5. Watch someone start, pause, adjust and resume without coaching. Record where they hesitate. If they press an inert surface, flatten it. If they overlook a command, improve its placement and label before increasing its size.
+
+## Acceptance checklist
+
+- Capture identical initial and edited states in both finishes at 1280 × 800 and 960 × 720, plus 390 × 844 for phone layouts. Check 200% text scale, scroll, clipping, overlays and long data.
+- Verify 32 high desktop sockets, 28 compact, 2 travel and zero neighbor displacement. At 1× compare silhouettes within one logical pixel. Sample solid base layers before texture. Match colors exactly there. Compare edges, shadows and text separately at final resolution.
+- Try the principal task by keyboard alone, then pointer. Press, move outside, release. Confirm zero actions. Activate normally and confirm exactly one. Test switching finish mid-edit, retry on failure and reduced motion.
+- Check simultaneous selected and focused states. Try a disabled command. Verify announced names and units, contrast, sound off by default and real progress. Verify the complete result is still available after feedback settles.
+
+## Evidence
+
+Record the version, platform, device scale, viewport, theme, workflow, actions, observed outcome and deviations. Track pass, fail and unverified separately. A missing renderer or assistive device leaves that check unverified. Treat lost work, blocked input, duplicate commits and inaccessible primary actions as release blockers. Compare matched component crops, never unrelated full screens. Inspect remaining differences on the actual device.

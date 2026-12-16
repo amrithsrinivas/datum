@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0",
+  "version": "2.0.0",
   "keys": {
     "bone": {
       "face": "colors.bone",
@@ -11,7 +11,7 @@
     "resin": {
       "face": "colors.resin",
       "lip": "#16171a",
-      "legend": "#f6f7f8",
+      "legend": "colors.light",
       "topHighlight": 0.32,
       "finish": "plastic"
     },
@@ -286,7 +286,9 @@
   "glass": {
     "rim": "#242629",
     "dot": "#ffffff08",
-    "unlit": "#373a3d"
+    "unlit": "#373a3d",
+    "base": "colors.glass",
+    "ink": "colors.light"
   },
   "switch": {
     "rail": "#55595d",

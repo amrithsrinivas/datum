@@ -1,0 +1,3 @@
+# Audit without editing
+
+> Read DatumSpec/AGENTS.md and follow its linked guidance for this task. Use the project’s own technology and conventions. Audit [app or workflow] against the design contract, matching reference images and acceptance checks. Inspect the running product. Leave source files unchanged. Record each finding with priority, screen, state, reproduction steps, expected token or behavior and observed result. Separate shared control defects from product layout choices. Give a ranked repair plan and list checks you could not perform. Check both finishes at the same content state. Test keyboard and pointer or touch, narrow layouts and reduced motion. Identify missing evidence explicitly.

@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Datum · Component library</title>
+<link rel="stylesheet" href="css/datum.css">
+<link rel="stylesheet" href="catalog.css">
+<body class="dt" data-theme="aluminum">
+<header class="plate line">
+  <div class="brand line"><i aria-hidden="true"></i>Datum <small class="mono">2.0</small></div>
+  <div class="subtitle">Component library</div>
+  <label class="switch push"><input type="checkbox" id="sound">Sound</label>
+  <div class="slot" id="themes" aria-label="Finish" role="group">
+    <button class="key metal compact" aria-pressed="true" id="aluminum"><span><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg>Aluminum</span></button>
+    <button class="key metal compact" aria-pressed="false" id="steel"><span><svg class="ico" viewBox="0 0 24 24"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"/></svg>Steel</span></button>
+  </div>
+</header>
+<div id="shell">
+<nav class="rail deck" aria-label="Library" id="index"></nav>
+<main>
+<div id="chapter" class="line plate"><select class="field" aria-label="Section" id="jump"></select><h1>Control bench</h1><span class="legend muted push" id="serial"></span><a id="source" class="mono" href="../DESIGN.md">Guide ↗</a></div>
+<section id="bench" data-title="Control bench">
+<div class="draft drawing">
+  <div class="legend">Fig. 01 &nbsp; / &nbsp; Key assembly</div>
+  <svg viewBox="0 0 700 238" role="img" aria-label="Exploded view of a Signal key showing face, wall, socket and travel">
+    <defs>
+      <linearGradient id="cap" x2=".2" y2="1"><stop stop-color="#ff985b"/><stop offset=".52" stop-color="#ff6b28"/><stop offset="1" stop-color="#fa5717"/></linearGradient>
+      <linearGradient id="rim"><stop stop-color="#575f69"/><stop offset=".53" stop-color="#c2c9ce"/><stop offset="1" stop-color="#51565e"/></linearGradient>
+      <linearGradient id="lip"><stop stop-color="#922906"/><stop offset=".52" stop-color="#e54c0e"/><stop offset="1" stop-color="#ab3004"/></linearGradient>
+      <path id="shape" d="M-125 -5Q-135 0 -125 5 L-19 52 Q-8 57 3 52 L125 5 Q136 0 126 -5 L20 -52 Q9 -57 -2 -52Z"/>
+    </defs>
+    <g fill="none" stroke="currentColor" stroke-width="1" opacity=".62">
+      <path d="M218 61V161M482 61V161M340 116V214M359 8V107" stroke-dasharray="4 4"/>
+      <path d="M214 174L333 227M208 178l12-8m107 61 12-8M354 229l138-53M349 225l10 8m128-61 10 8"/>
+    </g>
+    <g transform="translate(350 158)">
+      <use href="#shape" y="7" fill="#15171b" stroke="#11161e" stroke-width="5"/>
+      <use href="#shape" y="4" fill="url(#rim)" stroke="url(#rim)" stroke-width="5"/>
+      <use href="#shape" fill="#1c1d20" stroke="#b4bcc7" stroke-width="2"/>
+      <use href="#shape" transform="scale(.88)" fill="#0c1119" stroke="#414951" stroke-width="3"/>
+      <use href="#shape" transform="translate(0 4) scale(.79)" fill="#343941"/>
+    </g>
+    <g id="cutaway" transform="translate(350 61)">
+      <use href="#shape" y="14" fill="url(#lip)" stroke="#882303" stroke-width="2"/>
+      <use href="#shape" y="10" fill="url(#lip)"/>
+      <use href="#shape" y="5" fill="url(#lip)"/>
+      <use href="#shape" fill="url(#cap)" stroke="#ffc5a3" stroke-width="1.5"/>
+      <g transform="matrix(.94 -.36 .9 .4 0 0)" fill="#2d1d16"><path d="M-51 -10v20l17-10Z"/><text x="-23" y="7" font-weight="600" font-size="21">Start</text></g>
+    </g>
+    <g fill="none" stroke="currentColor" stroke-width="1.2">
+      <path d="M64 64H166L238 42M64 151H164L241 160M445 85L516 57H638M497 110V148M492 115l5-5 5 5m-10 28 5 5 5-5"/>
+      <circle cx="238" cy="42" r="2.5"/><circle cx="241" cy="160" r="2.5"/><circle cx="445" cy="85" r="2.5"/>
+    </g>
+    <g fill="currentColor" font-family="DatumMono,monospace" font-size="12">
+      <text x="64" y="54"><tspan id="materialName">Signal resin</tspan></text><text x="64" y="141">Fixed socket</text><text x="527" y="47">2 px wall</text><text x="511" y="133">2 px travel</text>
+      <text x="236" y="201" transform="rotate(24 236 201)">32 px</text><text x="411" y="222" transform="rotate(-21 411 222)">32 px</text>
+    </g>
+  </svg>
+  <div class="legend note">Exploded view</div>
+</div>
+<div class="panel line" id="test"><div class="stretch"><h2>Key travel</h2><p>Hold Start to seat the cap. Release outside to cancel.</p></div>
+<div class="display"><span class="legend">Cycles</span> <output id="cycles">000</output></div>
+<button class="key metal" id="reset"><span>Reset</span></button><button class="key signal" id="start"><span><svg class="ico" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4v16l14-8Z"/></svg>Start</span></button></div>
+<div class="panel"><h2>Material finishes</h2><div id="finishes"></div></div>
+<div class="panel"><h2>Interaction states</h2><div id="states"></div></div>
+</section>
+<section id="actions" data-title="Actions">
+<div class="panel"><h2>Command bank</h2><div class="line">
+<div class="slot"><button class="key metal icon" aria-label="Decrease" id="less"><span>−</span></button><button class="key metal icon" aria-label="Increase" id="more"><span>+</span></button></div>
+<output id="quantity" class="mono">1 copy</output>
+<div class="bank push"><button class="key signal" id="make"><span>Print proof</span></button><button class="key metal icon" aria-label="Proof options" aria-expanded="false" aria-controls="options" id="expand"><span>⌄</span></button></div>
+</div><div id="options" class="menu" hidden><button id="pair">Set two copies</button><button id="single">Set one copy</button></div>
+<p id="print" role="status">Local preview only</p></div>
+<div class="panel"><h2>Density</h2><div id="densities" class="line"></div></div>
+<div class="panel"><h2>Unavailable and destructive actions</h2><div class="line"><button class="key" id="undoPrint" disabled><span>Undo</span></button><button class="key" id="clear"><span>Clear queue…</span></button><small class="fault">Removes local proofs</small></div></div>
+</section>
+<section id="selection" data-title="Selection">
+<div class="panel"><h2>Include in export</h2><div class="line">
+<label class="check"><input type="checkbox" checked>Labels</label><label class="check"><input type="checkbox">Guides</label><label class="check"><input type="checkbox" disabled>Hidden layers</label>
+<button class="chip push" aria-pressed="true" id="chip">✓ Vector</button></div></div>
+<div class="panel"><h2>Orientation</h2><div class="line"><label class="check"><input name="page" type="radio" checked>Portrait</label><label class="check"><input name="page" type="radio">Landscape</label></div></div>
+<div class="panel"><h2>Modes and independent settings</h2><div class="line"><div class="slot" id="modes"><button class="key" aria-pressed="true"><span>Move</span></button><button class="key" aria-pressed="false"><span>Scale</span></button></div><label class="switch push"><input type="checkbox" checked>Snap to grid</label></div></div>
+</section>
+<section id="adjustment" data-title="Adjustment">
+<div class="panel"><h2>Linked controls</h2>
+<div class="line control"><div class="display stretch"><span class="legend">Level</span><div class="readout"><output id="number">65</output> <small>%</small></div><div class="meter" id="meter"></div></div>
+<label class="dial"><input type="range" min="0" max="100" value="65" aria-label="Tune level"><i></i></label>
+<div class="stretch"><input class="slider" id="fader" type="range" aria-label="Set level" value="65"><div class="line mono">0<span class="push">100</span></div></div></div>
+<div class="line"><label class="line">Exact level <input class="field" id="exact" type="number" min="0" max="100" value="65">%</label><div class="bank push"><button class="key metal icon" id="subtract" aria-label="Lower level"><span>−</span></button><button class="key metal icon" id="add" aria-label="Raise level"><span>+</span></button></div></div></div>
+<div class="panel"><h2>Interval</h2><div class="line"><label class="stretch">Start<input type="range" class="slider" value="25" id="low"></label><label class="stretch">End<input type="range" class="slider" value="80" id="high"></label><output id="interval" class="mono">25–80</output></div></div>
+</section>
+<section id="inputs" data-title="Inputs">
+<div class="panel"><h2>Search and autocomplete</h2><label class="stack">Material<input type="search" class="field" list="materialList" placeholder="Find a finish" id="find"></label><datalist id="materialList"></datalist><small id="matches" role="status"></small></div>
+<div class="panel"><h2>Validation</h2><div class="line"><label class="stack stretch">Part name<input class="field" value="Drive plate"></label><label class="stack stretch">Width (mm)<input class="field" inputmode="decimal" id="width" aria-describedby="rangeError" aria-invalid="true" value="108"></label></div><p class="fault" id="rangeError" role="status">Width exceeds 100 mm. Enter 1–100 mm.</p></div>
+<div class="panel"><label class="stack">Notes<textarea class="field" rows="3">Leave the outside edge unpainted.</textarea></label></div>
+</section>
+<section id="navigation" data-title="Navigation">
+<div class="panel"><h2>Breadcrumb and tools</h2><div class="strip plate"><div class="crumbs"><a href="#bench">Library</a> / Navigation</div><a href="#actions" class="push">Actions ↗</a></div></div>
+<div class="panel"><h2>Tabs</h2><div class="tabs" role="tablist" aria-label="Layers" id="tabs"><button role="tab" id="front" aria-selected="true" aria-controls="layer">Front</button><button role="tab" id="back" aria-selected="false" aria-controls="layer" tabindex="-1">Back</button></div><div class="paper panel" id="layer" role="tabpanel" aria-labelledby="front" tabindex="0">Front · Printed markings</div></div>
+<div class="panel"><h2>Pagination</h2><div class="line"><button class="key metal" id="prev" disabled><span>Previous</span></button><output id="page" class="mono">1 / 5</output><button class="key metal" id="next"><span>Next</span></button></div></div>
+</section>
+<section id="data" data-title="Data">
+<div class="panel"><h2>Inspection table</h2><div class="scroll"><table class="table paper"><thead><tr><th>Part</th><th class="number" aria-sort="ascending"><button class="sort" id="sort">Width ↑</button></th><th>Result</th></tr></thead><tbody id="rows"></tbody></table></div></div>
+<div class="panel"><h2>Tree and inspector</h2><details class="tree paper" open><summary>Assembly</summary><div class="tree" id="parts"></div></details><p id="selected" role="status"></p></div>
+</section>
+<section id="feedback" data-title="Feedback">
+<div class="panel"><h2>Progress</h2><div class="display"><div class="line"><i class="led ok"></i><span class="legend">Files checked</span><span class="push readout"><output id="count">13</output> / 25</span></div><div class="meter" id="bar"></div></div><input type="range" class="slider" min="0" max="25" value="13" aria-label="Files checked" id="progress"></div>
+<div class="panel"><h2>Notifications</h2><div class="notice"><span class="badge">2</span>Changes saved<span class="push success">✓ Current</span></div><div class="notice alert"><span id="retryLabel" role="status">Sync paused. Local copy retained.</span><button class="key compact push" id="retry"><span>Retry</span></button></div></div>
+</section>
+<section id="overlays" data-title="Overlays">
+<div class="panel"><h2>Decisions and contextual help</h2><div class="line"><button class="key" id="launch"><span>Open dialog</span></button><button class="key metal" popovertarget="info"><span>Popover</span></button><button class="key metal" id="hint" aria-describedby="tip"><span>Inspect</span></button><span id="tip" role="tooltip" class="tooltip" hidden>View dimensions</span></div>
+<p id="decision" role="status">No pending changes</p><div popover id="info" class="popup">Press Escape or tap outside to close.</div></div>
+<div class="panel"><h2>Menu and drawer</h2><div class="line"><div class="menu stretch"><button id="openSheet">Show details</button><button id="hideSheet">Hide details</button></div><aside class="sheet plate stretch" id="sheet"><b>Selection</b><p>3 objects · 1 group</p></aside></div></div>
+</section>
+<section id="organization" data-title="Organization">
+<div class="panel"><h2>Adjustable split</h2><div class="split" id="split"><div class="paper panel">Source</div><div class="splitter" tabindex="0" role="separator" aria-label="Source width" aria-orientation="vertical" aria-valuemin="25" aria-valuemax="75" aria-valuenow="50" id="sep"></div><div class="paper panel">Result</div></div><div class="line"><button class="key metal compact" id="smaller"><span>Narrower</span></button><button class="key metal compact" id="bigger"><span>Wider</span></button><output class="mono push" id="ratio">50%</output></div></div>
+<div class="panel"><h2>Disclosure and scrolling</h2><details class="disclosure" open><summary>Output channels</summary><div class="paper scroll" tabindex="0" id="channels"></div></details></div>
+</section>
+<section id="content" data-title="Content">
+<div class="panel paper"><div class="legend muted">Field notes &nbsp; / &nbsp; 03</div><h2>Reading surface</h2><div class="prose">The last tram returns to the depot at midnight. At the entrance a blue lamp marks the side gate, where the morning shift collects its keys.</div></div>
+<div class="panel"><h2>Media and code</h2><div class="media panel"><audio controls aria-label="Sample tone" id="tone"></audio></div><pre class="code paper panel">gain = clamp(input, 0, 1)</pre></div>
+<div class="panel paper thread"><div><b>Rae</b> <span class="mono muted">09:41</span><br>Keep both takes?</div><div><b>Alex</b> <span class="mono muted">09:42</span><br>Yes, the second has a quieter ending.</div></div>
+</section>
+<section id="visualization" data-title="Visualization">
+<div class="panel"><h2>Trace and timeline</h2>
+<svg viewBox="0 0 480 109" class="paper plot" role="img" aria-label="Output at seconds zero through four is 20, 52, 35, 81, 64 percent"><path d="M40 8V89H460M40 48H460" fill="none" stroke="var(--dt-edge)"/><path class="chart" d="M40 73L145 47L250 61L355 24L460 37"/><path id="cursor" stroke="var(--dt-ink)" stroke-dasharray="3 3" d="M250 8V89"/><g fill="currentColor" class="mono"><text x="6" y="16">100</text><text x="16" y="89">0</text><text x="40" y="103">0 s</text><text x="440" y="103">4 s</text></g></svg>
+<div class="line lane"><input class="slider stretch" type="range" min="0" max="4" value="2" id="scrub" aria-label="Position in seconds"><output class="mono" id="sample">2 s · 35%</output></div></div>
+<div class="panel"><h2>Node canvas</h2><div class="draft line panel"><div class="node">Input <i class="port"></i></div><span class="stretch connector"></span><div class="node"><i class="port"></i> Output</div></div></div>
+</section>
+<section id="system-states" data-title="System states">
+<div class="panel"><h2>Workspace transitions</h2><div class="line" id="sim"></div></div><div class="panel" id="sampleState"><div class="empty" id="empty" aria-live="polite"></div></div>
+</section>
+<section id="assets" data-title="Type and assets">
+<div class="panel"><h2>Type scale</h2><div class="type"><div class="readout">48.0 mm</div><b>Output settings</b><div>Inter for words and instructions</div><div class="legend">IBM Plex Mono · Labels and units</div></div></div>
+<div class="panel"><h2>Icon set</h2><div id="icons"></div></div>
+<div class="panel"><h2>Textures</h2><div class="line"><a href="../assets/textures/grain.png">Grain tile ↗</a><a href="../assets/skins/skins.png">Control atlas ↗</a><a href="../atlas.json">Coordinates ↗</a></div></div>
+</section>
+</main>
+</div>
+<footer class="plate line mono"><i class="led ok"></i><span id="status" role="status">Ready</span><span class="push">Datum &nbsp; / &nbsp; 2.0.0</span></footer>
+<dialog class="dialog deck" aria-labelledby="dialogTitle" id="dialog"><h2 id="dialogTitle" class="plate">Apply changes?</h2><p id="description">This affects only the local example.</p><form method="dialog" class="line"><button class="key metal push" value="cancel" autofocus><span>Cancel</span></button><button class="key signal" value="ok"><span id="confirmText">Apply</span></button></form></dialog>
+<script src="datum.js"></script><script src="catalog.js"></script>
+</body></html>

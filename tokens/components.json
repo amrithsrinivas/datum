@@ -1,0 +1,278 @@
+{
+  "units": {
+    "size": "logical px",
+    "motion": "ms",
+    "angle": "degrees clockwise from twelve",
+    "color": "sRGB #RRGGBB or #RRGGBBAA"
+  },
+  "key": {
+    "height": "{primitives.size.key}",
+    "compact": "{primitives.size.compact}",
+    "touchTarget": "{primitives.size.touch}",
+    "radius": "{primitives.size.corner}",
+    "inset": 1,
+    "lip": 2,
+    "focusWidth": 2,
+    "focusGap": 3,
+    "materials": {
+      "command": "{semantic.command}",
+      "navigation": "{semantic.precision}",
+      "transport": "{semantic.transport}",
+      "primary": "{semantic.primary}",
+      "channelA": "{semantic.channelA}",
+      "channelB": "{semantic.channelB}"
+    },
+    "states": {
+      "rest": {
+        "travel": 0
+      },
+      "hover": {
+        "brightness": 1.07
+      },
+      "down": {
+        "travel": "{primitives.size.travel}",
+        "time": "{motion.down}"
+      },
+      "release": {
+        "travel": 0,
+        "time": "{motion.up}",
+        "curve": "{motion.releaseCurve}"
+      },
+      "latched": {
+        "travel": 1,
+        "face": "{semantic.transport.face}",
+        "glyph": "{semantic.pilot}"
+      },
+      "disabled": {
+        "opacity": 0.46,
+        "interactive": false
+      }
+    },
+    "activate": [
+      "release-inside",
+      "Enter",
+      "Space"
+    ],
+    "cancel": [
+      "release-outside",
+      "pointer-cancel",
+      "focus-loss"
+    ],
+    "faceRadius": 4,
+    "paddingX": 11,
+    "iconGap": 7
+  },
+  "dial": {
+    "side": 82,
+    "minAngle": -135,
+    "sweep": 270,
+    "dragSpan": 170,
+    "pointer": [
+      12,
+      25,
+      3
+    ],
+    "keys": [
+      "ArrowLeft",
+      "ArrowDown",
+      "ArrowUp",
+      "ArrowRight",
+      "Home",
+      "End"
+    ]
+  },
+  "fader": {
+    "rail": 6,
+    "thumb": [
+      20,
+      25
+    ],
+    "inset": 10,
+    "orientation": "horizontal",
+    "clamp": true
+  },
+  "switch": {
+    "width": 36,
+    "height": 20,
+    "thumb": 16,
+    "inset": 2,
+    "travel": 16,
+    "time": "{motion.up}"
+  },
+  "meter": {
+    "segments": 25,
+    "gap": 2,
+    "height": 10,
+    "lit": "{semantic.pilot}",
+    "surface": "{semantic.readout.base}"
+  },
+  "draft": {
+    "pitch": "{primitives.size.mesh}",
+    "majorEvery": 5,
+    "line": 1,
+    "origin": "center of a cell",
+    "scope": "empty",
+    "worldSteps": [
+      1,
+      2,
+      5
+    ],
+    "fadeAtPixels": 3,
+    "hideAtPixels": 1,
+    "exampleMillimeters": 10
+  },
+  "layout": {
+    "toolbar": 52,
+    "status": 30,
+    "inspector": "{primitives.size.inspector}",
+    "minWorkspaceFraction": 0.6,
+    "baseline": [
+      1280,
+      800
+    ],
+    "primaryPerGroup": 1,
+    "compactAt": 1040,
+    "stackAt": 760,
+    "groupGap": 16,
+    "keyGap": 4,
+    "inset": 16,
+    "row": 30,
+    "field": 32,
+    "scope": "desktop-editor"
+  },
+  "type": {
+    "body": [
+      "Inter",
+      450,
+      "{primitives.size.type-body}",
+      20
+    ],
+    "action": [
+      "Inter",
+      560,
+      "{primitives.size.type-control}",
+      16
+    ],
+    "group": [
+      "Inter",
+      640,
+      14,
+      20
+    ],
+    "legend": [
+      "IBM Plex Mono",
+      500,
+      "{primitives.size.type-label}",
+      15
+    ],
+    "display": [
+      "IBM Plex Mono",
+      500,
+      "{primitives.size.type-display}",
+      46
+    ],
+    "title": [
+      "Inter",
+      560,
+      "{primitives.size.type-title}",
+      30
+    ]
+  },
+  "reducedMotion": {
+    "travel": 0,
+    "transition": 0,
+    "preserve": [
+      "shadow",
+      "text",
+      "latched",
+      "focus"
+    ]
+  },
+  "sound": {
+    "default": false,
+    "requiresUserGesture": true
+  },
+  "field": {
+    "radius": 4,
+    "paddingYX": [
+      5,
+      8
+    ],
+    "border": 1,
+    "font": 13,
+    "background": "{semantic.content}"
+  },
+  "glass": {
+    "radius": 7,
+    "border": 2,
+    "paddingYX": [
+      12,
+      14
+    ],
+    "dotPitch": 3
+  },
+  "selection": {
+    "mark": 16,
+    "gap": 8,
+    "chip": 24,
+    "selected": "{semantic.selection}"
+  },
+  "navigation": {
+    "row": 32,
+    "rail": 216,
+    "tab": 32,
+    "underline": 2,
+    "indent": 16
+  },
+  "data": {
+    "row": "{components.layout.row}",
+    "cellPad": 8,
+    "header": 32,
+    "bar": 2
+  },
+  "feedback": {
+    "badge": 20,
+    "lamp": 8,
+    "noticePad": 12,
+    "noticeGap": 8
+  },
+  "overlay": {
+    "dialogMax": 480,
+    "menuPad": 4,
+    "radius": 4,
+    "scrim": "#00000042",
+    "shadow": [
+      2,
+      8,
+      20,
+      "#00000047"
+    ],
+    "tooltipPad": [
+      5,
+      8
+    ]
+  },
+  "organization": {
+    "seam": 1,
+    "splitHit": 12,
+    "grip": 4,
+    "scrollbar": 8
+  },
+  "content": {
+    "proseCh": 68,
+    "formMax": 560,
+    "blockGap": 16,
+    "codeSize": 13
+  },
+  "visualization": {
+    "trace": 2,
+    "nodeWidth": 160,
+    "port": 8,
+    "lane": 32
+  },
+  "system": {
+    "emptyWidth": 360,
+    "stateGap": 12,
+    "placeholderHeight": 12
+  }
+}

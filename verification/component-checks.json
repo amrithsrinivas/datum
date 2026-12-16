@@ -1,0 +1,107 @@
+{
+  "families": [
+    "actions",
+    "selection",
+    "adjustment",
+    "inputs",
+    "navigation",
+    "data",
+    "feedback",
+    "overlays",
+    "organization",
+    "content",
+    "visualization",
+    "system-states"
+  ],
+  "events": [
+    [
+      "key",
+      [
+        "press",
+        "leave",
+        "release"
+      ],
+      {
+        "commits": 0
+      }
+    ],
+    [
+      "key",
+      [
+        "press",
+        "release"
+      ],
+      {
+        "commits": 1
+      }
+    ],
+    [
+      "key",
+      [
+        "press",
+        "blur",
+        "release"
+      ],
+      {
+        "commits": 0
+      }
+    ],
+    [
+      "key",
+      [
+        "focus",
+        "Space"
+      ],
+      {
+        "commits": 1
+      }
+    ],
+    [
+      "key",
+      [
+        "disable",
+        "press",
+        "release"
+      ],
+      {
+        "commits": 0
+      }
+    ],
+    [
+      "dial",
+      [
+        {
+          "min": 5,
+          "max": 100,
+          "step": 5,
+          "start": 40
+        },
+        "drag-up-42"
+      ],
+      {
+        "value": 65
+      }
+    ],
+    [
+      "switch",
+      [
+        "off",
+        "focus",
+        "Space"
+      ],
+      {
+        "checked": true
+      }
+    ],
+    [
+      "dialog",
+      [
+        "open",
+        "Escape"
+      ],
+      {
+        "focus": "trigger"
+      }
+    ]
+  ]
+}

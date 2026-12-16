@@ -1,0 +1,36 @@
+{
+  "aluminum": {
+    "deck": "{primitives.palette.aluminum.deck}",
+    "plate": "{primitives.palette.aluminum.plate}",
+    "well": "{primitives.palette.aluminum.well}",
+    "paper": "{primitives.palette.aluminum.paper}",
+    "ink": "{primitives.palette.aluminum.ink}",
+    "muted": "{primitives.palette.aluminum.muted}",
+    "edge": "{primitives.palette.aluminum.edge}",
+    "glint": "{primitives.palette.aluminum.glint}",
+    "focus": "{primitives.palette.aluminum.focus}",
+    "ok": "{primitives.palette.aluminum.ok}",
+    "fault": "{primitives.palette.aluminum.fault}",
+    "draft": "{primitives.palette.aluminum.draft}",
+    "grid": "{primitives.palette.aluminum.grid}",
+    "major": "{primitives.palette.aluminum.major}",
+    "trace": "{primitives.palette.aluminum.trace}"
+  },
+  "steel": {
+    "deck": "{primitives.palette.steel.deck}",
+    "plate": "{primitives.palette.steel.plate}",
+    "well": "{primitives.palette.steel.well}",
+    "paper": "{primitives.palette.steel.paper}",
+    "ink": "{primitives.palette.steel.ink}",
+    "muted": "{primitives.palette.steel.muted}",
+    "edge": "{primitives.palette.steel.edge}",
+    "glint": "{primitives.palette.steel.glint}",
+    "focus": "{primitives.palette.steel.focus}",
+    "ok": "{primitives.palette.steel.ok}",
+    "fault": "{primitives.palette.steel.fault}",
+    "draft": "{primitives.palette.steel.draft}",
+    "grid": "{primitives.palette.steel.grid}",
+    "major": "{primitives.palette.steel.major}",
+    "trace": "{primitives.palette.steel.trace}"
+  }
+}

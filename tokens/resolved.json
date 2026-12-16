@@ -1,0 +1,2493 @@
+{
+  "version": "2.0.0",
+  "aluminum": {
+    "primitives": {
+      "colors": {
+        "signal": "#ff601e",
+        "resin": "#323337",
+        "bone": "#e9e7e2",
+        "metal": "#c5c8cb",
+        "glass": "#16191d",
+        "light": "#f6f7f8",
+        "pilot": "#ff7c35",
+        "silver": "#cad0d6",
+        "graphite": "#4b505a",
+        "marine": "#4fa4cd",
+        "rose": "#eab8b9"
+      },
+      "size": {
+        "unit": 4,
+        "gap": 8,
+        "gutter": 16,
+        "key": 32,
+        "compact": 28,
+        "touch": 44,
+        "corner": 5,
+        "travel": 2,
+        "type-label": 11,
+        "type-control": 12,
+        "type-body": 14,
+        "type-title": 24,
+        "type-display": 38,
+        "mesh": 20,
+        "inspector": 268
+      },
+      "palette": {
+        "aluminum": {
+          "deck": "#d5d6d5",
+          "plate": "#e0e1df",
+          "well": "#c4c6c6",
+          "paper": "#e7e8e6",
+          "ink": "#202225",
+          "muted": "#505459",
+          "edge": "#999c9d",
+          "glint": "#ffffffaa",
+          "focus": "#005bbc",
+          "ok": "#126342",
+          "fault": "#a52419",
+          "draft": "#28578b",
+          "grid": "#cdeaff18",
+          "major": "#cdeaff23",
+          "trace": "#e3f3ff"
+        },
+        "steel": {
+          "deck": "#393d42",
+          "plate": "#454a50",
+          "well": "#2d3035",
+          "paper": "#32363b",
+          "ink": "#f1f2f3",
+          "muted": "#c1c5cb",
+          "edge": "#202328",
+          "glint": "#ffffff25",
+          "focus": "#87cfff",
+          "ok": "#77e7ac",
+          "fault": "#ffaaa2",
+          "draft": "#203f61",
+          "grid": "#aed4fb14",
+          "major": "#aed4fb20",
+          "trace": "#d9ebff"
+        }
+      }
+    },
+    "motion": {
+      "down": 45,
+      "up": 125,
+      "change": 160,
+      "confirm": 320,
+      "releaseCurve": [
+        0.16,
+        0.9,
+        0.23,
+        1.22
+      ],
+      "ease": [
+        0.25,
+        0.1,
+        0.25,
+        1
+      ],
+      "travel": 2,
+      "soundDefault": false,
+      "hapticsDefault": false
+    },
+    "materials": {
+      "keys": {
+        "bone": {
+          "face": "#e9e7e2",
+          "lip": "#85827e",
+          "legend": "#242529",
+          "topHighlight": 0.72,
+          "finish": "plastic",
+          "layers": [
+            [
+              165,
+              [
+                0,
+                "#ffffff24"
+              ],
+              [
+                0.55,
+                "#ffffff00"
+              ],
+              [
+                1,
+                "#0000000d"
+              ]
+            ]
+          ],
+          "shadows": [
+            [
+              true,
+              0,
+              1,
+              1,
+              "#ffffffb8"
+            ],
+            [
+              true,
+              1,
+              0,
+              1,
+              "#ffffff45"
+            ],
+            [
+              true,
+              -1,
+              -1,
+              2,
+              "#00000033"
+            ],
+            [
+              false,
+              0,
+              2,
+              0,
+              "#85827e"
+            ],
+            [
+              false,
+              1,
+              3,
+              2,
+              "#00000066"
+            ],
+            [
+              false,
+              2,
+              5,
+              6,
+              "#00000044"
+            ]
+          ]
+        },
+        "resin": {
+          "face": "#323337",
+          "lip": "#16171a",
+          "legend": "#f6f7f8",
+          "topHighlight": 0.32,
+          "finish": "plastic",
+          "layers": [
+            [
+              165,
+              [
+                0,
+                "#ffffff24"
+              ],
+              [
+                0.55,
+                "#ffffff00"
+              ],
+              [
+                1,
+                "#0000000d"
+              ]
+            ]
+          ],
+          "shadows": [
+            [
+              true,
+              0,
+              1,
+              1,
+              "#ffffff52"
+            ],
+            [
+              true,
+              1,
+              0,
+              1,
+              "#ffffff45"
+            ],
+            [
+              true,
+              -1,
+              -1,
+              2,
+              "#00000033"
+            ],
+            [
+              false,
+              0,
+              2,
+              0,
+              "#16171a"
+            ],
+            [
+              false,
+              1,
+              3,
+              2,
+              "#00000066"
+            ],
+            [
+              false,
+              2,
+              5,
+              6,
+              "#00000044"
+            ]
+          ]
+        },
+        "metal": {
+          "face": "#c5c8cb",
+          "lip": "#787c82",
+          "legend": "#242529",
+          "topHighlight": 0.72,
+          "finish": "metal",
+          "layers": [
+            [
+              180,
+              [
+                0,
+                "#ffffffeb"
+              ],
+              [
+                0.13,
+                "#ffffff00"
+              ],
+              [
+                0.48,
+                "#ffffff22"
+              ],
+              [
+                0.94,
+                "#00000011"
+              ],
+              [
+                1,
+                "#ffffff77"
+              ]
+            ],
+            [
+              107,
+              [
+                0,
+                "#ffffff11"
+              ],
+              [
+                0.42,
+                "#ffffff66"
+              ],
+              [
+                1,
+                "#00000011"
+              ]
+            ]
+          ],
+          "shadows": [
+            [
+              true,
+              0,
+              1,
+              1,
+              "#ffffffb8"
+            ],
+            [
+              true,
+              1,
+              0,
+              1,
+              "#ffffff45"
+            ],
+            [
+              true,
+              -1,
+              -1,
+              2,
+              "#00000033"
+            ],
+            [
+              false,
+              0,
+              2,
+              0,
+              "#787c82"
+            ],
+            [
+              false,
+              1,
+              3,
+              2,
+              "#00000066"
+            ],
+            [
+              false,
+              2,
+              5,
+              6,
+              "#00000044"
+            ]
+          ]
+        },
+        "signal": {
+          "face": "#ff601e",
+          "lip": "#ad3106",
+          "legend": "#211709",
+          "topHighlight": 0.72,
+          "finish": "signal",
+          "layers": [
+            [
+              155,
+              [
+                0,
+                "#ffac633f"
+              ],
+              [
+                0.65,
+                "#ffac6300"
+              ],
+              [
+                1,
+                "#c937002b"
+              ]
+            ]
+          ],
+          "shadows": [
+            [
+              true,
+              0,
+              1,
+              1,
+              "#ffffffb8"
+            ],
+            [
+              true,
+              1,
+              0,
+              1,
+              "#ffffff45"
+            ],
+            [
+              true,
+              -1,
+              -1,
+              2,
+              "#00000033"
+            ],
+            [
+              false,
+              0,
+              2,
+              0,
+              "#ad3106"
+            ],
+            [
+              false,
+              1,
+              3,
+              2,
+              "#00000066"
+            ],
+            [
+              false,
+              2,
+              5,
+              6,
+              "#00000044"
+            ]
+          ]
+        },
+        "marine": {
+          "face": "#4fa4cd",
+          "lip": "#206481",
+          "legend": "#0d2032",
+          "topHighlight": 0.72,
+          "finish": "plastic",
+          "layers": [
+            [
+              165,
+              [
+                0,
+                "#ffffff24"
+              ],
+              [
+                0.55,
+                "#ffffff00"
+              ],
+              [
+                1,
+                "#0000000d"
+              ]
+            ]
+          ],
+          "shadows": [
+            [
+              true,
+              0,
+              1,
+              1,
+              "#ffffffb8"
+            ],
+            [
+              true,
+              1,
+              0,
+              1,
+              "#ffffff45"
+            ],
+            [
+              true,
+              -1,
+              -1,
+              2,
+              "#00000033"
+            ],
+            [
+              false,
+              0,
+              2,
+              0,
+              "#206481"
+            ],
+            [
+              false,
+              1,
+              3,
+              2,
+              "#00000066"
+            ],
+            [
+              false,
+              2,
+              5,
+              6,
+              "#00000044"
+            ]
+          ]
+        },
+        "rose": {
+          "face": "#eab8b9",
+          "lip": "#ab7275",
+          "legend": "#242529",
+          "topHighlight": 0.72,
+          "finish": "plastic",
+          "layers": [
+            [
+              165,
+              [
+                0,
+                "#ffffff24"
+              ],
+              [
+                0.55,
+                "#ffffff00"
+              ],
+              [
+                1,
+                "#0000000d"
+              ]
+            ]
+          ],
+          "shadows": [
+            [
+              true,
+              0,
+              1,
+              1,
+              "#ffffffb8"
+            ],
+            [
+              true,
+              1,
+              0,
+              1,
+              "#ffffff45"
+            ],
+            [
+              true,
+              -1,
+              -1,
+              2,
+              "#00000033"
+            ],
+            [
+              false,
+              0,
+              2,
+              0,
+              "#ab7275"
+            ],
+            [
+              false,
+              1,
+              3,
+              2,
+              "#00000066"
+            ],
+            [
+              false,
+              2,
+              5,
+              6,
+              "#00000044"
+            ]
+          ]
+        }
+      },
+      "gradients": {
+        "plastic": [
+          [
+            165,
+            [
+              0,
+              "#ffffff24"
+            ],
+            [
+              0.55,
+              "#ffffff00"
+            ],
+            [
+              1,
+              "#0000000d"
+            ]
+          ]
+        ],
+        "metal": [
+          [
+            180,
+            [
+              0,
+              "#ffffffeb"
+            ],
+            [
+              0.13,
+              "#ffffff00"
+            ],
+            [
+              0.48,
+              "#ffffff22"
+            ],
+            [
+              0.94,
+              "#00000011"
+            ],
+            [
+              1,
+              "#ffffff77"
+            ]
+          ],
+          [
+            107,
+            [
+              0,
+              "#ffffff11"
+            ],
+            [
+              0.42,
+              "#ffffff66"
+            ],
+            [
+              1,
+              "#00000011"
+            ]
+          ]
+        ],
+        "signal": [
+          [
+            155,
+            [
+              0,
+              "#ffac633f"
+            ],
+            [
+              0.65,
+              "#ffac6300"
+            ],
+            [
+              1,
+              "#c937002b"
+            ]
+          ]
+        ],
+        "deck": [
+          [
+            110,
+            [
+              0,
+              "#ffffff11"
+            ],
+            [
+              0.45,
+              "#ffffff00"
+            ],
+            [
+              1,
+              "#00000008"
+            ]
+          ]
+        ],
+        "plate": [
+          [
+            172,
+            [
+              0,
+              "#ffffff15"
+            ],
+            [
+              0.75,
+              "#ffffff00"
+            ]
+          ]
+        ],
+        "latched": [
+          [
+            180,
+            [
+              0,
+              "#ffffff0d"
+            ],
+            [
+              1,
+              "#00000011"
+            ]
+          ]
+        ],
+        "glass": [
+          [
+            155,
+            [
+              0.08,
+              "#ffffff0f"
+            ],
+            [
+              0.4,
+              "#ffffff00"
+            ]
+          ]
+        ]
+      },
+      "socket": "#1c1d20",
+      "shadowFields": [
+        "inset",
+        "dx",
+        "dy",
+        "blur",
+        "color"
+      ],
+      "down": [
+        [
+          true,
+          0,
+          2,
+          3,
+          "#00000055"
+        ],
+        [
+          true,
+          0,
+          0,
+          0,
+          "#00000033"
+        ],
+        [
+          false,
+          0,
+          -1,
+          1,
+          "#00000088"
+        ]
+      ],
+      "latched": [
+        [
+          true,
+          0,
+          1,
+          0,
+          "#ffffff36"
+        ],
+        [
+          true,
+          0,
+          0,
+          3,
+          "#00000088"
+        ],
+        [
+          false,
+          0,
+          1,
+          0,
+          "#151619"
+        ]
+      ],
+      "downBrightness": 0.91,
+      "grain": {
+        "tile": 140,
+        "octaves": 3,
+        "frequency": 0.85,
+        "opacity": 0.145,
+        "monochrome": true,
+        "stationary": true
+      },
+      "glass": {
+        "rim": "#242629",
+        "dot": "#ffffff08",
+        "unlit": "#373a3d",
+        "base": "#16191d",
+        "ink": "#f6f7f8"
+      },
+      "switch": {
+        "rail": "#55595d",
+        "on": "#ff601e",
+        "thumb": [
+          "#fcfcfa",
+          "#cecfcd"
+        ]
+      },
+      "fader": {
+        "rail": "#2a2c30",
+        "ribPitch": 4,
+        "ribs": [
+          "#e8e9e9",
+          "#a7a8a9",
+          "#f9f9f8"
+        ]
+      },
+      "dial": {
+        "tickStepDegrees": 13.5,
+        "pointer": [
+          "#ff7c35",
+          "#ff601e"
+        ],
+        "face": [
+          "#53555a",
+          "#28292c"
+        ]
+      },
+      "planes": {
+        "deck": {
+          "base": "#d5d6d5",
+          "ink": "#202225",
+          "grain": true
+        },
+        "plate": {
+          "base": "#e0e1df",
+          "ink": "#202225",
+          "grain": true
+        },
+        "paper": {
+          "base": "#e7e8e6",
+          "ink": "#202225",
+          "grain": false
+        },
+        "well": {
+          "base": "#c4c6c6",
+          "ink": "#202225",
+          "grain": false
+        },
+        "draft": {
+          "base": "#28578b",
+          "ink": "#e3f3ff",
+          "grain": true
+        }
+      },
+      "rubber": {
+        "base": "#2a2c30",
+        "recess": [
+          [
+            true,
+            0,
+            1,
+            3,
+            "#00000066"
+          ],
+          [
+            false,
+            0,
+            1,
+            0,
+            "#ffffffaa"
+          ]
+        ]
+      }
+    },
+    "semantic": {
+      "chassis": "#d5d6d5",
+      "rail": "#e0e1df",
+      "socket": "#c4c6c6",
+      "content": "#e7e8e6",
+      "label": "#202225",
+      "secondaryLabel": "#505459",
+      "selection": "#005bbc",
+      "focus": "#005bbc",
+      "success": "#126342",
+      "error": "#a52419",
+      "drafting": "#28578b",
+      "annotation": "#e3f3ff",
+      "separator": "#999c9d",
+      "returnEdge": "#ffffffaa",
+      "primary": {
+        "face": "#ff601e",
+        "lip": "#ad3106",
+        "legend": "#211709",
+        "topHighlight": 0.72,
+        "finish": "signal"
+      },
+      "command": {
+        "face": "#e9e7e2",
+        "lip": "#85827e",
+        "legend": "#242529",
+        "topHighlight": 0.72,
+        "finish": "plastic"
+      },
+      "precision": {
+        "face": "#c5c8cb",
+        "lip": "#787c82",
+        "legend": "#242529",
+        "topHighlight": 0.72,
+        "finish": "metal"
+      },
+      "transport": {
+        "face": "#323337",
+        "lip": "#16171a",
+        "legend": "#f6f7f8",
+        "topHighlight": 0.32,
+        "finish": "plastic"
+      },
+      "channelA": {
+        "face": "#4fa4cd",
+        "lip": "#206481",
+        "legend": "#0d2032",
+        "topHighlight": 0.72,
+        "finish": "plastic"
+      },
+      "channelB": {
+        "face": "#eab8b9",
+        "lip": "#ab7275",
+        "legend": "#242529",
+        "topHighlight": 0.72,
+        "finish": "plastic"
+      },
+      "pilot": "#ff7c35",
+      "readout": {
+        "rim": "#242629",
+        "dot": "#ffffff08",
+        "unlit": "#373a3d",
+        "base": "#16191d",
+        "ink": "#f6f7f8"
+      },
+      "selectionWash": 0.1
+    },
+    "components": {
+      "units": {
+        "size": "logical px",
+        "motion": "ms",
+        "angle": "degrees clockwise from twelve",
+        "color": "sRGB #RRGGBB or #RRGGBBAA"
+      },
+      "key": {
+        "height": 32,
+        "compact": 28,
+        "touchTarget": 44,
+        "radius": 5,
+        "inset": 1,
+        "lip": 2,
+        "focusWidth": 2,
+        "focusGap": 3,
+        "materials": {
+          "command": {
+            "face": "#e9e7e2",
+            "lip": "#85827e",
+            "legend": "#242529",
+            "topHighlight": 0.72,
+            "finish": "plastic"
+          },
+          "navigation": {
+            "face": "#c5c8cb",
+            "lip": "#787c82",
+            "legend": "#242529",
+            "topHighlight": 0.72,
+            "finish": "metal"
+          },
+          "transport": {
+            "face": "#323337",
+            "lip": "#16171a",
+            "legend": "#f6f7f8",
+            "topHighlight": 0.32,
+            "finish": "plastic"
+          },
+          "primary": {
+            "face": "#ff601e",
+            "lip": "#ad3106",
+            "legend": "#211709",
+            "topHighlight": 0.72,
+            "finish": "signal"
+          },
+          "channelA": {
+            "face": "#4fa4cd",
+            "lip": "#206481",
+            "legend": "#0d2032",
+            "topHighlight": 0.72,
+            "finish": "plastic"
+          },
+          "channelB": {
+            "face": "#eab8b9",
+            "lip": "#ab7275",
+            "legend": "#242529",
+            "topHighlight": 0.72,
+            "finish": "plastic"
+          }
+        },
+        "states": {
+          "rest": {
+            "travel": 0
+          },
+          "hover": {
+            "brightness": 1.07
+          },
+          "down": {
+            "travel": 2,
+            "time": 45
+          },
+          "release": {
+            "travel": 0,
+            "time": 125,
+            "curve": [
+              0.16,
+              0.9,
+              0.23,
+              1.22
+            ]
+          },
+          "latched": {
+            "travel": 1,
+            "face": "#323337",
+            "glyph": "#ff7c35"
+          },
+          "disabled": {
+            "opacity": 0.46,
+            "interactive": false
+          }
+        },
+        "activate": [
+          "release-inside",
+          "Enter",
+          "Space"
+        ],
+        "cancel": [
+          "release-outside",
+          "pointer-cancel",
+          "focus-loss"
+        ],
+        "faceRadius": 4,
+        "paddingX": 11,
+        "iconGap": 7
+      },
+      "dial": {
+        "side": 82,
+        "minAngle": -135,
+        "sweep": 270,
+        "dragSpan": 170,
+        "pointer": [
+          12,
+          25,
+          3
+        ],
+        "keys": [
+          "ArrowLeft",
+          "ArrowDown",
+          "ArrowUp",
+          "ArrowRight",
+          "Home",
+          "End"
+        ]
+      },
+      "fader": {
+        "rail": 6,
+        "thumb": [
+          20,
+          25
+        ],
+        "inset": 10,
+        "orientation": "horizontal",
+        "clamp": true
+      },
+      "switch": {
+        "width": 36,
+        "height": 20,
+        "thumb": 16,
+        "inset": 2,
+        "travel": 16,
+        "time": 125
+      },
+      "meter": {
+        "segments": 25,
+        "gap": 2,
+        "height": 10,
+        "lit": "#ff7c35",
+        "surface": "#16191d"
+      },
+      "draft": {
+        "pitch": 20,
+        "majorEvery": 5,
+        "line": 1,
+        "origin": "center of a cell",
+        "scope": "empty",
+        "worldSteps": [
+          1,
+          2,
+          5
+        ],
+        "fadeAtPixels": 3,
+        "hideAtPixels": 1,
+        "exampleMillimeters": 10
+      },
+      "layout": {
+        "toolbar": 52,
+        "status": 30,
+        "inspector": 268,
+        "minWorkspaceFraction": 0.6,
+        "baseline": [
+          1280,
+          800
+        ],
+        "primaryPerGroup": 1,
+        "compactAt": 1040,
+        "stackAt": 760,
+        "groupGap": 16,
+        "keyGap": 4,
+        "inset": 16,
+        "row": 30,
+        "field": 32,
+        "scope": "desktop-editor"
+      },
+      "type": {
+        "body": [
+          "Inter",
+          450,
+          14,
+          20
+        ],
+        "action": [
+          "Inter",
+          560,
+          12,
+          16
+        ],
+        "group": [
+          "Inter",
+          640,
+          14,
+          20
+        ],
+        "legend": [
+          "IBM Plex Mono",
+          500,
+          11,
+          15
+        ],
+        "display": [
+          "IBM Plex Mono",
+          500,
+          38,
+          46
+        ],
+        "title": [
+          "Inter",
+          560,
+          24,
+          30
+        ]
+      },
+      "reducedMotion": {
+        "travel": 0,
+        "transition": 0,
+        "preserve": [
+          "shadow",
+          "text",
+          "latched",
+          "focus"
+        ]
+      },
+      "sound": {
+        "default": false,
+        "requiresUserGesture": true
+      },
+      "field": {
+        "radius": 4,
+        "paddingYX": [
+          5,
+          8
+        ],
+        "border": 1,
+        "font": 13,
+        "background": "#e7e8e6"
+      },
+      "glass": {
+        "radius": 7,
+        "border": 2,
+        "paddingYX": [
+          12,
+          14
+        ],
+        "dotPitch": 3
+      },
+      "selection": {
+        "mark": 16,
+        "gap": 8,
+        "chip": 24,
+        "selected": "#005bbc"
+      },
+      "navigation": {
+        "row": 32,
+        "rail": 216,
+        "tab": 32,
+        "underline": 2,
+        "indent": 16
+      },
+      "data": {
+        "row": 30,
+        "cellPad": 8,
+        "header": 32,
+        "bar": 2
+      },
+      "feedback": {
+        "badge": 20,
+        "lamp": 8,
+        "noticePad": 12,
+        "noticeGap": 8
+      },
+      "overlay": {
+        "dialogMax": 480,
+        "menuPad": 4,
+        "radius": 4,
+        "scrim": "#00000042",
+        "shadow": [
+          2,
+          8,
+          20,
+          "#00000047"
+        ],
+        "tooltipPad": [
+          5,
+          8
+        ]
+      },
+      "organization": {
+        "seam": 1,
+        "splitHit": 12,
+        "grip": 4,
+        "scrollbar": 8
+      },
+      "content": {
+        "proseCh": 68,
+        "formMax": 560,
+        "blockGap": 16,
+        "codeSize": 13
+      },
+      "visualization": {
+        "trace": 2,
+        "nodeWidth": 160,
+        "port": 8,
+        "lane": 32
+      },
+      "system": {
+        "emptyWidth": 360,
+        "stateGap": 12,
+        "placeholderHeight": 12
+      }
+    },
+    "environment": {
+      "profiles": {
+        "compact": {
+          "key": 28,
+          "row": 28,
+          "hit": 28
+        },
+        "standard": {
+          "key": 32,
+          "row": 30,
+          "hit": 32
+        },
+        "touch": {
+          "key": 44,
+          "row": 44,
+          "hit": 44
+        }
+      },
+      "reducedMotion": {
+        "travel": 0,
+        "transition": 0,
+        "preserve": [
+          "shadow",
+          "text",
+          "latched",
+          "focus"
+        ]
+      },
+      "highContrast": {
+        "removeGrain": true,
+        "useSystemColors": true,
+        "outline": 2
+      },
+      "icon": {
+        "viewBox": 24,
+        "size": 17,
+        "stroke": 1.7
+      },
+      "densityUnit": "logical px"
+    },
+    "theme": {
+      "deck": "#d5d6d5",
+      "plate": "#e0e1df",
+      "well": "#c4c6c6",
+      "paper": "#e7e8e6",
+      "ink": "#202225",
+      "muted": "#505459",
+      "edge": "#999c9d",
+      "glint": "#ffffffaa",
+      "focus": "#005bbc",
+      "ok": "#126342",
+      "fault": "#a52419",
+      "draft": "#28578b",
+      "grid": "#cdeaff18",
+      "major": "#cdeaff23",
+      "trace": "#e3f3ff"
+    }
+  },
+  "steel": {
+    "primitives": {
+      "colors": {
+        "signal": "#ff601e",
+        "resin": "#323337",
+        "bone": "#e9e7e2",
+        "metal": "#c5c8cb",
+        "glass": "#16191d",
+        "light": "#f6f7f8",
+        "pilot": "#ff7c35",
+        "silver": "#cad0d6",
+        "graphite": "#4b505a",
+        "marine": "#4fa4cd",
+        "rose": "#eab8b9"
+      },
+      "size": {
+        "unit": 4,
+        "gap": 8,
+        "gutter": 16,
+        "key": 32,
+        "compact": 28,
+        "touch": 44,
+        "corner": 5,
+        "travel": 2,
+        "type-label": 11,
+        "type-control": 12,
+        "type-body": 14,
+        "type-title": 24,
+        "type-display": 38,
+        "mesh": 20,
+        "inspector": 268
+      },
+      "palette": {
+        "aluminum": {
+          "deck": "#d5d6d5",
+          "plate": "#e0e1df",
+          "well": "#c4c6c6",
+          "paper": "#e7e8e6",
+          "ink": "#202225",
+          "muted": "#505459",
+          "edge": "#999c9d",
+          "glint": "#ffffffaa",
+          "focus": "#005bbc",
+          "ok": "#126342",
+          "fault": "#a52419",
+          "draft": "#28578b",
+          "grid": "#cdeaff18",
+          "major": "#cdeaff23",
+          "trace": "#e3f3ff"
+        },
+        "steel": {
+          "deck": "#393d42",
+          "plate": "#454a50",
+          "well": "#2d3035",
+          "paper": "#32363b",
+          "ink": "#f1f2f3",
+          "muted": "#c1c5cb",
+          "edge": "#202328",
+          "glint": "#ffffff25",
+          "focus": "#87cfff",
+          "ok": "#77e7ac",
+          "fault": "#ffaaa2",
+          "draft": "#203f61",
+          "grid": "#aed4fb14",
+          "major": "#aed4fb20",
+          "trace": "#d9ebff"
+        }
+      }
+    },
+    "motion": {
+      "down": 45,
+      "up": 125,
+      "change": 160,
+      "confirm": 320,
+      "releaseCurve": [
+        0.16,
+        0.9,
+        0.23,
+        1.22
+      ],
+      "ease": [
+        0.25,
+        0.1,
+        0.25,
+        1
+      ],
+      "travel": 2,
+      "soundDefault": false,
+      "hapticsDefault": false
+    },
+    "materials": {
+      "keys": {
+        "bone": {
+          "face": "#e9e7e2",
+          "lip": "#85827e",
+          "legend": "#242529",
+          "topHighlight": 0.72,
+          "finish": "plastic",
+          "layers": [
+            [
+              165,
+              [
+                0,
+                "#ffffff24"
+              ],
+              [
+                0.55,
+                "#ffffff00"
+              ],
+              [
+                1,
+                "#0000000d"
+              ]
+            ]
+          ],
+          "shadows": [
+            [
+              true,
+              0,
+              1,
+              1,
+              "#ffffffb8"
+            ],
+            [
+              true,
+              1,
+              0,
+              1,
+              "#ffffff45"
+            ],
+            [
+              true,
+              -1,
+              -1,
+              2,
+              "#00000033"
+            ],
+            [
+              false,
+              0,
+              2,
+              0,
+              "#85827e"
+            ],
+            [
+              false,
+              1,
+              3,
+              2,
+              "#00000066"
+            ],
+            [
+              false,
+              2,
+              5,
+              6,
+              "#00000044"
+            ]
+          ]
+        },
+        "resin": {
+          "face": "#323337",
+          "lip": "#16171a",
+          "legend": "#f6f7f8",
+          "topHighlight": 0.32,
+          "finish": "plastic",
+          "layers": [
+            [
+              165,
+              [
+                0,
+                "#ffffff24"
+              ],
+              [
+                0.55,
+                "#ffffff00"
+              ],
+              [
+                1,
+                "#0000000d"
+              ]
+            ]
+          ],
+          "shadows": [
+            [
+              true,
+              0,
+              1,
+              1,
+              "#ffffff52"
+            ],
+            [
+              true,
+              1,
+              0,
+              1,
+              "#ffffff45"
+            ],
+            [
+              true,
+              -1,
+              -1,
+              2,
+              "#00000033"
+            ],
+            [
+              false,
+              0,
+              2,
+              0,
+              "#16171a"
+            ],
+            [
+              false,
+              1,
+              3,
+              2,
+              "#00000066"
+            ],
+            [
+              false,
+              2,
+              5,
+              6,
+              "#00000044"
+            ]
+          ]
+        },
+        "metal": {
+          "face": "#c5c8cb",
+          "lip": "#787c82",
+          "legend": "#242529",
+          "topHighlight": 0.72,
+          "finish": "metal",
+          "layers": [
+            [
+              180,
+              [
+                0,
+                "#ffffffeb"
+              ],
+              [
+                0.13,
+                "#ffffff00"
+              ],
+              [
+                0.48,
+                "#ffffff22"
+              ],
+              [
+                0.94,
+                "#00000011"
+              ],
+              [
+                1,
+                "#ffffff77"
+              ]
+            ],
+            [
+              107,
+              [
+                0,
+                "#ffffff11"
+              ],
+              [
+                0.42,
+                "#ffffff66"
+              ],
+              [
+                1,
+                "#00000011"
+              ]
+            ]
+          ],
+          "shadows": [
+            [
+              true,
+              0,
+              1,
+              1,
+              "#ffffffb8"
+            ],
+            [
+              true,
+              1,
+              0,
+              1,
+              "#ffffff45"
+            ],
+            [
+              true,
+              -1,
+              -1,
+              2,
+              "#00000033"
+            ],
+            [
+              false,
+              0,
+              2,
+              0,
+              "#787c82"
+            ],
+            [
+              false,
+              1,
+              3,
+              2,
+              "#00000066"
+            ],
+            [
+              false,
+              2,
+              5,
+              6,
+              "#00000044"
+            ]
+          ]
+        },
+        "signal": {
+          "face": "#ff601e",
+          "lip": "#ad3106",
+          "legend": "#211709",
+          "topHighlight": 0.72,
+          "finish": "signal",
+          "layers": [
+            [
+              155,
+              [
+                0,
+                "#ffac633f"
+              ],
+              [
+                0.65,
+                "#ffac6300"
+              ],
+              [
+                1,
+                "#c937002b"
+              ]
+            ]
+          ],
+          "shadows": [
+            [
+              true,
+              0,
+              1,
+              1,
+              "#ffffffb8"
+            ],
+            [
+              true,
+              1,
+              0,
+              1,
+              "#ffffff45"
+            ],
+            [
+              true,
+              -1,
+              -1,
+              2,
+              "#00000033"
+            ],
+            [
+              false,
+              0,
+              2,
+              0,
+              "#ad3106"
+            ],
+            [
+              false,
+              1,
+              3,
+              2,
+              "#00000066"
+            ],
+            [
+              false,
+              2,
+              5,
+              6,
+              "#00000044"
+            ]
+          ]
+        },
+        "marine": {
+          "face": "#4fa4cd",
+          "lip": "#206481",
+          "legend": "#0d2032",
+          "topHighlight": 0.72,
+          "finish": "plastic",
+          "layers": [
+            [
+              165,
+              [
+                0,
+                "#ffffff24"
+              ],
+              [
+                0.55,
+                "#ffffff00"
+              ],
+              [
+                1,
+                "#0000000d"
+              ]
+            ]
+          ],
+          "shadows": [
+            [
+              true,
+              0,
+              1,
+              1,
+              "#ffffffb8"
+            ],
+            [
+              true,
+              1,
+              0,
+              1,
+              "#ffffff45"
+            ],
+            [
+              true,
+              -1,
+              -1,
+              2,
+              "#00000033"
+            ],
+            [
+              false,
+              0,
+              2,
+              0,
+              "#206481"
+            ],
+            [
+              false,
+              1,
+              3,
+              2,
+              "#00000066"
+            ],
+            [
+              false,
+              2,
+              5,
+              6,
+              "#00000044"
+            ]
+          ]
+        },
+        "rose": {
+          "face": "#eab8b9",
+          "lip": "#ab7275",
+          "legend": "#242529",
+          "topHighlight": 0.72,
+          "finish": "plastic",
+          "layers": [
+            [
+              165,
+              [
+                0,
+                "#ffffff24"
+              ],
+              [
+                0.55,
+                "#ffffff00"
+              ],
+              [
+                1,
+                "#0000000d"
+              ]
+            ]
+          ],
+          "shadows": [
+            [
+              true,
+              0,
+              1,
+              1,
+              "#ffffffb8"
+            ],
+            [
+              true,
+              1,
+              0,
+              1,
+              "#ffffff45"
+            ],
+            [
+              true,
+              -1,
+              -1,
+              2,
+              "#00000033"
+            ],
+            [
+              false,
+              0,
+              2,
+              0,
+              "#ab7275"
+            ],
+            [
+              false,
+              1,
+              3,
+              2,
+              "#00000066"
+            ],
+            [
+              false,
+              2,
+              5,
+              6,
+              "#00000044"
+            ]
+          ]
+        }
+      },
+      "gradients": {
+        "plastic": [
+          [
+            165,
+            [
+              0,
+              "#ffffff24"
+            ],
+            [
+              0.55,
+              "#ffffff00"
+            ],
+            [
+              1,
+              "#0000000d"
+            ]
+          ]
+        ],
+        "metal": [
+          [
+            180,
+            [
+              0,
+              "#ffffffeb"
+            ],
+            [
+              0.13,
+              "#ffffff00"
+            ],
+            [
+              0.48,
+              "#ffffff22"
+            ],
+            [
+              0.94,
+              "#00000011"
+            ],
+            [
+              1,
+              "#ffffff77"
+            ]
+          ],
+          [
+            107,
+            [
+              0,
+              "#ffffff11"
+            ],
+            [
+              0.42,
+              "#ffffff66"
+            ],
+            [
+              1,
+              "#00000011"
+            ]
+          ]
+        ],
+        "signal": [
+          [
+            155,
+            [
+              0,
+              "#ffac633f"
+            ],
+            [
+              0.65,
+              "#ffac6300"
+            ],
+            [
+              1,
+              "#c937002b"
+            ]
+          ]
+        ],
+        "deck": [
+          [
+            110,
+            [
+              0,
+              "#ffffff11"
+            ],
+            [
+              0.45,
+              "#ffffff00"
+            ],
+            [
+              1,
+              "#00000008"
+            ]
+          ]
+        ],
+        "plate": [
+          [
+            172,
+            [
+              0,
+              "#ffffff15"
+            ],
+            [
+              0.75,
+              "#ffffff00"
+            ]
+          ]
+        ],
+        "latched": [
+          [
+            180,
+            [
+              0,
+              "#ffffff0d"
+            ],
+            [
+              1,
+              "#00000011"
+            ]
+          ]
+        ],
+        "glass": [
+          [
+            155,
+            [
+              0.08,
+              "#ffffff0f"
+            ],
+            [
+              0.4,
+              "#ffffff00"
+            ]
+          ]
+        ]
+      },
+      "socket": "#1c1d20",
+      "shadowFields": [
+        "inset",
+        "dx",
+        "dy",
+        "blur",
+        "color"
+      ],
+      "down": [
+        [
+          true,
+          0,
+          2,
+          3,
+          "#00000055"
+        ],
+        [
+          true,
+          0,
+          0,
+          0,
+          "#00000033"
+        ],
+        [
+          false,
+          0,
+          -1,
+          1,
+          "#00000088"
+        ]
+      ],
+      "latched": [
+        [
+          true,
+          0,
+          1,
+          0,
+          "#ffffff36"
+        ],
+        [
+          true,
+          0,
+          0,
+          3,
+          "#00000088"
+        ],
+        [
+          false,
+          0,
+          1,
+          0,
+          "#151619"
+        ]
+      ],
+      "downBrightness": 0.91,
+      "grain": {
+        "tile": 140,
+        "octaves": 3,
+        "frequency": 0.85,
+        "opacity": 0.145,
+        "monochrome": true,
+        "stationary": true
+      },
+      "glass": {
+        "rim": "#242629",
+        "dot": "#ffffff08",
+        "unlit": "#373a3d",
+        "base": "#16191d",
+        "ink": "#f6f7f8"
+      },
+      "switch": {
+        "rail": "#55595d",
+        "on": "#ff601e",
+        "thumb": [
+          "#fcfcfa",
+          "#cecfcd"
+        ]
+      },
+      "fader": {
+        "rail": "#2a2c30",
+        "ribPitch": 4,
+        "ribs": [
+          "#e8e9e9",
+          "#a7a8a9",
+          "#f9f9f8"
+        ]
+      },
+      "dial": {
+        "tickStepDegrees": 13.5,
+        "pointer": [
+          "#ff7c35",
+          "#ff601e"
+        ],
+        "face": [
+          "#53555a",
+          "#28292c"
+        ]
+      },
+      "planes": {
+        "deck": {
+          "base": "#393d42",
+          "ink": "#f1f2f3",
+          "grain": true
+        },
+        "plate": {
+          "base": "#454a50",
+          "ink": "#f1f2f3",
+          "grain": true
+        },
+        "paper": {
+          "base": "#32363b",
+          "ink": "#f1f2f3",
+          "grain": false
+        },
+        "well": {
+          "base": "#2d3035",
+          "ink": "#f1f2f3",
+          "grain": false
+        },
+        "draft": {
+          "base": "#203f61",
+          "ink": "#d9ebff",
+          "grain": true
+        }
+      },
+      "rubber": {
+        "base": "#2a2c30",
+        "recess": [
+          [
+            true,
+            0,
+            1,
+            3,
+            "#00000066"
+          ],
+          [
+            false,
+            0,
+            1,
+            0,
+            "#ffffff25"
+          ]
+        ]
+      }
+    },
+    "semantic": {
+      "chassis": "#393d42",
+      "rail": "#454a50",
+      "socket": "#2d3035",
+      "content": "#32363b",
+      "label": "#f1f2f3",
+      "secondaryLabel": "#c1c5cb",
+      "selection": "#87cfff",
+      "focus": "#87cfff",
+      "success": "#77e7ac",
+      "error": "#ffaaa2",
+      "drafting": "#203f61",
+      "annotation": "#d9ebff",
+      "separator": "#202328",
+      "returnEdge": "#ffffff25",
+      "primary": {
+        "face": "#ff601e",
+        "lip": "#ad3106",
+        "legend": "#211709",
+        "topHighlight": 0.72,
+        "finish": "signal"
+      },
+      "command": {
+        "face": "#e9e7e2",
+        "lip": "#85827e",
+        "legend": "#242529",
+        "topHighlight": 0.72,
+        "finish": "plastic"
+      },
+      "precision": {
+        "face": "#c5c8cb",
+        "lip": "#787c82",
+        "legend": "#242529",
+        "topHighlight": 0.72,
+        "finish": "metal"
+      },
+      "transport": {
+        "face": "#323337",
+        "lip": "#16171a",
+        "legend": "#f6f7f8",
+        "topHighlight": 0.32,
+        "finish": "plastic"
+      },
+      "channelA": {
+        "face": "#4fa4cd",
+        "lip": "#206481",
+        "legend": "#0d2032",
+        "topHighlight": 0.72,
+        "finish": "plastic"
+      },
+      "channelB": {
+        "face": "#eab8b9",
+        "lip": "#ab7275",
+        "legend": "#242529",
+        "topHighlight": 0.72,
+        "finish": "plastic"
+      },
+      "pilot": "#ff7c35",
+      "readout": {
+        "rim": "#242629",
+        "dot": "#ffffff08",
+        "unlit": "#373a3d",
+        "base": "#16191d",
+        "ink": "#f6f7f8"
+      },
+      "selectionWash": 0.1
+    },
+    "components": {
+      "units": {
+        "size": "logical px",
+        "motion": "ms",
+        "angle": "degrees clockwise from twelve",
+        "color": "sRGB #RRGGBB or #RRGGBBAA"
+      },
+      "key": {
+        "height": 32,
+        "compact": 28,
+        "touchTarget": 44,
+        "radius": 5,
+        "inset": 1,
+        "lip": 2,
+        "focusWidth": 2,
+        "focusGap": 3,
+        "materials": {
+          "command": {
+            "face": "#e9e7e2",
+            "lip": "#85827e",
+            "legend": "#242529",
+            "topHighlight": 0.72,
+            "finish": "plastic"
+          },
+          "navigation": {
+            "face": "#c5c8cb",
+            "lip": "#787c82",
+            "legend": "#242529",
+            "topHighlight": 0.72,
+            "finish": "metal"
+          },
+          "transport": {
+            "face": "#323337",
+            "lip": "#16171a",
+            "legend": "#f6f7f8",
+            "topHighlight": 0.32,
+            "finish": "plastic"
+          },
+          "primary": {
+            "face": "#ff601e",
+            "lip": "#ad3106",
+            "legend": "#211709",
+            "topHighlight": 0.72,
+            "finish": "signal"
+          },
+          "channelA": {
+            "face": "#4fa4cd",
+            "lip": "#206481",
+            "legend": "#0d2032",
+            "topHighlight": 0.72,
+            "finish": "plastic"
+          },
+          "channelB": {
+            "face": "#eab8b9",
+            "lip": "#ab7275",
+            "legend": "#242529",
+            "topHighlight": 0.72,
+            "finish": "plastic"
+          }
+        },
+        "states": {
+          "rest": {
+            "travel": 0
+          },
+          "hover": {
+            "brightness": 1.07
+          },
+          "down": {
+            "travel": 2,
+            "time": 45
+          },
+          "release": {
+            "travel": 0,
+            "time": 125,
+            "curve": [
+              0.16,
+              0.9,
+              0.23,
+              1.22
+            ]
+          },
+          "latched": {
+            "travel": 1,
+            "face": "#323337",
+            "glyph": "#ff7c35"
+          },
+          "disabled": {
+            "opacity": 0.46,
+            "interactive": false
+          }
+        },
+        "activate": [
+          "release-inside",
+          "Enter",
+          "Space"
+        ],
+        "cancel": [
+          "release-outside",
+          "pointer-cancel",
+          "focus-loss"
+        ],
+        "faceRadius": 4,
+        "paddingX": 11,
+        "iconGap": 7
+      },
+      "dial": {
+        "side": 82,
+        "minAngle": -135,
+        "sweep": 270,
+        "dragSpan": 170,
+        "pointer": [
+          12,
+          25,
+          3
+        ],
+        "keys": [
+          "ArrowLeft",
+          "ArrowDown",
+          "ArrowUp",
+          "ArrowRight",
+          "Home",
+          "End"
+        ]
+      },
+      "fader": {
+        "rail": 6,
+        "thumb": [
+          20,
+          25
+        ],
+        "inset": 10,
+        "orientation": "horizontal",
+        "clamp": true
+      },
+      "switch": {
+        "width": 36,
+        "height": 20,
+        "thumb": 16,
+        "inset": 2,
+        "travel": 16,
+        "time": 125
+      },
+      "meter": {
+        "segments": 25,
+        "gap": 2,
+        "height": 10,
+        "lit": "#ff7c35",
+        "surface": "#16191d"
+      },
+      "draft": {
+        "pitch": 20,
+        "majorEvery": 5,
+        "line": 1,
+        "origin": "center of a cell",
+        "scope": "empty",
+        "worldSteps": [
+          1,
+          2,
+          5
+        ],
+        "fadeAtPixels": 3,
+        "hideAtPixels": 1,
+        "exampleMillimeters": 10
+      },
+      "layout": {
+        "toolbar": 52,
+        "status": 30,
+        "inspector": 268,
+        "minWorkspaceFraction": 0.6,
+        "baseline": [
+          1280,
+          800
+        ],
+        "primaryPerGroup": 1,
+        "compactAt": 1040,
+        "stackAt": 760,
+        "groupGap": 16,
+        "keyGap": 4,
+        "inset": 16,
+        "row": 30,
+        "field": 32,
+        "scope": "desktop-editor"
+      },
+      "type": {
+        "body": [
+          "Inter",
+          450,
+          14,
+          20
+        ],
+        "action": [
+          "Inter",
+          560,
+          12,
+          16
+        ],
+        "group": [
+          "Inter",
+          640,
+          14,
+          20
+        ],
+        "legend": [
+          "IBM Plex Mono",
+          500,
+          11,
+          15
+        ],
+        "display": [
+          "IBM Plex Mono",
+          500,
+          38,
+          46
+        ],
+        "title": [
+          "Inter",
+          560,
+          24,
+          30
+        ]
+      },
+      "reducedMotion": {
+        "travel": 0,
+        "transition": 0,
+        "preserve": [
+          "shadow",
+          "text",
+          "latched",
+          "focus"
+        ]
+      },
+      "sound": {
+        "default": false,
+        "requiresUserGesture": true
+      },
+      "field": {
+        "radius": 4,
+        "paddingYX": [
+          5,
+          8
+        ],
+        "border": 1,
+        "font": 13,
+        "background": "#32363b"
+      },
+      "glass": {
+        "radius": 7,
+        "border": 2,
+        "paddingYX": [
+          12,
+          14
+        ],
+        "dotPitch": 3
+      },
+      "selection": {
+        "mark": 16,
+        "gap": 8,
+        "chip": 24,
+        "selected": "#87cfff"
+      },
+      "navigation": {
+        "row": 32,
+        "rail": 216,
+        "tab": 32,
+        "underline": 2,
+        "indent": 16
+      },
+      "data": {
+        "row": 30,
+        "cellPad": 8,
+        "header": 32,
+        "bar": 2
+      },
+      "feedback": {
+        "badge": 20,
+        "lamp": 8,
+        "noticePad": 12,
+        "noticeGap": 8
+      },
+      "overlay": {
+        "dialogMax": 480,
+        "menuPad": 4,
+        "radius": 4,
+        "scrim": "#00000042",
+        "shadow": [
+          2,
+          8,
+          20,
+          "#00000047"
+        ],
+        "tooltipPad": [
+          5,
+          8
+        ]
+      },
+      "organization": {
+        "seam": 1,
+        "splitHit": 12,
+        "grip": 4,
+        "scrollbar": 8
+      },
+      "content": {
+        "proseCh": 68,
+        "formMax": 560,
+        "blockGap": 16,
+        "codeSize": 13
+      },
+      "visualization": {
+        "trace": 2,
+        "nodeWidth": 160,
+        "port": 8,
+        "lane": 32
+      },
+      "system": {
+        "emptyWidth": 360,
+        "stateGap": 12,
+        "placeholderHeight": 12
+      }
+    },
+    "environment": {
+      "profiles": {
+        "compact": {
+          "key": 28,
+          "row": 28,
+          "hit": 28
+        },
+        "standard": {
+          "key": 32,
+          "row": 30,
+          "hit": 32
+        },
+        "touch": {
+          "key": 44,
+          "row": 44,
+          "hit": 44
+        }
+      },
+      "reducedMotion": {
+        "travel": 0,
+        "transition": 0,
+        "preserve": [
+          "shadow",
+          "text",
+          "latched",
+          "focus"
+        ]
+      },
+      "highContrast": {
+        "removeGrain": true,
+        "useSystemColors": true,
+        "outline": 2
+      },
+      "icon": {
+        "viewBox": 24,
+        "size": 17,
+        "stroke": 1.7
+      },
+      "densityUnit": "logical px"
+    },
+    "theme": {
+      "deck": "#393d42",
+      "plate": "#454a50",
+      "well": "#2d3035",
+      "paper": "#32363b",
+      "ink": "#f1f2f3",
+      "muted": "#c1c5cb",
+      "edge": "#202328",
+      "glint": "#ffffff25",
+      "focus": "#87cfff",
+      "ok": "#77e7ac",
+      "fault": "#ffaaa2",
+      "draft": "#203f61",
+      "grid": "#aed4fb14",
+      "major": "#aed4fb20",
+      "trace": "#d9ebff"
+    }
+  }
+}
