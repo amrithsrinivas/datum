@@ -4,6 +4,8 @@
 
 Use the **overlay** groups under components in the resolved finish. Values below are logical units at standard density. Apply [density](../layout/density.md), [states](../interaction/states.md), [timing](../foundations/motion.md) and [accessible operation](../foundations/accessibility.md) to every variant.
 
+**[Shell treatment](../foundations/shell.md)** Inherit the surrounding finish. Keep transient menus, dialogs, prompts and tooltips on quiet opaque surfaces. Preserve focus and selected rows. Use a tinted command well only for a real group. Keep hardware and reflections away from decisions and notices. A temporary appearance preview changes its own subtree and writes neither preference.
+
 Use the lightest interruption that completes the decision. Prefer a local explanation, then a popover, then a modal when underlying work must pause.
 
 | Surface | Construction | Focus and dismissal |

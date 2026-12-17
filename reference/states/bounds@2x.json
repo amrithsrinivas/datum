@@ -2,6 +2,1414 @@
   "scale": 2,
   "order": "left, top, width, height in logical pixels",
   "sections": {
+    "assembly": [
+      {
+        "name": "Fig. 01   /   LA–40Linear ac",
+        "type": "draft drawing-board",
+        "rect": [
+          0,
+          0,
+          624,
+          728
+        ]
+      },
+      {
+        "name": "home",
+        "type": "key metal",
+        "rect": [
+          661.65625,
+          12.5,
+          71.6875,
+          32
+        ]
+      },
+      {
+        "name": "run",
+        "type": "key signal",
+        "rect": [
+          741.34375,
+          12.5,
+          113,
+          32
+        ]
+      },
+      {
+        "name": "Position01\n        \n        ",
+        "type": "fitted emphasis",
+        "rect": [
+          628,
+          56,
+          260,
+          228.6875
+        ]
+      },
+      {
+        "name": "",
+        "type": "indent",
+        "rect": [
+          787.90625,
+          82.390625,
+          42,
+          6
+        ]
+      },
+      {
+        "name": "",
+        "type": "fastener",
+        "rect": [
+          866,
+          81.390625,
+          8,
+          8
+        ]
+      },
+      {
+        "name": "StrokeManual\n            64.",
+        "type": "bezel",
+        "rect": [
+          637,
+          104.546875,
+          242,
+          101.03125
+        ]
+      },
+      {
+        "name": "StrokeManual\n            64.",
+        "type": "display optical",
+        "rect": [
+          643,
+          110.546875,
+          217,
+          89.03125
+        ]
+      },
+      {
+        "name": "distance",
+        "type": "readout",
+        "rect": [
+          744.390625,
+          132.390625,
+          79.203125,
+          47
+        ]
+      },
+      {
+        "name": "travelMeter",
+        "type": "meter",
+        "rect": [
+          656,
+          182.578125,
+          191,
+          8
+        ]
+      },
+      {
+        "name": "",
+        "type": "light-strip",
+        "rect": [
+          867,
+          114.546875,
+          6,
+          75.03125
+        ]
+      },
+      {
+        "name": "stroke",
+        "type": "slider",
+        "rect": [
+          642,
+          211.578125,
+          232,
+          32
+        ]
+      },
+      {
+        "name": "Velocity02\n        \n        ",
+        "type": "fitted tune",
+        "rect": [
+          628,
+          287.6875,
+          260,
+          149.8125
+        ]
+      },
+      {
+        "name": "",
+        "type": "indent short push",
+        "rect": [
+          824.90625,
+          314.578125,
+          24,
+          5
+        ]
+      },
+      {
+        "name": "",
+        "type": "dial",
+        "rect": [
+          642,
+          336.234375,
+          82,
+          82
+        ]
+      },
+      {
+        "name": "",
+        "type": "machining",
+        "rect": [
+          627,
+          321.234375,
+          112,
+          112
+        ]
+      },
+      {
+        "name": "",
+        "type": "fastener push",
+        "rect": [
+          751.5,
+          404.234375,
+          8,
+          8
+        ]
+      },
+      {
+        "name": "speed",
+        "type": "readout",
+        "rect": [
+          818.71875,
+          341.4375,
+          25.3125,
+          30
+        ]
+      },
+      {
+        "name": "slower",
+        "type": "key compact",
+        "rect": [
+          790,
+          380.03125,
+          39,
+          28
+        ]
+      },
+      {
+        "name": "faster",
+        "type": "key compact",
+        "rect": [
+          832,
+          380.03125,
+          39,
+          28
+        ]
+      },
+      {
+        "name": "Housing03\n        \n        S",
+        "type": "fitted",
+        "rect": [
+          628,
+          440.5,
+          260,
+          125.671875
+        ]
+      },
+      {
+        "name": "Satin silver",
+        "type": "key swatch",
+        "rect": [
+          642,
+          489.0625,
+          50.5,
+          32
+        ]
+      },
+      {
+        "name": "Graphite",
+        "type": "key swatch",
+        "rect": [
+          702.5,
+          489.0625,
+          50.5,
+          32
+        ]
+      },
+      {
+        "name": "Marine blue",
+        "type": "key swatch",
+        "rect": [
+          763,
+          489.0625,
+          50.5,
+          32
+        ]
+      },
+      {
+        "name": "Rose",
+        "type": "key swatch",
+        "rect": [
+          823.5,
+          489.0625,
+          50.5,
+          32
+        ]
+      },
+      {
+        "name": "",
+        "type": "indent short push",
+        "rect": [
+          834,
+          536.984375,
+          24,
+          5
+        ]
+      },
+      {
+        "name": "",
+        "type": "fastener",
+        "rect": [
+          866,
+          535.484375,
+          8,
+          8
+        ]
+      },
+      {
+        "name": "View options04\n        Dimen",
+        "type": "fitted viewing",
+        "rect": [
+          628,
+          569.171875,
+          260,
+          113.828125
+        ]
+      },
+      {
+        "name": "",
+        "type": "indent short push",
+        "rect": [
+          824.90625,
+          596.078125,
+          24,
+          5
+        ]
+      },
+      {
+        "name": "showDims",
+        "type": "",
+        "rect": [
+          838,
+          617.734375,
+          36,
+          20
+        ]
+      },
+      {
+        "name": "showAxis",
+        "type": "",
+        "rect": [
+          838,
+          643.734375,
+          36,
+          20
+        ]
+      },
+      {
+        "name": "",
+        "type": "fitted vent",
+        "rect": [
+          628,
+          686,
+          260,
+          38
+        ]
+      },
+      {
+        "name": "",
+        "type": "fastener",
+        "rect": [
+          642,
+          701,
+          8,
+          8
+        ]
+      },
+      {
+        "name": "",
+        "type": "perforation",
+        "rect": [
+          662,
+          696,
+          96,
+          18
+        ]
+      },
+      {
+        "name": "",
+        "type": "indent push",
+        "rect": [
+          812,
+          702,
+          42,
+          6
+        ]
+      },
+      {
+        "name": "",
+        "type": "fastener",
+        "rect": [
+          866,
+          701,
+          8,
+          8
+        ]
+      }
+    ],
+    "bench": [
+      {
+        "name": "Fig. 01   /   Key assembly\n ",
+        "type": "draft drawing",
+        "rect": [
+          0,
+          0,
+          892,
+          322.390625
+        ]
+      },
+      {
+        "name": "test",
+        "type": "panel line",
+        "rect": [
+          0,
+          322.390625,
+          892,
+          75
+        ]
+      },
+      {
+        "name": "Cycles 000",
+        "type": "display",
+        "rect": [
+          551.1875,
+          338.390625,
+          127.890625,
+          43
+        ]
+      },
+      {
+        "name": "reset",
+        "type": "key metal",
+        "rect": [
+          695.078125,
+          343.890625,
+          55.921875,
+          32
+        ]
+      },
+      {
+        "name": "start",
+        "type": "key signal",
+        "rect": [
+          759,
+          343.890625,
+          100,
+          32
+        ]
+      },
+      {
+        "name": "Material finishesBone#E9E7E2",
+        "type": "panel",
+        "rect": [
+          0,
+          397.390625,
+          892,
+          144.59375
+        ]
+      },
+      {
+        "name": "Bone#E9E7E2",
+        "type": "spec",
+        "rect": [
+          33,
+          459.140625,
+          119.328125,
+          58.84375
+        ]
+      },
+      {
+        "name": "Bone",
+        "type": "key ",
+        "rect": [
+          33,
+          459.140625,
+          119.328125,
+          32
+        ]
+      },
+      {
+        "name": "Resin#323337",
+        "type": "spec",
+        "rect": [
+          174.328125,
+          459.140625,
+          119.328125,
+          58.84375
+        ]
+      },
+      {
+        "name": "Resin",
+        "type": "key black",
+        "rect": [
+          174.328125,
+          459.140625,
+          119.328125,
+          32
+        ]
+      },
+      {
+        "name": "Metal#C5C8CB",
+        "type": "spec",
+        "rect": [
+          315.65625,
+          459.140625,
+          119.34375,
+          58.84375
+        ]
+      },
+      {
+        "name": "Metal",
+        "type": "key metal",
+        "rect": [
+          315.65625,
+          459.140625,
+          119.34375,
+          32
+        ]
+      },
+      {
+        "name": "Marine#4FA4CD",
+        "type": "spec",
+        "rect": [
+          457,
+          459.140625,
+          119.328125,
+          58.84375
+        ]
+      },
+      {
+        "name": "Marine",
+        "type": "key blue",
+        "rect": [
+          457,
+          459.140625,
+          119.328125,
+          32
+        ]
+      },
+      {
+        "name": "Rose#EAB8B9",
+        "type": "spec",
+        "rect": [
+          598.328125,
+          459.140625,
+          119.328125,
+          58.84375
+        ]
+      },
+      {
+        "name": "Rose",
+        "type": "key pink",
+        "rect": [
+          598.328125,
+          459.140625,
+          119.328125,
+          32
+        ]
+      },
+      {
+        "name": "Signal#FF601E",
+        "type": "spec",
+        "rect": [
+          739.65625,
+          459.140625,
+          119.34375,
+          58.84375
+        ]
+      },
+      {
+        "name": "Signal",
+        "type": "key signal",
+        "rect": [
+          739.65625,
+          459.140625,
+          119.34375,
+          32
+        ]
+      },
+      {
+        "name": "Interaction statesPreviewRes",
+        "type": "panel",
+        "rect": [
+          0,
+          541.984375,
+          892,
+          144.59375
+        ]
+      },
+      {
+        "name": "PreviewRest",
+        "type": "spec",
+        "rect": [
+          33,
+          603.734375,
+          119.328125,
+          58.84375
+        ]
+      },
+      {
+        "name": "Preview",
+        "type": "key metal rest",
+        "rect": [
+          33,
+          603.734375,
+          119.328125,
+          32
+        ]
+      },
+      {
+        "name": "PreviewHover",
+        "type": "spec",
+        "rect": [
+          174.328125,
+          603.734375,
+          119.328125,
+          58.84375
+        ]
+      },
+      {
+        "name": "Preview",
+        "type": "key metal hover",
+        "rect": [
+          174.328125,
+          603.734375,
+          119.328125,
+          32
+        ]
+      },
+      {
+        "name": "PreviewDown",
+        "type": "spec",
+        "rect": [
+          315.65625,
+          603.734375,
+          119.34375,
+          58.84375
+        ]
+      },
+      {
+        "name": "Preview",
+        "type": "key metal down",
+        "rect": [
+          315.65625,
+          603.734375,
+          119.34375,
+          32
+        ]
+      },
+      {
+        "name": "PreviewLatched",
+        "type": "spec",
+        "rect": [
+          457,
+          603.734375,
+          119.328125,
+          58.84375
+        ]
+      },
+      {
+        "name": "Preview",
+        "type": "key metal latched",
+        "rect": [
+          457,
+          603.734375,
+          119.328125,
+          32
+        ]
+      },
+      {
+        "name": "PreviewFocus",
+        "type": "spec",
+        "rect": [
+          598.328125,
+          603.734375,
+          119.328125,
+          58.84375
+        ]
+      },
+      {
+        "name": "Preview",
+        "type": "key metal focus",
+        "rect": [
+          598.328125,
+          603.734375,
+          119.328125,
+          32
+        ]
+      },
+      {
+        "name": "PreviewDisabled",
+        "type": "spec",
+        "rect": [
+          739.65625,
+          603.734375,
+          119.34375,
+          58.84375
+        ]
+      },
+      {
+        "name": "Preview",
+        "type": "key metal disabled",
+        "rect": [
+          739.65625,
+          603.734375,
+          119.34375,
+          32
+        ]
+      }
+    ],
+    "materials": [
+      {
+        "name": "Optical window\n    \n      \n ",
+        "type": "panel",
+        "rect": [
+          0,
+          0,
+          892,
+          345.75
+        ]
+      },
+      {
+        "name": "",
+        "type": "draft",
+        "rect": [
+          33,
+          57.75,
+          399,
+          268
+        ]
+      },
+      {
+        "name": "",
+        "type": "fitted emphasis",
+        "rect": [
+          105.31619262695312,
+          183.16412353515625,
+          254.36764526367188,
+          134.1717529296875
+        ]
+      },
+      {
+        "name": "",
+        "type": "bezel",
+        "rect": [
+          115.9715576171875,
+          149.33627319335938,
+          233.056884765625,
+          122.82742309570312
+        ]
+      },
+      {
+        "name": "",
+        "type": "display optical",
+        "rect": [
+          130.98648071289062,
+          122.17791748046875,
+          203.02706909179688,
+          107.1441650390625
+        ]
+      },
+      {
+        "name": "Hardware  / enlarged details",
+        "type": "panel",
+        "rect": [
+          0,
+          345.75,
+          892,
+          192.75
+        ]
+      },
+      {
+        "name": "",
+        "type": "fastener",
+        "rect": [
+          110.25,
+          429.5,
+          40,
+          40
+        ]
+      },
+      {
+        "name": "",
+        "type": "indent",
+        "rect": [
+          290.3500061035156,
+          442.29998779296875,
+          100.80001831054688,
+          14.4000244140625
+        ]
+      },
+      {
+        "name": "",
+        "type": "perforation",
+        "rect": [
+          436.04998779296875,
+          427.9000244140625,
+          230.4000244140625,
+          43.199951171875
+        ]
+      },
+      {
+        "name": "",
+        "type": "machining",
+        "rect": [
+          688.9500122070312,
+          376.70001220703125,
+          145.60003662109375,
+          145.5999755859375
+        ]
+      },
+      {
+        "name": "Shell finishesSteel / Blue64",
+        "type": "panel",
+        "rect": [
+          0,
+          538.5,
+          892,
+          274.71875
+        ]
+      },
+      {
+        "name": "Steel / Blue64.0 mm",
+        "type": "dt pair",
+        "rect": [
+          33,
+          596.25,
+          194.5,
+          90.484375
+        ]
+      },
+      {
+        "name": "Steel / Blue",
+        "type": "fitted emphasis",
+        "rect": [
+          37,
+          600.25,
+          186.5,
+          29.84375
+        ]
+      },
+      {
+        "name": "",
+        "type": "fastener",
+        "rect": [
+          207.5,
+          609.671875,
+          8,
+          8
+        ]
+      },
+      {
+        "name": "64.0 mm",
+        "type": "bezel",
+        "rect": [
+          37,
+          630.09375,
+          186.5,
+          52.640625
+        ]
+      },
+      {
+        "name": "64.0 mm",
+        "type": "display optical",
+        "rect": [
+          42,
+          635.09375,
+          176.5,
+          42.640625
+        ]
+      },
+      {
+        "name": "Steel / Rose64.0 mm",
+        "type": "dt pair",
+        "rect": [
+          243.5,
+          596.25,
+          194.5,
+          90.484375
+        ]
+      },
+      {
+        "name": "Steel / Rose",
+        "type": "fitted emphasis",
+        "rect": [
+          247.5,
+          600.25,
+          186.5,
+          29.84375
+        ]
+      },
+      {
+        "name": "",
+        "type": "fastener",
+        "rect": [
+          418,
+          609.671875,
+          8,
+          8
+        ]
+      },
+      {
+        "name": "64.0 mm",
+        "type": "bezel",
+        "rect": [
+          247.5,
+          630.09375,
+          186.5,
+          52.640625
+        ]
+      },
+      {
+        "name": "64.0 mm",
+        "type": "display optical",
+        "rect": [
+          252.5,
+          635.09375,
+          176.5,
+          42.640625
+        ]
+      },
+      {
+        "name": "Steel / Graphite64.0 mm",
+        "type": "dt pair",
+        "rect": [
+          454,
+          596.25,
+          194.5,
+          90.484375
+        ]
+      },
+      {
+        "name": "Steel / Graphite",
+        "type": "fitted emphasis",
+        "rect": [
+          458,
+          600.25,
+          186.5,
+          29.84375
+        ]
+      },
+      {
+        "name": "",
+        "type": "fastener",
+        "rect": [
+          628.5,
+          609.671875,
+          8,
+          8
+        ]
+      },
+      {
+        "name": "64.0 mm",
+        "type": "bezel",
+        "rect": [
+          458,
+          630.09375,
+          186.5,
+          52.640625
+        ]
+      },
+      {
+        "name": "64.0 mm",
+        "type": "display optical",
+        "rect": [
+          463,
+          635.09375,
+          176.5,
+          42.640625
+        ]
+      },
+      {
+        "name": "Steel / Pearl64.0 mm",
+        "type": "dt pair",
+        "rect": [
+          664.5,
+          596.25,
+          194.5,
+          90.484375
+        ]
+      },
+      {
+        "name": "Steel / Pearl",
+        "type": "fitted emphasis",
+        "rect": [
+          668.5,
+          600.25,
+          186.5,
+          29.84375
+        ]
+      },
+      {
+        "name": "",
+        "type": "fastener",
+        "rect": [
+          839,
+          609.671875,
+          8,
+          8
+        ]
+      },
+      {
+        "name": "64.0 mm",
+        "type": "bezel",
+        "rect": [
+          668.5,
+          630.09375,
+          186.5,
+          52.640625
+        ]
+      },
+      {
+        "name": "64.0 mm",
+        "type": "display optical",
+        "rect": [
+          673.5,
+          635.09375,
+          176.5,
+          42.640625
+        ]
+      },
+      {
+        "name": "Aluminum / Blue64.0 mm",
+        "type": "dt pair",
+        "rect": [
+          33,
+          702.734375,
+          194.5,
+          90.484375
+        ]
+      },
+      {
+        "name": "Aluminum / Blue",
+        "type": "fitted emphasis",
+        "rect": [
+          37,
+          706.734375,
+          186.5,
+          29.84375
+        ]
+      },
+      {
+        "name": "",
+        "type": "fastener",
+        "rect": [
+          207.5,
+          716.15625,
+          8,
+          8
+        ]
+      },
+      {
+        "name": "64.0 mm",
+        "type": "bezel",
+        "rect": [
+          37,
+          736.578125,
+          186.5,
+          52.640625
+        ]
+      },
+      {
+        "name": "64.0 mm",
+        "type": "display optical",
+        "rect": [
+          42,
+          741.578125,
+          176.5,
+          42.640625
+        ]
+      },
+      {
+        "name": "Aluminum / Rose64.0 mm",
+        "type": "dt pair",
+        "rect": [
+          243.5,
+          702.734375,
+          194.5,
+          90.484375
+        ]
+      },
+      {
+        "name": "Aluminum / Rose",
+        "type": "fitted emphasis",
+        "rect": [
+          247.5,
+          706.734375,
+          186.5,
+          29.84375
+        ]
+      },
+      {
+        "name": "",
+        "type": "fastener",
+        "rect": [
+          418,
+          716.15625,
+          8,
+          8
+        ]
+      },
+      {
+        "name": "64.0 mm",
+        "type": "bezel",
+        "rect": [
+          247.5,
+          736.578125,
+          186.5,
+          52.640625
+        ]
+      },
+      {
+        "name": "64.0 mm",
+        "type": "display optical",
+        "rect": [
+          252.5,
+          741.578125,
+          176.5,
+          42.640625
+        ]
+      },
+      {
+        "name": "Aluminum / Graphite64.0 mm",
+        "type": "dt pair",
+        "rect": [
+          454,
+          702.734375,
+          194.5,
+          90.484375
+        ]
+      },
+      {
+        "name": "Aluminum / Graphite",
+        "type": "fitted emphasis",
+        "rect": [
+          458,
+          706.734375,
+          186.5,
+          29.84375
+        ]
+      },
+      {
+        "name": "",
+        "type": "fastener",
+        "rect": [
+          628.5,
+          716.15625,
+          8,
+          8
+        ]
+      },
+      {
+        "name": "64.0 mm",
+        "type": "bezel",
+        "rect": [
+          458,
+          736.578125,
+          186.5,
+          52.640625
+        ]
+      },
+      {
+        "name": "64.0 mm",
+        "type": "display optical",
+        "rect": [
+          463,
+          741.578125,
+          176.5,
+          42.640625
+        ]
+      },
+      {
+        "name": "Aluminum / Pearl64.0 mm",
+        "type": "dt pair",
+        "rect": [
+          664.5,
+          702.734375,
+          194.5,
+          90.484375
+        ]
+      },
+      {
+        "name": "Aluminum / Pearl",
+        "type": "fitted emphasis",
+        "rect": [
+          668.5,
+          706.734375,
+          186.5,
+          29.84375
+        ]
+      },
+      {
+        "name": "",
+        "type": "fastener",
+        "rect": [
+          839,
+          716.15625,
+          8,
+          8
+        ]
+      },
+      {
+        "name": "64.0 mm",
+        "type": "bezel",
+        "rect": [
+          668.5,
+          736.578125,
+          186.5,
+          52.640625
+        ]
+      },
+      {
+        "name": "64.0 mm",
+        "type": "display optical",
+        "rect": [
+          673.5,
+          741.578125,
+          176.5,
+          42.640625
+        ]
+      }
+    ],
+    "contexts": [
+      {
+        "name": "Match the depth to the work\n",
+        "type": "panel",
+        "rect": [
+          0,
+          0,
+          892,
+          412.453125
+        ]
+      },
+      {
+        "name": "Monitor\n          \n         ",
+        "type": "fitted emphasis",
+        "rect": [
+          37,
+          71.75,
+          229,
+          190.328125
+        ]
+      },
+      {
+        "name": "",
+        "type": "indent short push",
+        "rect": [
+          212,
+          90.390625,
+          24,
+          5
+        ]
+      },
+      {
+        "name": "",
+        "type": "fastener",
+        "rect": [
+          244,
+          88.890625,
+          8,
+          8
+        ]
+      },
+      {
+        "name": "Output level\n            72 ",
+        "type": "bezel",
+        "rect": [
+          51,
+          112.046875,
+          201,
+          101.03125
+        ]
+      },
+      {
+        "name": "Output level\n            72 ",
+        "type": "display optical",
+        "rect": [
+          57,
+          118.046875,
+          176,
+          89.03125
+        ]
+      },
+      {
+        "name": "gainValue",
+        "type": "readout",
+        "rect": [
+          163.578125,
+          139.890625,
+          39.609375,
+          47
+        ]
+      },
+      {
+        "name": "",
+        "type": "meter",
+        "rect": [
+          70,
+          190.078125,
+          150,
+          8
+        ]
+      },
+      {
+        "name": "",
+        "type": "light-strip",
+        "rect": [
+          240,
+          122.046875,
+          6,
+          75.03125
+        ]
+      },
+      {
+        "name": "gain",
+        "type": "slider",
+        "rect": [
+          51,
+          219.078125,
+          201,
+          32
+        ]
+      },
+      {
+        "name": "Mute",
+        "type": "fitted",
+        "rect": [
+          37,
+          265.078125,
+          229,
+          42
+        ]
+      },
+      {
+        "name": "gainMute",
+        "type": "",
+        "rect": [
+          216,
+          276.078125,
+          36,
+          20
+        ]
+      },
+      {
+        "name": "Field notesA−A+\n        Read",
+        "type": "paper reading",
+        "rect": [
+          286,
+          67.75,
+          319.984375,
+          314.703125
+        ]
+      },
+      {
+        "name": "A−A+",
+        "type": "shell-bank bank push",
+        "rect": [
+          501.859375,
+          79.75,
+          92.125,
+          36
+        ]
+      },
+      {
+        "name": "smallerType",
+        "type": "key metal compact",
+        "rect": [
+          505.859375,
+          83.75,
+          40.0625,
+          28
+        ]
+      },
+      {
+        "name": "largerType",
+        "type": "key metal compact",
+        "rect": [
+          549.921875,
+          83.75,
+          40.0625,
+          28
+        ]
+      },
+      {
+        "name": "Checklist1 / 3\n        Calib",
+        "type": "touch-sample paper",
+        "rect": [
+          621.984375,
+          67.75,
+          237.015625,
+          260.84375
+        ]
+      },
+      {
+        "name": "",
+        "type": "",
+        "rect": [
+          635.984375,
+          125.59375,
+          16,
+          16
+        ]
+      },
+      {
+        "name": "",
+        "type": "",
+        "rect": [
+          635.984375,
+          174.59375,
+          16,
+          16
+        ]
+      },
+      {
+        "name": "",
+        "type": "",
+        "rect": [
+          635.984375,
+          223.59375,
+          16,
+          16
+        ]
+      },
+      {
+        "name": "taskUndo",
+        "type": "key metal",
+        "rect": [
+          635.984375,
+          268.59375,
+          54.421875,
+          44
+        ]
+      },
+      {
+        "name": "Where detail belongs\n    \n  ",
+        "type": "panel",
+        "rect": [
+          0,
+          412.453125,
+          892,
+          195.28125
+        ]
+      }
+    ],
     "actions": [
       {
         "name": "Command bank\n−+\n1 copy\nPrint",
@@ -242,15 +1650,25 @@
           0,
           259.5,
           892,
-          135.75
+          137.75
+        ]
+      },
+      {
+        "name": "modes",
+        "type": "slot shell-bank",
+        "rect": [
+          33,
+          327.25,
+          121.75,
+          40
         ]
       },
       {
         "name": "Move",
         "type": "key",
         "rect": [
-          36,
-          330.25,
+          37,
+          331.25,
           55.453125,
           32
         ]
@@ -259,8 +1677,8 @@
         "name": "Scale",
         "type": "key",
         "rect": [
-          94.453125,
-          330.25,
+          95.453125,
+          331.25,
           55.296875,
           32
         ]
@@ -270,7 +1688,7 @@
         "type": "",
         "rect": [
           739.078125,
-          336.25,
+          337.25,
           36,
           20
         ]
@@ -284,37 +1702,57 @@
           0,
           0,
           892,
-          263.640625
+          261.234375
         ]
       },
       {
         "name": "Level65 %",
-        "type": "display stretch",
+        "type": "bezel stretch",
         "rect": [
           33,
           67.75,
-          364,
-          111.890625
+          340,
+          109.484375
+        ]
+      },
+      {
+        "name": "Level65 %",
+        "type": "display optical",
+        "rect": [
+          39,
+          73.75,
+          315,
+          97.484375
         ]
       },
       {
         "name": "65 %",
         "type": "readout",
         "rect": [
-          49,
-          102.046875,
-          332,
-          45.59375
+          52,
+          103.046875,
+          289,
+          43.1875
         ]
       },
       {
         "name": "meter",
         "type": "meter",
         "rect": [
-          49,
-          155.640625,
-          332,
-          10
+          52,
+          154.234375,
+          289,
+          8
+        ]
+      },
+      {
+        "name": "",
+        "type": "light-strip",
+        "rect": [
+          361,
+          77.75,
+          6,
+          83.484375
         ]
       },
       {
@@ -322,18 +1760,28 @@
         "type": "dial",
         "rect": [
           405,
-          82.6875,
+          81.484375,
           82,
           82
+        ]
+      },
+      {
+        "name": "",
+        "type": "machining",
+        "rect": [
+          390,
+          66.484375,
+          112,
+          112
         ]
       },
       {
         "name": "fader",
         "type": "slider",
         "rect": [
-          495,
-          100.265625,
-          364,
+          519,
+          99.0625,
+          340,
           32
         ]
       },
@@ -342,7 +1790,7 @@
         "type": "field",
         "rect": [
           112.328125,
-          201.640625,
+          199.234375,
           57,
           32
         ]
@@ -352,7 +1800,7 @@
         "type": "key metal icon",
         "rect": [
           791,
-          201.640625,
+          199.234375,
           32,
           32
         ]
@@ -362,7 +1810,7 @@
         "type": "key metal icon",
         "rect": [
           827,
-          201.640625,
+          199.234375,
           32,
           32
         ]
@@ -372,7 +1820,7 @@
         "type": "panel",
         "rect": [
           0,
-          263.640625,
+          261.234375,
           892,
           150.046875
         ]
@@ -382,7 +1830,7 @@
         "type": "slider",
         "rect": [
           33,
-          351.6875,
+          349.28125,
           388.5,
           32
         ]
@@ -392,7 +1840,7 @@
         "type": "slider",
         "rect": [
           429.5,
-          351.6875,
+          349.28125,
           388.5,
           32
         ]
@@ -632,37 +2080,57 @@
           0,
           0,
           892,
-          213.34375
+          210.9375
         ]
       },
       {
         "name": "Files checked13 / 25",
-        "type": "display",
+        "type": "bezel",
         "rect": [
           33,
           67.75,
           826,
-          83.59375
+          81.1875
+        ]
+      },
+      {
+        "name": "Files checked13 / 25",
+        "type": "display optical",
+        "rect": [
+          39,
+          73.75,
+          801,
+          69.1875
         ]
       },
       {
         "name": "13 / 25",
         "type": "push readout",
         "rect": [
-          696.6875,
-          81.75,
-          146.3125,
-          45.59375
+          688.375,
+          82.75,
+          138.625,
+          43.1875
         ]
       },
       {
         "name": "bar",
         "type": "meter",
         "rect": [
-          49,
-          127.34375,
-          794,
-          10
+          52,
+          125.9375,
+          775,
+          8
+        ]
+      },
+      {
+        "name": "",
+        "type": "light-strip",
+        "rect": [
+          847,
+          77.75,
+          6,
+          55.1875
         ]
       },
       {
@@ -670,7 +2138,7 @@
         "type": "slider",
         "rect": [
           33,
-          151.34375,
+          148.9375,
           826,
           32
         ]
@@ -680,7 +2148,7 @@
         "type": "panel",
         "rect": [
           0,
-          213.34375,
+          210.9375,
           892,
           206.046875
         ]
@@ -690,7 +2158,7 @@
         "type": "notice",
         "rect": [
           33,
-          281.09375,
+          278.6875,
           826,
           44.296875
         ]
@@ -700,7 +2168,7 @@
         "type": "badge",
         "rect": [
           47,
-          293.234375,
+          290.828125,
           20.609375,
           20
         ]
@@ -710,7 +2178,7 @@
         "type": "notice alert",
         "rect": [
           33,
-          337.390625,
+          334.984375,
           826,
           52
         ]
@@ -720,7 +2188,7 @@
         "type": "key compact push",
         "rect": [
           284.375,
-          349.390625,
+          346.984375,
           54.203125,
           28
         ]
@@ -1102,318 +2570,6 @@
           390.625,
           277.046875,
           110.734375,
-          32
-        ]
-      }
-    ],
-    "bench": [
-      {
-        "name": "Fig. 01   /   Key assembly\n ",
-        "type": "draft drawing",
-        "rect": [
-          0,
-          0,
-          892,
-          322.390625
-        ]
-      },
-      {
-        "name": "test",
-        "type": "panel line",
-        "rect": [
-          0,
-          322.390625,
-          892,
-          75
-        ]
-      },
-      {
-        "name": "Cycles 000",
-        "type": "display",
-        "rect": [
-          551.1875,
-          338.390625,
-          127.890625,
-          43
-        ]
-      },
-      {
-        "name": "reset",
-        "type": "key metal",
-        "rect": [
-          695.078125,
-          343.890625,
-          55.921875,
-          32
-        ]
-      },
-      {
-        "name": "start",
-        "type": "key signal",
-        "rect": [
-          759,
-          343.890625,
-          100,
-          32
-        ]
-      },
-      {
-        "name": "Material finishesBone#E9E7E2",
-        "type": "panel",
-        "rect": [
-          0,
-          397.390625,
-          892,
-          144.59375
-        ]
-      },
-      {
-        "name": "Bone#E9E7E2",
-        "type": "spec",
-        "rect": [
-          33,
-          459.140625,
-          119.328125,
-          58.84375
-        ]
-      },
-      {
-        "name": "Bone",
-        "type": "key ",
-        "rect": [
-          33,
-          459.140625,
-          119.328125,
-          32
-        ]
-      },
-      {
-        "name": "Resin#323337",
-        "type": "spec",
-        "rect": [
-          174.328125,
-          459.140625,
-          119.328125,
-          58.84375
-        ]
-      },
-      {
-        "name": "Resin",
-        "type": "key black",
-        "rect": [
-          174.328125,
-          459.140625,
-          119.328125,
-          32
-        ]
-      },
-      {
-        "name": "Metal#C5C8CB",
-        "type": "spec",
-        "rect": [
-          315.65625,
-          459.140625,
-          119.34375,
-          58.84375
-        ]
-      },
-      {
-        "name": "Metal",
-        "type": "key metal",
-        "rect": [
-          315.65625,
-          459.140625,
-          119.34375,
-          32
-        ]
-      },
-      {
-        "name": "Marine#4FA4CD",
-        "type": "spec",
-        "rect": [
-          457,
-          459.140625,
-          119.328125,
-          58.84375
-        ]
-      },
-      {
-        "name": "Marine",
-        "type": "key blue",
-        "rect": [
-          457,
-          459.140625,
-          119.328125,
-          32
-        ]
-      },
-      {
-        "name": "Rose#EAB8B9",
-        "type": "spec",
-        "rect": [
-          598.328125,
-          459.140625,
-          119.328125,
-          58.84375
-        ]
-      },
-      {
-        "name": "Rose",
-        "type": "key pink",
-        "rect": [
-          598.328125,
-          459.140625,
-          119.328125,
-          32
-        ]
-      },
-      {
-        "name": "Signal#FF601E",
-        "type": "spec",
-        "rect": [
-          739.65625,
-          459.140625,
-          119.34375,
-          58.84375
-        ]
-      },
-      {
-        "name": "Signal",
-        "type": "key signal",
-        "rect": [
-          739.65625,
-          459.140625,
-          119.34375,
-          32
-        ]
-      },
-      {
-        "name": "Interaction statesPreviewRes",
-        "type": "panel",
-        "rect": [
-          0,
-          541.984375,
-          892,
-          144.59375
-        ]
-      },
-      {
-        "name": "PreviewRest",
-        "type": "spec",
-        "rect": [
-          33,
-          603.734375,
-          119.328125,
-          58.84375
-        ]
-      },
-      {
-        "name": "Preview",
-        "type": "key metal rest",
-        "rect": [
-          33,
-          603.734375,
-          119.328125,
-          32
-        ]
-      },
-      {
-        "name": "PreviewHover",
-        "type": "spec",
-        "rect": [
-          174.328125,
-          603.734375,
-          119.328125,
-          58.84375
-        ]
-      },
-      {
-        "name": "Preview",
-        "type": "key metal hover",
-        "rect": [
-          174.328125,
-          603.734375,
-          119.328125,
-          32
-        ]
-      },
-      {
-        "name": "PreviewDown",
-        "type": "spec",
-        "rect": [
-          315.65625,
-          603.734375,
-          119.34375,
-          58.84375
-        ]
-      },
-      {
-        "name": "Preview",
-        "type": "key metal down",
-        "rect": [
-          315.65625,
-          603.734375,
-          119.34375,
-          32
-        ]
-      },
-      {
-        "name": "PreviewLatched",
-        "type": "spec",
-        "rect": [
-          457,
-          603.734375,
-          119.328125,
-          58.84375
-        ]
-      },
-      {
-        "name": "Preview",
-        "type": "key metal latched",
-        "rect": [
-          457,
-          603.734375,
-          119.328125,
-          32
-        ]
-      },
-      {
-        "name": "PreviewFocus",
-        "type": "spec",
-        "rect": [
-          598.328125,
-          603.734375,
-          119.328125,
-          58.84375
-        ]
-      },
-      {
-        "name": "Preview",
-        "type": "key metal focus",
-        "rect": [
-          598.328125,
-          603.734375,
-          119.328125,
-          32
-        ]
-      },
-      {
-        "name": "PreviewDisabled",
-        "type": "spec",
-        "rect": [
-          739.65625,
-          603.734375,
-          119.34375,
-          58.84375
-        ]
-      },
-      {
-        "name": "Preview",
-        "type": "key metal disabled",
-        "rect": [
-          739.65625,
-          603.734375,
-          119.34375,
           32
         ]
       }

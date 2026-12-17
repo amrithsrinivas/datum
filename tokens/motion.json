@@ -17,5 +17,6 @@
   ],
   "travel": "{primitives.size.travel}",
   "soundDefault": false,
-  "hapticsDefault": false
+  "hapticsDefault": false,
+  "segmentUpdate": 0
 }

@@ -6,6 +6,7 @@ const root=path.resolve(__dirname,'..'),ref=path.join(root,"reference");
 const url=pathToFileURL(path.join(ref,"index.html")).href;
 const {families}=require("../verification/component-checks.json");
 const capture=process.argv.includes('--capture');
+const sections=['assembly','bench','materials','contexts',...families,'assets'];
 const errors=[];
 async function open(browser,w,h,extra={}){
   const p=await browser.newPage({viewport:{width:w,height:h},offline:true,...extra});
@@ -30,7 +31,7 @@ async function specimens(browser,scale){
     await p.click('#'+theme);
     await p.mouse.move(0,0);
     await p.waitForTimeout(230);
-    for(const id of [...families,'bench','assets']){
+    for(const id of sections){
       await show(p,id);
       const el=p.locator('#'+id);
       const box=await el.boundingBox();
@@ -38,7 +39,7 @@ async function specimens(browser,scale){
       assert(box.height<880 && box.width>790,id);
       const parts=await el.evaluate(s=>{
         const {x,y}=s.getBoundingClientRect();
-        return [...s.querySelectorAll('.key,.dial,.display,.meter,.switch input,.field,.slider,.chip,.table,.notice,.tabs,.splitter,.plot,.empty,.spec,.panel,.draft,.check input,.node,.readout,.badge,.menu,.sheet,.paper')].filter(e=>e.offsetWidth>0).map(e=>{
+        return [...s.querySelectorAll('.key,.dial,.display,.meter,.switch input,.field,.slider,.chip,.table,.notice,.tabs,.splitter,.plot,.empty,.spec,.panel,.draft,.check input,.node,.readout,.badge,.menu,.sheet,.paper,.fitted,.fastener,.indent,.bezel,.light-strip,.machining,.perforation,.shell-bank,.pair')].filter(e=>e.offsetWidth>0).map(e=>{
           const r=e.getBoundingClientRect();
           return {name:e.id||e.getAttribute('aria-label')||e.textContent.trim().slice(0,28),type:e.className,rect:[r.x-x,r.y-y,r.width,r.height]};
         });
@@ -127,6 +128,7 @@ async function appearance(browser){
 }
 async function behavior(browser){
   const p=await open(browser,1280,800);
+  await show(p,'bench');
   const start=p.locator('#start'),box=await start.boundingBox();
   assert.equal(box.height,32);
   assert.equal(await p.isChecked('#sound'),false);
@@ -147,7 +149,7 @@ async function behavior(browser){
   await p.focus('#fader');await p.keyboard.press('Home');await p.keyboard.press('ArrowRight');
   assert.equal(await p.inputValue('#exact'),'1');
   await p.click('#aluminum');assert.equal(await p.inputValue('#exact'),'1');
-  const dial=await p.locator('.dial').boundingBox();
+  const dial=await p.locator('#adjustment .dial').boundingBox();
   await p.mouse.move(dial.x+40,dial.y+40);await p.mouse.down();await p.mouse.move(dial.x+40,dial.y-45);
   assert.equal(await p.inputValue('#exact'),'51');
   await p.keyboard.press('Escape');await p.mouse.up();assert.equal(await p.inputValue('#exact'),'1');
@@ -160,13 +162,20 @@ async function behavior(browser){
   await show(p,'system-states');await p.click('#empty button');assert((await p.innerText('#empty')).includes('available'));
   for(const w of [320,390,768,960,1280]){
     await p.setViewportSize({width:w,height:820});
-    for(const id of ['bench',...families,'assets']){
+    for(const id of sections){
       await show(p,id);
       assert(await p.evaluate(id=>[document.body,document.querySelector('main'),document.getElementById(id)].every(e=>e.scrollWidth<=e.clientWidth+1),id),w+' '+id);
     }
   }
   await p.close();
   const touch=await open(browser,390,844,{hasTouch:true,isMobile:true});
+  for(const el of await touch.locator('#tints button,#housing button').all()){
+    const {width,height}=await el.boundingBox();
+    assert(width>=44 && height>=44,'Swatch touch target');
+  }
+  await touch.tap('[data-choice="pearl"]');
+  assert.equal(await touch.getAttribute('body','data-tint'),'pearl');
+  await show(touch,'bench');
   assert((await touch.locator('#start').boundingBox()).height>=44);
   await touch.tap('#start');assert.equal(await touch.innerText('#cycles'),'001');
   await touch.close();
@@ -174,6 +183,7 @@ async function behavior(browser){
 (async()=>{
  const browser=await chromium.launch({channel:process.env.CHROME_CHANNEL||'chrome'});
  try{
+   await require('./shell.cjs')(open,browser);
    await appearance(browser);
    await behavior(browser);
    await matchedKeys(browser);

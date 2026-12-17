@@ -4,6 +4,8 @@
 
 Use the **organization** groups under components in the resolved finish. Values below are logical units at standard density. Apply [density](../layout/density.md), [states](../interaction/states.md), [timing](../foundations/motion.md) and [accessible operation](../foundations/accessibility.md) to every variant.
 
+**[Shell treatment](../foundations/shell.md)** A persistent inspector can use one common bed and fitted plates for distinct control groups. Indentations identify spare margin only. Splitters and drag handles retain their grab affordance, input behavior and full target. Remove decorative recesses near those handles and keep collapsible rows flat.
+
 Structure according to the work. Adjacent panes share a seam. An independent scroll region needs a visible boundary and keyboard access. Keep the reading surface continuous within each region.
 
 | Element | Geometry | Operation |

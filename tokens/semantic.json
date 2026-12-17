@@ -21,5 +21,11 @@
   "channelB": "{materials.keys.rose}",
   "pilot": "{primitives.colors.pilot}",
   "readout": "{materials.glass}",
-  "selectionWash": 0.1
+  "selectionWash": 0.1,
+  "shell": {
+    "blue": "{primitives.shellTints.blue}",
+    "rose": "{primitives.shellTints.rose}",
+    "graphite": "{primitives.shellTints.graphite}",
+    "pearl": "{primitives.shellTints.pearl}"
+  }
 }

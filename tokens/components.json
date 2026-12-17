@@ -274,5 +274,92 @@
     "emptyWidth": 360,
     "stateGap": 12,
     "placeholderHeight": 12
+  },
+  "shell": {
+    "enclosure": {
+      "inset": 4,
+      "gap": 3
+    },
+    "plate": {
+      "radius": 6,
+      "paddingYX": [
+        11,
+        14
+      ],
+      "emphasisRadii": [
+        8,
+        8,
+        16,
+        8
+      ]
+    },
+    "bezel": {
+      "radii": [
+        11,
+        11,
+        22,
+        11
+      ],
+      "paddingTRBL": [
+        6,
+        19,
+        6,
+        6
+      ],
+      "glintInset": 2
+    },
+    "window": {
+      "radii": [
+        6,
+        6,
+        12,
+        6
+      ],
+      "paddingYX": [
+        8,
+        12
+      ],
+      "border": 1,
+      "digits": 36,
+      "meter": 8
+    },
+    "fastener": {
+      "diameter": 8,
+      "coreInset": 1.7,
+      "edge": 0.9,
+      "clearance": 6,
+      "maxPerPanel": 2
+    },
+    "slot": {
+      "height": 6,
+      "width": 42,
+      "compactHeight": 5,
+      "compactWidth": 24
+    },
+    "dial": {
+      "field": 112,
+      "pitch": 3.4,
+      "innerRadius": 41,
+      "fadeRadius": 50,
+      "outerRadius": 56,
+      "faceInset": 12
+    },
+    "grille": {
+      "pitch": 6,
+      "radius": 1.5,
+      "clearance": 6
+    },
+    "strip": {
+      "width": 6,
+      "segments": 10,
+      "markers": 1,
+      "gap": 1,
+      "top": 10,
+      "right": 6,
+      "bottom": 16,
+      "glow": 5
+    },
+    "faderIndex": 2,
+    "tintTarget": 32
   }
 }

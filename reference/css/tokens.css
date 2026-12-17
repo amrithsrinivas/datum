@@ -34,6 +34,72 @@
   --dt-release-curve: cubic-bezier(0.16,0.9,0.23,1.22);
   --dt-socket: #1c1d20;
   --dt-tile: 140px;
+  --dt-segments: 10;
+  --dt-default-tint: blue;
+  --dt-tints: blue rose graphite pearl;
+  --dt-tint-blue: #64a7ca;
+  --dt-tint-rose: #e8b4bb;
+  --dt-tint-graphite: #94a1af;
+  --dt-tint-pearl: #d8d8d2;
+  --dt-shell-glass: #111820;
+  --dt-shell-rim: #121920;
+  --dt-shell-marker: #ff672a;
+  --dt-shell-segmentOn: #f0ffff;
+  --dt-shell-segmentOff: #eeffff1a;
+  --dt-shell-track: #03141d88;
+  --dt-shell-glow: #faffff88;
+  --dt-shell-pinEdge: #171d24;
+  --dt-shell-hole: #090e13;
+  --dt-shell-slotShade: #00000022;
+  --dt-shell-relief: inset 0px 1px 1px #ffffff47, inset 0px -1px 1px #00000022, 0px 1px 1px #00000077, 0px 2px 1px #ffffff22;
+  --dt-shell-etch: inset 0px 1px 1px #00000055, 0px 1px 0px #ffffff33;
+  --dt-shell-glassInset: inset 0px 2px 4px #07080b, 0px 1px 1px #ffffff88;
+  --dt-shell-bezelEdge: inset 1px 1px 2px #ffffffc0, inset -1px -2px 2px #00000044, 0px 1px 1px #ffffff50;
+  --dt-shell-alloy: conic-gradient(from 24deg, #9da4ad 0%, #fefefe 11%, #c0c6cb 21%, #9da5ad 27%, #f9fcff 42%, #a0a7af 52%, #f6f8fb 63%, #acb5c0 74%, #ecf0f4 88%, #9da4ad 100%);
+  --dt-shell-pinCore: radial-gradient(circle at center, #080b11 32%, #313a43 100%);
+  --dt-shell-sheen: linear-gradient(115deg, #ffffff0b 5%, #ffffff14 35%, #ffffff07 35.5%, #ffffff00 46%);
+  --dt-shell-bezelLight: linear-gradient(120deg, #ffffff3a 1%, #ffffff00 20%, #ffffff32 51%, #ffffff0e 53%, #ffffff00 74%, #ffffff1d 100%);
+  --dt-shell-wash: linear-gradient(116deg, #ffffff10 11%, #ffffff00 50%, #0000000c 92%);
+  --dt-shell-dialLight: linear-gradient(135deg, #ffffff57 0%, #ffffff00 49%, #00000033 100%);
+  --dt-shell-grooves: repeating-radial-gradient(circle, #ffffff00 0px, #ffffff00 1.50008px, #040e1d70 1.99988px, #ffffff38 3.00016px, #ffffff00 3.4px);
+  --dt-shell-enclosure-inset: 4px;
+  --dt-shell-enclosure-gap: 3px;
+  --dt-shell-plate-radius: 6px;
+  --dt-shell-plate-paddingYX: 11px 14px;
+  --dt-shell-plate-emphasisRadii: 8px 8px 16px 8px;
+  --dt-shell-bezel-radii: 11px 11px 22px 11px;
+  --dt-shell-bezel-paddingTRBL: 6px 19px 6px 6px;
+  --dt-shell-bezel-glintInset: 2px;
+  --dt-shell-window-radii: 6px 6px 12px 6px;
+  --dt-shell-window-paddingYX: 8px 12px;
+  --dt-shell-window-border: 1px;
+  --dt-shell-window-digits: 36px;
+  --dt-shell-window-meter: 8px;
+  --dt-shell-fastener-diameter: 8px;
+  --dt-shell-fastener-coreInset: 1.7px;
+  --dt-shell-fastener-edge: 0.9px;
+  --dt-shell-fastener-clearance: 6px;
+  --dt-shell-slot-height: 6px;
+  --dt-shell-slot-width: 42px;
+  --dt-shell-slot-compactHeight: 5px;
+  --dt-shell-slot-compactWidth: 24px;
+  --dt-shell-dial-field: 112px;
+  --dt-shell-dial-pitch: 3.4px;
+  --dt-shell-dial-innerRadius: 41px;
+  --dt-shell-dial-fadeRadius: 50px;
+  --dt-shell-dial-outerRadius: 56px;
+  --dt-shell-dial-faceInset: 12px;
+  --dt-shell-grille-pitch: 6px;
+  --dt-shell-grille-radius: 1.5px;
+  --dt-shell-grille-clearance: 6px;
+  --dt-shell-strip-width: 6px;
+  --dt-shell-strip-gap: 1px;
+  --dt-shell-strip-top: 10px;
+  --dt-shell-strip-right: 6px;
+  --dt-shell-strip-bottom: 16px;
+  --dt-shell-strip-glow: 5px;
+  --dt-shell-faderIndex: 2px;
+  --dt-shell-tintTarget: 32px;
   --dt-gradient-plastic: linear-gradient(165deg, #ffffff24 0%, #ffffff00 55%, #0000000d 100%);
   --dt-gradient-metal: linear-gradient(180deg, #ffffffeb 0%, #ffffff00 13%, #ffffff22 48%, #00000011 94%, #ffffff77 100%), linear-gradient(107deg, #ffffff11 0%, #ffffff66 42%, #00000011 100%);
   --dt-gradient-signal: linear-gradient(155deg, #ffac633f 0%, #ffac6300 65%, #c937002b 100%);
@@ -74,6 +140,12 @@
   --dt-grid: #cdeaff18;
   --dt-major: #cdeaff23;
   --dt-trace: #e3f3ff;
+  --dt-shellBase: #e0e1df;
+  --dt-shellBed: #b6babc;
+  --dt-shellGroove: #91979b;
+  --dt-shellInk: #202225;
+  --dt-shellSecondary: #34404a;
+  --dt-shellFocus: #005bbc;
   --dt-role-chassis: #d5d6d5;
   --dt-role-rail: #e0e1df;
   --dt-role-socket: #c4c6c6;
@@ -180,6 +252,12 @@
   --dt-grid: #aed4fb14;
   --dt-major: #aed4fb20;
   --dt-trace: #d9ebff;
+  --dt-shellBase: #373d43;
+  --dt-shellBed: #23282e;
+  --dt-shellGroove: #171c21;
+  --dt-shellInk: #f6f7f8;
+  --dt-shellSecondary: #e7edf4;
+  --dt-shellFocus: #d9ebff;
   --dt-role-chassis: #393d42;
   --dt-role-rail: #454a50;
   --dt-role-socket: #2d3035;
@@ -267,4 +345,108 @@
   --dt-system-emptyWidth: 360px;
   --dt-system-stateGap: 12px;
   --dt-system-placeholderHeight: 12px;
+}
+.dt {
+  --dt-shell-tint: #64a7ca;
+  --dt-shell-panel: #4b6d80;
+  --dt-shell-labelBase: #3c5666;
+  --dt-shell-ink: #f6f7f8;
+  --dt-shell-secondary: #e7edf4;
+  --dt-shell-focus: #d9ebff;
+  --dt-shell-bed: #23282e;
+  --dt-shell-groove: #171c21;
+  --dt-shell-dial: #345e76;
+  --dt-shell-bezel: linear-gradient(119deg, #8cbed8 0%, #5787a1 25%, #64a7ca 54%, #345e76 100%);
+  --dt-shell-rail: linear-gradient(114deg, #3c5666 0%, #454a50 31%);
+}
+.dt[data-tint="rose"] {
+  --dt-shell-tint: #e8b4bb;
+  --dt-shell-panel: #877379;
+  --dt-shell-labelBase: #675a61;
+  --dt-shell-ink: #f6f7f8;
+  --dt-shell-secondary: #e7edf4;
+  --dt-shell-focus: #d9ebff;
+  --dt-shell-bed: #23282e;
+  --dt-shell-groove: #171c21;
+  --dt-shell-dial: #74646f;
+  --dt-shell-bezel: linear-gradient(119deg, #eec8cd 0%, #b39097 25%, #e8b4bb 54%, #74646f 100%);
+  --dt-shell-rail: linear-gradient(114deg, #675a61 0%, #454a50 31%);
+}
+.dt[data-tint="graphite"] {
+  --dt-shell-tint: #94a1af;
+  --dt-shell-panel: #616a74;
+  --dt-shell-labelBase: #4c545d;
+  --dt-shell-ink: #f6f7f8;
+  --dt-shell-secondary: #e7edf4;
+  --dt-shell-focus: #d9ebff;
+  --dt-shell-bed: #23282e;
+  --dt-shell-groove: #171c21;
+  --dt-shell-dial: #4b5b69;
+  --dt-shell-bezel: linear-gradient(119deg, #b0b9c4 0%, #79838e 25%, #94a1af 54%, #4b5b69 100%);
+  --dt-shell-rail: linear-gradient(114deg, #4c545d 0%, #454a50 31%);
+}
+.dt[data-tint="pearl"] {
+  --dt-shell-tint: #d8d8d2;
+  --dt-shell-panel: #7f8383;
+  --dt-shell-labelBase: #616668;
+  --dt-shell-ink: #f6f7f8;
+  --dt-shell-secondary: #e7edf4;
+  --dt-shell-focus: #d9ebff;
+  --dt-shell-bed: #23282e;
+  --dt-shell-groove: #171c21;
+  --dt-shell-dial: #6c767a;
+  --dt-shell-bezel: linear-gradient(119deg, #e2e2de 0%, #a8aaa7 25%, #d8d8d2 54%, #6c767a 100%);
+  --dt-shell-rail: linear-gradient(114deg, #616668 0%, #454a50 31%);
+}
+.dt[data-theme="aluminum"] {
+  --dt-shell-tint: #64a7ca;
+  --dt-shell-panel: #a8c7d6;
+  --dt-shell-labelBase: #a8c7d6;
+  --dt-shell-ink: #202225;
+  --dt-shell-secondary: #34404a;
+  --dt-shell-focus: #005bbc;
+  --dt-shell-bed: #b6babc;
+  --dt-shell-groove: #91979b;
+  --dt-shell-dial: #345e76;
+  --dt-shell-bezel: linear-gradient(119deg, #8cbed8 0%, #86b5cd 25%, #64a7ca 54%, #345e76 100%);
+  --dt-shell-rail: linear-gradient(114deg, #a8c7d6 0%, #e0e1df 31%);
+}
+.dt[data-theme="aluminum"][data-tint="rose"] {
+  --dt-shell-tint: #e8b4bb;
+  --dt-shell-panel: #e4cdcf;
+  --dt-shell-labelBase: #e4cdcf;
+  --dt-shell-ink: #202225;
+  --dt-shell-secondary: #34404a;
+  --dt-shell-focus: #005bbc;
+  --dt-shell-bed: #b6babc;
+  --dt-shell-groove: #91979b;
+  --dt-shell-dial: #74646f;
+  --dt-shell-bezel: linear-gradient(119deg, #eec8cd 0%, #e2bec3 25%, #e8b4bb 54%, #74646f 100%);
+  --dt-shell-rail: linear-gradient(114deg, #e4cdcf 0%, #e0e1df 31%);
+}
+.dt[data-theme="aluminum"][data-tint="graphite"] {
+  --dt-shell-tint: #94a1af;
+  --dt-shell-panel: #bec4c9;
+  --dt-shell-labelBase: #bec4c9;
+  --dt-shell-ink: #202225;
+  --dt-shell-secondary: #34404a;
+  --dt-shell-focus: #005bbc;
+  --dt-shell-bed: #b6babc;
+  --dt-shell-groove: #91979b;
+  --dt-shell-dial: #4b5b69;
+  --dt-shell-bezel: linear-gradient(119deg, #b0b9c4 0%, #a8b1ba 25%, #94a1af 54%, #4b5b69 100%);
+  --dt-shell-rail: linear-gradient(114deg, #bec4c9 0%, #e0e1df 31%);
+}
+.dt[data-theme="aluminum"][data-tint="pearl"] {
+  --dt-shell-tint: #d8d8d2;
+  --dt-shell-panel: #dcddd9;
+  --dt-shell-labelBase: #dcddd9;
+  --dt-shell-ink: #202225;
+  --dt-shell-secondary: #34404a;
+  --dt-shell-focus: #005bbc;
+  --dt-shell-bed: #b6babc;
+  --dt-shell-groove: #91979b;
+  --dt-shell-dial: #6c767a;
+  --dt-shell-bezel: linear-gradient(119deg, #e2e2de 0%, #d7d7d3 25%, #d8d8d2 54%, #6c767a 100%);
+  --dt-shell-rail: linear-gradient(114deg, #dcddd9 0%, #e0e1df 31%);
 }

@@ -1,4 +1,4 @@
-# Datum 2.1.0 · Complete design guide
+# Datum 3.0.0 · Complete design guide
 
 Generated from the repository. Use the linked files for visual comparison.
 
@@ -16,7 +16,7 @@ Identify the working object, user's most frequent verb, live effect, interruptio
 
 ## 2 · Read selectively
 
-Start with [DESIGN](DESIGN.md) and [workspace selection](layout/workspaces.md). Inspect [Aluminum](reference/Aluminum.png) and [Steel](reference/Steel.png) at half their image dimensions. For a specific task, continue down the appropriate row.
+Start with [DESIGN](DESIGN.md), [shell placement](foundations/shell.md) and [workspace selection](layout/workspaces.md). Inspect the [assembly](reference/steel/assembly@1x.png), [reading and touch patterns](reference/aluminum/contexts@1x.png) and [matched parts](reference/shell). The original [Aluminum](reference/Aluminum.png) and [Steel](reference/Steel.png) sheets calibrate key states only. For a specific task, continue down the appropriate row.
 
 | Task | Read and apply |
 | --- | --- |
@@ -30,16 +30,18 @@ Use the resolved numerical values to settle approximation. Respect system-owned 
 
 ## Required appearance policy
 
-All applications, starters and entry points must use [environment.appearance](tokens/environment.json). The resolved export exposes it as top-level appearance before either finish is selected.
+All applications, starters and entry points use [environment.appearance and environment.shellTint](tokens/environment.json). The [resolved export](tokens/resolved.json) exposes both policies at its root. Apply the fitted shell as the shared design wherever the task supports it. There is no legacy look or separate hybrid mode.
 
 1. Before the first visible frame read the current user's app-specific preference. Restore an explicit `steel` or `aluminum` choice, including choices saved by prior versions. If absent, corrupt or unreadable, use appearance.default, currently **Steel**. Ignore system light/dark mode. Continue honoring accessibility settings.
-2. Offer both finishes in an accessible settings or theme control. Apply a choice immediately across all surfaces without resetting navigation, focus or edits. Save the explicit choice to durable app preferences. If saving fails, keep the selection active in memory.
-3. Never write the default during startup, reset the finish with a document or overwrite preferences during a preview, test or one-off launch override. Do not derive the default from palette order or a toolkit's initial state.
-4. Verify fresh start with the OS set to light, Aluminum after relaunch, Steel after switching back, and invalid or unavailable storage. Confirm no flash of the wrong finish.
+2. Independently restore a valid shellTint.choices entry or use shellTint.default, currently **Blue**. Preserve existing finish keys during migration. A missing or invalid value affects only its own setting.
+3. Provide a named shell tint selector beside the Steel / Aluminum picker in appearance settings. Offer Blue, Rose, Graphite and Pearl with visible selection, accessible names and keyboard operation. Apply changes immediately without resetting navigation, focus, edits or the other preference. Save only the changed preference per user and app. Keep the selection active in memory if saving fails.
+4. Never write either default during startup, reset appearance with a document or overwrite preferences during a preview, test or one-off launch override. Do not derive the default from palette order or a toolkit's initial state.
+5. Verify the first visible frame with a light OS, a saved finish alone, a tint alone, all eight pairs, invalid and unavailable storage. Confirm no flash and no implicit writes.
 
 ## 3 · Implement once and reuse
 
-- Map the selected finish into a central host theme. Bind shared values by semantic role, with product data roles in the host's own namespace. Load local assets and ship the applicable font notices. Draw native layers or use the optional skin atlas. Never place a screenshot behind clickable regions.
+- Assign each region its [shell treatment](foundations/shell.md). Keep paper, rows, fields, menus and media quiet. Tint real rails and banks. Fit related controls into a shared bed with at most one emphasized plate and one working window per task. Use up to two inert fasteners per plate. Remove ornaments before reducing work area. Never invent telemetry.
+- Map the selected finish into a central host theme. Resolve `tokens[finish].semantic.shell[tint]` together with `materials.shell` and `components.shell` within that finish. Keep control materials, Signal, Pilot, status colors, documents and product swatches independent. Bind shared values by semantic role, with product data roles in the host's own namespace. Load local assets and ship the applicable font notices. Draw native layers or use the optional skin atlas. Never place a screenshot behind clickable regions.
 - Build the primitives required by the current task. Wire one real workflow from input through visible result and recovery. Continue through every remaining surface in scope including transient, disabled, empty, error and narrow states.
 - Preserve semantics, keyboard navigation, system shortcuts and active edits. One intent produces one commit. The socket holds still while the face moves. Resolve focus and selection independently.
 - A 3D drafting surface is a scene plane. A 2D grid follows the document. Decorative screen grids belong to unused surfaces only. Keep documents, media and tables free of ornamental texture.
@@ -47,7 +49,7 @@ All applications, starters and entry points must use [environment.appearance](to
 
 ## 4 · Verify before delivery
 
-Run the host's checks, render both finishes in equivalent states and compare individual parts at matched scale. Exercise the primary workflow, keyboard, drag-off cancellation, focus, recovery, resizing and reduced motion. Correct common primitives first. Report observed outcomes, remaining discrepancies and checks that could not run. Never infer pixel parity from code review alone.
+Run the host’s checks. Render the same parts in all eight finish and tint combinations at matched scale. Verify the [fixtures](verification/component-checks.json), include a content-heavy surface when applicable and report any intentional omissions. Check the actual painted text background and focus contrast. Exercise the primary workflow, keyboard, drag-off cancellation, focus, recovery, resizing and reduced motion. Correct common primitives first. Report observed outcomes, remaining discrepancies and checks that could not run. Never infer pixel parity from code review alone.
 
 ---
 
@@ -55,17 +57,21 @@ Run the host's checks, render both finishes in equivalent states and compare ind
 
 **Make the work expansive and the controls tangible.** A returning user should know where to begin, what can be moved, what changed and how to recover, even when the product is unfamiliar.
 
-[Aluminum](reference/Aluminum.png) · [Steel](reference/Steel.png) · [Live catalog](reference/index.html) · [Resolved values](tokens/resolved.json)
+[Steel assembly](reference/steel/assembly@1x.png) · [Aluminum assembly](reference/aluminum/assembly@1x.png) · [Material layers](reference/steel/materials@1x.png) · [Live catalog](reference/index.html) · [Resolved values](tokens/resolved.json)
+
+Datum 3 uses the [fitted shell](foundations/shell.md) across products. Start with the work. Seat related controls together, keep the chassis matte and concentrate colored reflections at the working instrument. An inset or pair of small fasteners describes a fixed joint. A moving cap signals an action. A lit segment measures a real change. This hierarchy applies equally to custom drawing, native controls and web layouts.
 
 ## Required across products
 
 1. Build from one continuous matte chassis with a broad upper-left light. Reserve raised relief for movable controls. Keep content quiet and untextured. Use the exact [materials](foundations/materials.md), [type](foundations/typography.md) and [paint order](PAINT.md).
-2. Start in Steel unless a valid saved choice exists. Follow [the appearance policy](tokens/environment.json) before first paint. Remember explicit choices across launches. Use semantic roles. Aluminum and Steel change surface colors while preserving control finish, value, selection, layout and focus. Signal marks at most one primary next action in the active decision. A pilot reports a labeled state.
+2. Start in Steel with a Blue shell. Restore each valid saved choice independently. Offer a named tint selector alongside the finish picker. Follow [the appearance policy](tokens/environment.json) before first paint. Remember explicit choices across launches. Use semantic roles. Shell tint changes fitted surfaces and their local contrast partners. Preserve control materials, data, statuses and content. Aluminum and Steel change surface colors while preserving control finish, value, selection, layout and focus. Signal marks at most one primary next action in the active decision. A pilot reports a labeled state.
 3. A raised key sits inside a fixed socket. The face and legend move together. A drag updates its control, printed reading and actual result in the same frame. Support keyboard operation and an exact alternative to continuous gestures.
 4. Keep every action reversible where feasible. Preserve work through errors, theme switches, resizing and cancellation. Never use ambient motion, simulated progress, sound or color as the only feedback.
 5. Preserve platform accessibility, text editing, navigation and system-owned dialogs. Keep controls usable in high contrast and reduced motion. Honor user preferences ahead of decorative fidelity.
 
 ## Adapt to the task
+
+Use a tinted rail or bank for persistent tools. Fit a group of related adjustments inside a shallow bed. Emphasize at most one plate per active task and put an optical window there only for a real reading. Omit decorative hardware from repeated rows, ordinary forms, dialogs and reading surfaces. [Compare three applications](reference/steel/contexts@1x.png).
 
 Choose the [work surface](layout/workspaces.md) before choosing controls. Use [composition](layout/composition.md) to group related verbs and [density](layout/density.md) to fit the input device. Protect the editing area. Omit unused rails, inspectors, meters and status bars. A document, a single form or a conversation can be the whole work surface.
 
@@ -87,7 +93,7 @@ Use the host’s semantic controls when available. Custom drawings expose an acc
 
 Support visible keyboard focus and simultaneous selection. Use a 2 ring, 3 gap and theme focus color around controls. On the drafting plane use white, and inside crowded lists use an inset outline. Avoid clipping around the first and last actions. Restore focus after closing a transient surface. Provide a single-pointer and keyboard alternative to drags, gestures and hover-only actions.
 
-Target at least 4.5∶1 contrast for ordinary text and 3∶1 for meaningful boundaries and large text. Verify the actual composite in both finishes. Where an edge communicates a required field boundary, strengthen it with muted ink. In forced colors use system surfaces, explicit outlines and native inputs. Drop texture and special lighting before losing meaning. Test 200% text size and long translated content.
+Target at least 4.5∶1 contrast for ordinary text and 3∶1 for meaningful boundaries and large text. Verify the actual composite across the eight shell combinations. On a tinted plate use the shell focus role against its backing. Keep tint names, selection checks and live readings available with all decorative layers hidden. Exclude duplicate scales, screws and recesses from the accessible tree. Where an edge communicates a required field boundary, strengthen it with muted ink. In forced colors use system surfaces, explicit outlines and native inputs. Drop texture and special lighting before losing meaning. Test 200% text size and long translated content.
 
 Preserve platform navigation, secure entry, selection, autofill, text composition and assistive shortcuts. Restore unsaved content after a failed commit. Avoid sudden focus movement during background updates. Respect reduced motion, sound preferences and user-requested contrast throughout.
 
@@ -95,7 +101,7 @@ Preserve platform navigation, secure entry, selection, autofill, text compositio
 
 # Steel and Aluminum
 
-Use semantic roles from [tokens.json](tokens.json). Both modes share the same material colors, spacing, bevel direction and action hierarchy. Aluminum is neutral with a slightly warm paper surface. Steel uses a restrained cool gray. The darker material retains enough value for a black socket to remain visible.
+Use semantic roles from [resolved.json](tokens/resolved.json). Both modes share the same material colors, spacing, bevel direction and action hierarchy. Aluminum is neutral with a slightly warm paper surface. Steel uses a restrained cool gray. The darker material retains enough value for a black socket to remain visible.
 
 | Role | Aluminum | Steel | Placement |
 | --- | --- | --- | --- |
@@ -125,6 +131,17 @@ Measured contrast of solid colors, rounded to two decimals, before grain, gradie
 
 Aim for at least 4.5∶1 for small text and 3∶1 for essential non-text boundaries against adjacent surfaces. Check the final composite. Put an opaque local backing behind annotations that cross bright lines. Keep text off translucent seams. The orange key and its ink measure 5.83∶1. Follow [the shared appearance policy](tokens/environment.json). First launch uses Steel independently of system light or dark mode. Restore a valid per-user, per-app choice before rendering. Offer both finishes and persist only an explicit choice. Missing, invalid or inaccessible storage falls back to Steel. Keep the session usable if persistence fails.
 
+## Independent shell tint
+
+| Preference | Pigment | Role |
+| --- | --- | --- |
+| Blue | #64A7CA | Default housing tint |
+| Rose | #E8B4BB | Warm housing tint |
+| Graphite | #94A1AF | Cool gray housing tint |
+| Pearl | #D8D8D2 | Neutral light housing tint |
+
+Use the [resolved palette](tokens/README.md) to shade each pigment for its finish. Pick this setting beside the finish selector and remember it independently. Use shell ink, secondary and focus on the matching label backing. Plain deck roles still apply on neutral plates. Distinguish shell pigments from the similar names of product swatches and key materials. Preserve the latter when changing tint.
+
 Treat color as information. Keep warning, price, syntax and chart scales under product roles. Provide symbols, units or labels alongside hue. Test custom series on both paper colors and against each other in monochrome. Preserve imported images and document colors unless the reader explicitly requests recoloring. Do not recolor embedded web pages.
 
 ---
@@ -137,12 +154,12 @@ Use logical pixels at 1×. Map them to points or density-independent units on na
 | --- | --- | --- |
 | Product strip | 44–58 px | Product or document at left, local tools in groups, reset and primary command at right. Keep the stop action where start was. |
 | Work plane | ≥60% of the entire window at 1280 × 800, aim for 70% or more in shipping apps | One continuous surface. Put data under the pointer and avoid overlay cards in the center. |
-| Inspector | 236–268 px | One column. Put the result above the control. Use 16–20 px inset and one seam between sections. Keep the main parameter first. |
+| Inspector | 236–268 px | One column. Put the result above the control. Use 16–20 px inset for flat sections. For [fitted controls](foundations/shell.md) use a 4 bed inset, 3 joints and 11 × 14 vertical and horizontal padding. Keep the main parameter first. |
 | Status | 28–32 px | Stable state at left, a short contextual hint, units or coordinates at right. |
 | Key bank | 28 px compact, 32 px standard | Leave 4–6 px within a family, 12–16 px between families. Use extra space for separation before drawing another divider. |
 | Touch | 44 px target | Widen hit areas without overlapping. Move the inspector underneath the work as width runs out. Allow page scrolling. |
 
-Keep theme and sound preferences in settings. Ship the product’s own name, tasks and vocabulary. Omit any reference sheet headings and example labels.
+Keep finish and shell tint together in settings. Put optional sound there too. Ship the product’s own name, tasks and vocabulary. Omit any reference sheet headings and example labels.
 
 At 1040 px hide redundant visible captions on familiar tools while retaining accessible names. Around 760 px wrap the tool strip, move the inspector below the plane and keep the primary command visible. At very narrow widths use a single column. Keep units and error messages when space is tight. Allow longer translated labels to determine width.
 
@@ -160,7 +177,7 @@ For new marks, match stroke density at the actual display size. Reserve 2 source
 
 # Lighting and texture
 
-A single soft light sits above the leading left edge in screen coordinates. Keep it there across themes, right-to-left layout and moving parts. The lit edge is thin and the falloff is broad. A pressed cap loses its lower wall and picks up an occluding shadow above. An inset reverses the relief. Distinguish panel boundaries with an edge and glint only.
+A single soft light sits above the leading left edge in screen coordinates. Keep it there across themes, right-to-left layout and moving parts. The lit edge is thin and the falloff is broad. A pressed cap loses its lower wall and picks up an occluding shadow above. An inset reverses the relief. Use an edge and glint at a flat seam. In a [fitted group](foundations/shell.md), the recessed 3-unit joint and the plate relief replace that seam. Confine hard reflection bands to metal, glazing and its bezel. Keep the sheen behind the digits and verify label contrast on the final composite.
 
 Read the [numerical recipes](PAINT.md). Use a 140 logical unit stationary tile. Keep texture off glyphs, paper, media and chart data. A 280 pixel texture is 2×. Sample it once at physical resolution and composite its baked alpha once. Avoid multiplying opacity twice. In linear GPU pipelines decode sRGB color textures, preserve alpha and check the final display transform. Match the reference gradient interpolation when comparing materials.
 
@@ -180,18 +197,20 @@ Imagine one broad light above and to the left. A raised part gets a bright upper
 | Alloy | #C5C8CB, tight highlight in first 13%, broad diagonal reflection | View tools, reset, navigation and precision steps |
 | Marine / Rose | #4FA4CD / #EAB8B9 with dark legends | Named channels, material samples or local identities |
 | Signal resin | Warm lip, orange face, burnt-orange sidewall | One primary action in the active work area |
-| Glass | #16191D, 2 px inset, slight reflection, tabular light digits | Live value, progress and state. Limit to one combined display per task. |
+| Fitted plate | Flush radiused edge on a shared bed, restrained wash | Persistent banks of adjustments with one tinted primary group |
+| Optical window | #111820, 1 rim, angled reflection, colored bezel | Primary measured reading, optional linked strip |
+| Standalone glass | #16191D, 2 px inset, slight reflection, tabular light digits | Live value, progress and state. Limit to one combined display per task. |
 | Grip | Ribbed metal thumb or knurled dial rim, tick at current value | A continuous drag axis |
 
 **Standard key cross-section.** Reserve a 32 px fixed socket. Inset the face by 1 px. Give its visible top 28 px and its sidewall 2 px. Use a 5 px socket radius and a 4 px face radius. Start with a 1 px upper highlight, a 2 px lower wall, a tight contact shadow at (1, 3) and a softer falloff at (2, 5) with 6 px blur. Keep the label on the moving face.
 
-Use perforation only in small inactive margins. Never place a grille under text. Keep modal shadows stronger than control shadows. Avoid full-bleed gloss, continuous glow, decorative oscillation and simulated wear.
+Follow the [shell limits](foundations/shell.md). Use perforation only in small inactive margins. Never place a grille under text. Keep modal shadows stronger than control shadows. Avoid full-bleed gloss, continuous glow, decorative oscillation and simulated wear.
 
 ## Render order
 
 Choose an opaque base first. Aluminum uses deck #D5D6D5 and plate #E0E1DF. Steel uses #393D42 and #454A50. Follow the plane with stationary grain and seam, then wells, shadows, faces, text and focus. Paper is matte and completely free of noise. Rubber uses #2A2C30 in tracks and #55595D on switch beds. Keep its reflection weaker than the polished metal grip. Blue drafting surfaces use trace for text and dimensions.
 
-Read [PAINT](PAINT.md) for exact geometry and [materials](tokens/materials.json) for layer values. Each face has a legend and lip color. Graphite resin refers to resin. The graphite token is a darker product swatch, separate from the resin control. Match [Aluminum](reference/Aluminum.png) and [Steel](reference/Steel.png) at equal scale. Use stored skins only where procedural painting is impractical.
+Read [PAINT](PAINT.md) for exact geometry and [materials](tokens/materials.json) for layer values. Each face has a legend and lip color. Graphite resin refers to resin. The graphite token is a darker product swatch, separate from the resin control. Match [Aluminum](reference/Aluminum.png) and [Steel](reference/Steel.png) at equal scale for key states. Use the [shell crops](reference/shell) for current fittings. Use stored skins only where procedural painting is impractical.
 
 ---
 
@@ -223,8 +242,8 @@ The signature interaction is a **closed loop**. When the operator moves a fader,
 | Level | Use | Visual cue |
 | --- | --- | --- |
 | 0 | Words, numbers, media, table rows | Flat content, aligned edges |
-| 1 | Deck, rail, chassis | One broad material with one return seam |
-| 2 | Field, track, socket, glass | Recess and inset shadow |
+| 1 | Deck, rail, chassis | One continuous material, a rail fade or [fitted plates](foundations/shell.md) in a shared bed |
+| 2 | Field, track, socket, glass | Recess and inset shadow, localized sheen on optical glass |
 | 3 | Pressable command or switch thumb | Edge glint, wall, contact shadow |
 | 4 | Tunable instrument | Visible grip or ticks and direct manipulation |
 
@@ -233,6 +252,57 @@ Most pixels belong to levels 0 and 1. A blank rectangle with shadow implies an a
 ## Decide a new case
 
 Identify the gesture and the information that must remain visible. A color picker, for example, pairs a flat continuous color field with a grip, inset numeric entries and a single Apply key when preview is reversible. A content tile stays flat even when selectable. Only the controls inside it need key travel. Record new domain semantics under the host’s namespace.
+
+---
+
+# The fitted shell
+
+Datum 3 pairs the familiar matte chassis and moving keycaps with closely fitted panels, small fasteners and one polished instrument window. The shell is the structure around the work. Its depth should explain which parts belong together. Keep one light source, one command hierarchy and the maximum usable area for the task.
+
+[Assembly](reference/steel/assembly@2x.png) · [Layer study](reference/steel/materials@2x.png) · [Application patterns](reference/steel/contexts@2x.png) · [Live examples](reference/index.html#contexts)
+
+## Assign each region a job
+
+Choose the first matching row for each region independently. A screen often contains three different treatments. This is the default construction in both finishes. There is no style switch.
+
+| Question | Surface | Required treatment | Leave out |
+| --- | --- | --- | --- |
+| Is this the thing someone reads, creates, reviews or imports? | Work | Paper, original media or the appropriate [coordinate system](layout/workspaces.md). Keep reading backgrounds flat. | Shell color, grain, vents, optical highlights, permanent screen grids |
+| Is it repeated information, direct entry or a temporary choice? | Quiet control | Flat rows, field wells, restrained separators, native selection and ordinary labels. Use relief for true commands. | A plate per row, decorative screws in dialogs, glass on passive counts |
+| Does it hold persistent actions or navigation? | Rail | Add the short tint fade to a leading edge or seat a related command bank in a tint-colored well. Keep hit areas and legends clear. | Bolts on every tool, reflections across labels, extra rails created for decoration |
+| Does it group several adjustments around the same object? | Fitted panel | Inset a group of flush neutral plates into one bed, with a shared seam. Fit an indent or fastener into existing spare margin. Use one tinted plate for the primary group. | Nested panels, floating shadows, a perimeter on every switch |
+| Is a changing number the main feedback for an operation? | Instrument | Put the primary reading in a glazed window in the emphasized plate, with its unit and the corresponding control. For a bounded value, add the linked scale. | A second emphasized plate, fabricated percentages, looping lights |
+
+When an operation spans multiple readings, group the related values or emphasize the active one. A field can be the entire working area. A reader with hidden chrome can show uninterrupted paper. If a platform owns a surface, preserve its behavior, accessibility and native appearance constraints.
+
+## Limit the detail
+
+- Use **one emphasized panel per active task**, including any optical window. The remaining plates stay neutral. A rail wash and quiet wells may repeat where they anchor real controls. Keep Signal on the primary verb. Reserve Pilot for live feedback.
+- A fitted bed has a 4 inset and 3 gap. Neutral plates have 6 corners. The emphasized plate has one 16 corner and three 8 corners. Align that eased corner through the bezel and glass. Keep the part inside its parent at every size.
+- Put **zero to two 8-unit fasteners per panel** on a shared fastening line. Use 6 clear units around hardware. Keep a 42 × 6 recess or its 24 × 5 version within a spare header margin. Put one grille only in an unused end strip. Grooves belong around the axis of a dial.
+- Every fastener, recess, groove and grille is fixed, absent from navigation and accessibility, and transparent to input. It has no pressed state, tooltip, pointer change or animation. Separate it from grab handles, disclosure glyphs and overflow commands.
+- Remove the grille, fasteners, recesses and outer grooves as space runs out. Simplify reflected layers, then use a plain reading or rail when necessary. Preserve labels, units, target size, focus, error text, motion feedback and the work area. Never add a row to accommodate a screw.
+- In forced colors use system fills, outlines, text, focus and native control indicators. Remove decorative material, grain and redundant lights. Keep the selected name and check, current reading, range semantics and state text. Reduced motion keeps immediate value updates.
+
+## Keep color roles independent
+
+**Finish** sets chassis, paper, text and contrast. **Shell tint** changes only structural color, the bezel, dial face and their local contrast partners. **Material** belongs to a control or product object. **State** belongs to a command, selection or reported result. **Content** belongs to the user. Each has its own source. Changing any one of them leaves the others intact.
+
+For example, a user in Steel with a Rose shell can select a Marine part. The active material stays Marine after changing the shell to Pearl. The check still identifies Marine. The primary action stays orange, the drawing stays blue and the exported model keeps its selected material. A fault carries its own text and color in every combination.
+
+## Apply this outside an instrument
+
+| Product | Place the detail here | Protect this surface |
+| --- | --- | --- |
+| Browser or agent | Navigation rail, grouped run and stop controls, an active transfer with a measured total | Actual pages, text history, permission and error messages |
+| Reader, chat or notes | One reading toolbar or composer bank | Prose, code, messages and attachments |
+| Tables and analytics | Shared filters, batch actions, a live acquisition control if present | Rows, plot area, series keys and conditional formatting |
+| Audio, video or photography | Transport, level or timecode window, scrubber and adjustment dial | Source content, scopes and thumbnails |
+| CAD or spatial editor | View tools and the selected object's inspector | Scene geometry, world grid, selection and dimensions |
+| Phone checklist or settings | Compact header and one reachable commit or recovery key | Touch rows, fields, assistive labels and validation |
+| Small dialog or system extension | One existing action group when custom controls are supported | Platform navigation, decisions and required disclosures |
+
+Use [paint instructions](PAINT.md) and [resolved shell roles](tokens/README.md) for construction. The [registered parts](reference/shell/bounds.json) measure individual components. Their arrangement in the example belongs to that particular task.
 
 ---
 
@@ -260,6 +330,10 @@ Fallback by script to a platform face with a matching baseline and complete glyp
 Start with a sentence. “A person changes ___ using ___ and knows it worked when ___.” Put the first blank on the largest surface, the second within direct reach and the third next to the change. If there are several workflows, identify the active one through selection or navigation. A foreground dialog owns the active command while open.
 
 
+## Place the shell
+
+Mark the work, repeated content, persistent tools and primary adjustment separately. Apply [shell placement](foundations/shell.md) to each. Put a tint fade or a bank on the tool edge. Fit related instruments together in one shallow bed. Give at most one plate per task a strong tint and a real reading. When there is no instrument, keep the rail and let the rest of the work stay quiet. [Compare the three densities](reference/index.html#contexts).
+
 ## Pick the work surface
 
 | Main activity | Composition | Where depth earns its place |
@@ -285,7 +359,7 @@ For hybrids, change the central content when the task changes. Retain common nav
 
 Measurements are logical units. A flat list row may use its full width as the target. A compact picture inside a touch target may remain visually small when its hit and focus bounds are unambiguous. Never overlap expanded hit regions. Increase dimensions to meet stricter platform minima. Use the standard profile when unsure. Do not change all measurements as a proportion of window size.
 
-Start with 4 between related keys, 8 between label and field, 16 between jobs. For space pressure, remove redundant labels and collapse secondary tools before reducing type or control height. Keep the same density for peers in one bank. A user preference may increase density only if the active input method remains usable.
+Start with 4 between related keys, 8 between label and field, 16 between jobs. For space pressure, drop decorative hardware and groove fields, then remove redundant labels and collapse secondary tools before reducing type or control height. Keep the same density for peers in one bank. A user preference may increase density only if the active input method remains usable.
 
 ---
 
@@ -367,6 +441,8 @@ First move the control, then update its material and the affected work together.
 
 On asynchronous start reserve the socket width for the longest label. Show a named stage until a measurable total exists. Keep the last valid output inspectable during refresh. Ignore stale responses after a later request wins. Disable duplicate submission. Expose a real cancellation action if available and acknowledge completion only after the underlying task stops.
 
+A fitted reading can use a [linked light strip](PAINT.md). Feed the same actual measurement to the value, continuous bar, lit segments and working object. Update in the current frame, even under reduced motion. The marker at zero is fixed. Omit scales with no valid bounds. A shell tint change must never imply a changed measurement or status.
+
 For success, prefer the changed object itself. A short 320 ms acknowledgment may accompany a durable status. Keep Undo reachable beyond the animation. For a fault retain the attempted input and name the object, cause and correction. Announce state changes once. Avoid announcing each frame of a meter. After reconnection distinguish queued changes from confirmed saves.
 
 ---
@@ -442,6 +518,8 @@ A disabled control rejects all entry paths. A pending single-flight command reje
 
 Use the **key** groups under components in the resolved finish. Values below are logical units at standard density. Apply [density](layout/density.md), [states](interaction/states.md), [timing](foundations/motion.md) and [accessible operation](foundations/accessibility.md) to every variant.
 
+**[Shell treatment](foundations/shell.md)** Seat related commands in one shallow shell bank when they form a persistent toolbar. Keep the standard socket, material, wall and travel. The bank and its markings stay fixed. Preserve Signal on the next action even when a shell or product swatch changes color. Never apply a fastener or window reflection to a moving key.
+
 Use a key for a discrete verb. Put a shortcut or icon beside the word only if it improves recognition. Bind everyday commands to Bone, precision and navigation to Metal, transport to resin and the active forward step to Signal. Separate destructive actions, name the affected object and provide recovery.
 
 | Variant | Construction | Behavior |
@@ -463,6 +541,8 @@ Follow the key layer order in [Paint](PAINT.md). Hover brightens the face by 7%.
 [Aluminum](reference/aluminum/adjustment@2x.png) · [Steel](reference/steel/adjustment@2x.png) · [Live specimen](reference/index.html#adjustment)
 
 Use the **dial, fader, switch** groups under components in the resolved finish. Values below are logical units at standard density. Apply [density](layout/density.md), [states](interaction/states.md), [timing](foundations/motion.md) and [accessible operation](foundations/accessibility.md) to every variant.
+
+**[Shell treatment](foundations/shell.md)** Fit related adjustments onto neutral plates in a shared enclosure. The main one can share its tinted plate with the active reading. Center the optional 112 stationary groove field behind the dial. Tint only the recessed face. Keep the rim, ticks, shadows and etched center fixed while the pointer moves. Center a 2 wide orange index on the ribbed fader grip. Use an alloy thumb on switches. Check that a palette change during an adjustment preserves value, capture, step and unit.
 
 Use a fader for an absolute interval, a dial for relative tuning and a stepper for a bounded discrete value. Display the live number, scale and units next to the grip. Use [input math](interaction/physics.md) and the [paint layers](PAINT.md).
 
@@ -486,6 +566,8 @@ Capture through release. Supply arrows, endpoints and an exact alternative. Avoi
 
 Use the **content** groups under components in the resolved finish. Values below are logical units at standard density. Apply [density](layout/density.md), [states](interaction/states.md), [timing](foundations/motion.md) and [accessible operation](foundations/accessibility.md) to every variant.
 
+**[Shell treatment](foundations/shell.md)** Let the toolbar or reading controls carry the tint. Leave the document, code, thread, captions, images and embedded surfaces untouched. As the toolbar hides, content can occupy the full frame. Increase text size and confirm no fastener, grain, light strip or reflection appears behind the reflowed text. See the [reading example](reference/index.html#contexts).
+
 The material system lives around the work. Keep paper flat with 14 / 20 body, 16 between blocks, maximum prose width near 68 characters and a 22–24 / 30 object title. Let long lines reflow. Maintain a single readable left or logical start edge.
 
 | Surface | Composition | Interaction |
@@ -507,6 +589,8 @@ Use domain colors sparingly. Do not force information into glass readouts or car
 [Aluminum](reference/aluminum/data@2x.png) · [Steel](reference/steel/data@2x.png) · [Live specimen](reference/index.html#data)
 
 Use the **data** groups under components in the resolved finish. Values below are logical units at standard density. Apply [density](layout/density.md), [states](interaction/states.md), [timing](foundations/motion.md) and [accessible operation](foundations/accessibility.md) to every variant.
+
+**[Shell treatment](foundations/shell.md)** Place a tinted bank in a persistent filter or batch strip when useful. Keep column headers, cells, sort indicators and selection on neutral surfaces. Preserve the host’s data colors. Compare rows before and after changing the tint. Row heights, status marks, chart series and selection must stay identical.
 
 Make values easy to compare. Keep paper continuous and use real column alignment. Use 30 rows, 32 plate headings, 8 cell padding and a 1 faint rule. Numeric columns align to the trailing edge in mono with common precision. Keep the unit in the heading when shared.
 
@@ -530,7 +614,9 @@ Keep a semantic table for static data. Only interactive grids need cell-by-cell 
 
 Use the **glass, meter, feedback** groups under components in the resolved finish. Values below are logical units at standard density. Apply [density](layout/density.md), [states](interaction/states.md), [timing](foundations/motion.md) and [accessible operation](foundations/accessibility.md) to every variant.
 
-Use a single inset Glass surface for related live information. Place a stage or unit above a right-aligned 38 / 46 reading and the progress track below. Preserve the reading width through sign and digit changes.
+**[Shell treatment](foundations/shell.md)** Use the optical variant for the primary instrument. Use a 1 rim, 36 digits at 1.2 line height and an 8 high horizontal meter inside the colored bezel. The dimensions below describe standalone glass. The optional right channel has ten segments above one fixed orange marker. Light the nearest count with halves rounded up. Update the reading, continuous fill and strip from one measurement. With an unknown range omit both scales and show the measured value or named stage. Announce once through the control or status. See the [linked example](reference/index.html#assembly).
+
+For standalone feedback use a single inset Glass surface for related live information. Place a stage or unit above a right-aligned 38 / 46 reading and the progress track below. Preserve the reading width through sign and digit changes.
 
 | Variant | Construction | Meaning |
 | --- | --- | --- |
@@ -551,6 +637,8 @@ Never invent completion percentages. A confirmation may last 320 ms while the re
 [Aluminum](reference/aluminum/inputs@2x.png) · [Steel](reference/steel/inputs@2x.png) · [Live specimen](reference/index.html#inputs)
 
 Use the **field** groups under components in the resolved finish. Values below are logical units at standard density. Apply [density](layout/density.md), [states](interaction/states.md), [timing](foundations/motion.md) and [accessible operation](foundations/accessibility.md) to every variant.
+
+**[Shell treatment](foundations/shell.md)** Keep related fields on paper or a neutral plate. One persistent action bank can carry the shell tint. Preserve caret, selection, composing text, validation and focus while changing either appearance setting. Place units on an opaque backing and exclude hardware from editable areas, drop targets and error lines.
 
 Use a quiet inset for freely editable content. Place a persistent 13 label above the input with a 4 gap. Minimum height 32, radius 4, padding 5 × 8, paper fill and a 1 rim. Paint the small inset shadow before text. Strengthen the rim to muted ink when needed. Show the focus outline independently of validation.
 
@@ -575,6 +663,8 @@ Use a secure native field for secrets. Keep read-only values selectable and disa
 
 Use the **navigation** groups under components in the resolved finish. Values below are logical units at standard density. Apply [density](layout/density.md), [states](interaction/states.md), [timing](foundations/motion.md) and [accessible operation](foundations/accessibility.md) to every variant.
 
+**[Shell treatment](foundations/shell.md)** Use the short rail fade on the persistent tool edge or tint one bank. Keep repeated links, breadcrumbs and tab labels quiet. A tint has no navigation meaning. Indicate the current location with the existing selection treatment and explicit semantics. Verify that long destinations wrap without colliding with hardware or changing the active route.
+
 Separate destinations from commands. Use a flat persistent rail for places, tabs for peers within one context and Metal keys for precision navigation. Keep the active location distinguishable during keyboard focus.
 
 | Variant | Construction | Movement |
@@ -598,6 +688,8 @@ When the rail collapses, expose a named trigger and preserve system Back. Keep c
 
 Use the **organization** groups under components in the resolved finish. Values below are logical units at standard density. Apply [density](layout/density.md), [states](interaction/states.md), [timing](foundations/motion.md) and [accessible operation](foundations/accessibility.md) to every variant.
 
+**[Shell treatment](foundations/shell.md)** A persistent inspector can use one common bed and fitted plates for distinct control groups. Indentations identify spare margin only. Splitters and drag handles retain their grab affordance, input behavior and full target. Remove decorative recesses near those handles and keep collapsible rows flat.
+
 Structure according to the work. Adjacent panes share a seam. An independent scroll region needs a visible boundary and keyboard access. Keep the reading surface continuous within each region.
 
 | Element | Geometry | Operation |
@@ -619,6 +711,8 @@ Honor minimum readable pane widths. Replace a cramped split with a drawer. Provi
 [Aluminum](reference/aluminum/overlays@2x.png) · [Steel](reference/steel/overlays@2x.png) · [Live specimen](reference/index.html#overlays)
 
 Use the **overlay** groups under components in the resolved finish. Values below are logical units at standard density. Apply [density](layout/density.md), [states](interaction/states.md), [timing](foundations/motion.md) and [accessible operation](foundations/accessibility.md) to every variant.
+
+**[Shell treatment](foundations/shell.md)** Inherit the surrounding finish. Keep transient menus, dialogs, prompts and tooltips on quiet opaque surfaces. Preserve focus and selected rows. Use a tinted command well only for a real group. Keep hardware and reflections away from decisions and notices. A temporary appearance preview changes its own subtree and writes neither preference.
 
 Use the lightest interruption that completes the decision. Prefer a local explanation, then a popover, then a modal when underlying work must pause.
 
@@ -642,13 +736,15 @@ Use a 1 edge, black (2,8,20) shadow at .28 and modal-only black scrim at .26. Op
 
 Use the **selection** groups under components in the resolved finish. Values below are logical units at standard density. Apply [density](layout/density.md), [states](interaction/states.md), [timing](foundations/motion.md) and [accessible operation](foundations/accessibility.md) to every variant.
 
+**[Shell treatment](foundations/shell.md)** Place a named, single-choice shell tint group next to the finish picker. Use Blue, Rose, Graphite and Pearl from shellTint.choices. Retain the chosen pigment on the cap, add an outline and check, and display its name. Announce the selected state. Show names on every option in forced colors. Use 32 standard targets or at least 44 on touch. Persist each setting independently. Keep product material selections in their own group and state.
+
 Choose by meaning. Checkboxes include items, radios pick exactly one, switches immediately change an independent setting. Use a segmented bank for frequent mode changes. Chips express removable filters.
 
 | Variant | Geometry and painting | Input |
 | --- | --- | --- |
 | Check | 16 square paper well, radius 3, 1 muted rim, 8 label gap. Selected uses focus fill and contrasting tick. Mixed uses a horizontal dash | Space toggles. Mixed becomes checked |
 | Radio | Same bounds with circular rim and 8 focus dot | Arrows move within a named group |
-| Switch | 36 × 20 recessed track with 2 inset and 16 light thumb. Rubber to Signal, 16 travel | Activate anywhere in the label. State is immediately observable |
+| Switch | 36 × 20 recessed track with 2 inset and 16 alloy thumb. Rubber to Signal, 16 travel | Activate anywhere in the label. State is immediately observable |
 | Segment | Compact 28 keys in a common well, pressed resin and marked glyph | Toggle buttons use Tab and activation. A radio implementation follows radio keys |
 | Chip | 24 min height, 8 horizontal inset and pill rim, flat paper | Show a check or remove mark, name its effect and preserve neighbor focus |
 
@@ -663,6 +759,8 @@ Disabled choices retain their label and selection. Apply the 125 ms thumb and 16
 [Aluminum](reference/aluminum/system-states@2x.png) · [Steel](reference/steel/system-states@2x.png) · [Live specimen](reference/index.html#system-states)
 
 Use the **system** groups under components in the resolved finish. Values below are logical units at standard density. Apply [density](layout/density.md), [states](interaction/states.md), [timing](foundations/motion.md) and [accessible operation](foundations/accessibility.md) to every variant.
+
+**[Shell treatment](foundations/shell.md)** When idle, retain the shell only around available commands. Show an explicit pending stage while progress is unknown. Never run an ornamental strip or leave a stale fraction glowing. Show retry and cause on an opaque surface. Reconnect, retry and document reset keep both appearance settings.
 
 Design the state surrounding the normal workflow. Retain the same rails and work bounds while data changes. Use a short heading, one explanatory sentence and a real next step within 360 width and a 12 gap. Never discard user input on a transient error.
 
@@ -687,6 +785,8 @@ Use a single polite live update for a stage change. Urgent problems can interrup
 
 Use the **visualization, draft** groups under components in the resolved finish. Values below are logical units at standard density. Apply [density](layout/density.md), [states](interaction/states.md), [timing](foundations/motion.md) and [accessible operation](foundations/accessibility.md) to every variant.
 
+**[Shell treatment](foundations/shell.md)** Keep the tint in view tools and the primary inspector. Draw series, traces, selection and annotations with domain roles. Preserve scale and coordinate transforms across appearance changes. For 3D verify the grid by orbiting the camera. For 2D zoom and pan the drawing and its grid together. Spare inactive space around the visualization can host fittings only within actual control panels.
+
 Use calibrated coordinates for meaningful marks. Reserve trace ink for the drafting plane, theme ink on paper and accessible domain colors for data. Separate measured content from decoration.
 
 | View | Geometry | Behavior |
@@ -705,37 +805,37 @@ Follow [workspace math](layout/workspaces.md). The 2D CSS grid in the catalog de
 
 # Restyle an existing application
 
-> Read DatumSpec/AGENTS.md and follow its linked guidance for this task. Use the project’s own technology and conventions. Restyle [scope] in the current application. Inventory its routes, inputs, state, shortcuts and tests. Preserve existing functionality. Centralize shared materials and controls in the host theme. Migrate the highest-use path and then every remaining surface in scope, including menus, dialogs, loading and recovery. Compare equivalent before and after states, fix regressions and report any uncovered screens. Check both finishes at the same content state. Test keyboard and pointer or touch, narrow layouts and reduced motion. Identify missing evidence explicitly.
+> Read DatumSpec/AGENTS.md and follow its linked guidance for this task. Use the project’s own technology and conventions. Restyle [scope] in the current application. Inventory its routes, inputs, state, shortcuts and tests. Preserve existing functionality. Centralize shared materials and controls in the host theme. Migrate the highest-use path and then every remaining surface in scope, including menus, dialogs, loading and recovery. Compare equivalent before and after states, fix regressions and report any uncovered screens. Classify each region using foundations/shell.md. Introduce fitted groups, optical windows and restrained rail color where earned. Remove decoration from content. Keep the existing finish preference, add the adjacent shell tint picker, and verify an Aluminum user with no tint starts in Aluminum with Blue. Check the same state in all eight finish and tint combinations. Test keyboard, pointer or touch, narrow layouts, reduced motion and forced colors. Identify missing evidence explicitly.
 
 ---
 
 # Repair visual and interaction differences
 
-> Read DatumSpec/AGENTS.md and follow its linked guidance for this task. Use the project’s own technology and conventions. Repair [findings or scope] in the host application. Reproduce the issues first. Correct shared tokens, material layers and controls before local exceptions. Compare matched component crops at the same scale. Exercise normal, focused, pressed, disabled and recovery states. Preserve working controls, system behavior and unsaved content. Return before and after evidence, remaining differences and test results. Check both finishes at the same content state. Test keyboard and pointer or touch, narrow layouts and reduced motion. Identify missing evidence explicitly.
+> Read DatumSpec/AGENTS.md and follow its linked guidance for this task. Use the project’s own technology and conventions. Repair [findings or scope] in the host application. Reproduce the issues first. Correct shared tokens, material layers and controls before local exceptions. Compare matched component crops at the same scale. Exercise normal, focused, pressed, disabled and recovery states. Preserve working controls, system behavior and unsaved content. Return before and after evidence, remaining differences and test results. Use reference/shell/bounds.json and PAINT.md to isolate errors in silhouette, relief, tint, glass, light count and contrast. Check that repairs preserve quiet content, press travel, independent preference restoration and focus. Compare the repaired part across all finishes and tints. Check the same state in all eight finish and tint combinations. Test keyboard, pointer or touch, narrow layouts, reduced motion and forced colors. Identify missing evidence explicitly.
 
 ---
 
 # Build a product
 
-> Read DatumSpec/AGENTS.md and follow its linked guidance for this task. Use the project’s own technology and conventions. Build [product] for [user]. The primary workflow is [task, starting data, expected result and recovery]. Choose the implementation from the product requirements and host environment. Start with its usable work surface and select the applicable component families. Implement shared primitives, the full working flow, secondary actions and relevant failure states. Keep examples and specimen labels out of the product. Return source, launch steps, capture evidence and remaining deviations. Check both finishes at the same content state. Test keyboard and pointer or touch, narrow layouts and reduced motion. Identify missing evidence explicitly.
+> Read DatumSpec/AGENTS.md and follow its linked guidance for this task. Use the project’s own technology and conventions. Build [product] for [user]. The primary workflow is [task, starting data, expected result and recovery]. Choose the implementation from the product requirements and host environment. Start with its usable work surface and select the applicable component families. Implement shared primitives, the full working flow, secondary actions and relevant failure states. Keep examples and specimen labels out of the product. Return source, launch steps, capture evidence and remaining deviations. Assign each region a treatment from foundations/shell.md. Protect the work. Fit real tools together and emphasize only the active instrument. Pair the finish and tint selectors. Start in Steel with Blue and restore each saved choice independently. Check the same state in all eight finish and tint combinations. Test keyboard, pointer or touch, narrow layouts, reduced motion and forced colors. Identify missing evidence explicitly.
 
 ---
 
 # Add a workflow
 
-> Read DatumSpec/AGENTS.md and follow its linked guidance for this task. Use the project’s own technology and conventions. Add [feature and acceptance criteria] to [existing screen]. Reuse existing Datum primitives. Place controls beside the object they affect. Keep the interaction reversible where possible. Account for loading, empty content, failure, and exact adjustment as relevant. Ensure other workflows, edits, theme and selection survive. Verify the acceptance criteria and report what changed. Check both finishes at the same content state. Test keyboard and pointer or touch, narrow layouts and reduced motion. Identify missing evidence explicitly.
+> Read DatumSpec/AGENTS.md and follow its linked guidance for this task. Use the project’s own technology and conventions. Add [feature and acceptance criteria] to [existing screen]. Reuse existing Datum primitives. Place controls beside the object they affect. Keep the interaction reversible where possible. Account for loading, empty content, failure, and exact adjustment as relevant. Ensure other workflows, edits, theme and selection survive. Verify the acceptance criteria and report what changed. Use the existing finish and shell tint settings. Derive new controls from the same resolved roles and foundations/shell.md. Keep extra hardware out of rows and transient surfaces. Reuse the current primary plate. Verify that changing either appearance setting preserves the feature state. Check the same state in all eight finish and tint combinations. Test keyboard, pointer or touch, narrow layouts, reduced motion and forced colors. Identify missing evidence explicitly.
 
 ---
 
 # Translate to another renderer
 
-> Read DatumSpec/AGENTS.md and follow its linked guidance for this task. Use the project’s own technology and conventions. Implement the shared Datum controls needed by [workflow] in the host renderer. First create temporary matched samples of a 112 × 32 Signal key, Metal key states, a reading and an adjustment. Use the numerical paint recipes and local textures. Compare matched crops at 1× and 2×. Correct shared primitives, remove temporary samples from production and complete the workflow with live accessible controls. Report unavoidable differences by component. Check both finishes at the same content state. Test keyboard and pointer or touch, narrow layouts and reduced motion. Identify missing evidence explicitly.
+> Read DatumSpec/AGENTS.md and follow its linked guidance for this task. Use the project’s own technology and conventions. Implement the shared Datum controls needed by [workflow] in the host renderer. First create temporary matched samples of a 112 × 32 Signal key, Metal key states, a reading and an adjustment. Use the numerical paint recipes and local textures. Compare matched crops at 1× and 2×. Correct shared primitives, remove temporary samples from production and complete the workflow with live accessible controls. Report unavoidable differences by component. Resolve tokens[finish].semantic.shell[tint] independently of the underlying control materials. Include a fitted panel, fastener, optical window, fader index and live dial in the samples. Test zero, 64%, 65% and an unknown total. Compare to reference/shell/bounds.json. Use atlas.json when the host lacks the specified paint operations. Keep readings, input and semantics live. Check the same state in all eight finish and tint combinations. Test keyboard, pointer or touch, narrow layouts, reduced motion and forced colors. Identify missing evidence explicitly.
 
 ---
 
 # Audit without editing
 
-> Read DatumSpec/AGENTS.md and follow its linked guidance for this task. Use the project’s own technology and conventions. Audit [app or workflow] against the design contract, matching reference images and acceptance checks. Inspect the running product. Leave source files unchanged. Record each finding with priority, screen, state, reproduction steps, expected token or behavior and observed result. Separate shared control defects from product layout choices. Give a ranked repair plan and list checks you could not perform. Check both finishes at the same content state. Test keyboard and pointer or touch, narrow layouts and reduced motion. Identify missing evidence explicitly.
+> Read DatumSpec/AGENTS.md and follow its linked guidance for this task. Use the project’s own technology and conventions. Audit [app or workflow] against the design contract, matching reference images and acceptance checks. Inspect the running product. Leave source files unchanged. Record each finding with priority, screen, state, reproduction steps, expected token or behavior and observed result. Separate shared control defects from product layout choices. Give a ranked repair plan and list checks you could not perform. Check foundations/shell.md region by region. Flag missing structural color, gratuitous hardware, tinted content, low contrast over sheen, fictitious telemetry and controls that look inert. Inspect adjacent preferences and independent restoration in a disposable profile. Keep the original profile intact. Check the same state in all eight finish and tint combinations. Test keyboard, pointer or touch, narrow layouts, reduced motion and forced colors. Identify missing evidence explicitly.
 
 ---
 
@@ -749,10 +849,19 @@ Follow [workspace math](layout/workspaces.md). The 2D CSS grid in the catalog de
 
 ## Appearance checks
 
-- Launch with no preference and the device in light mode. Expect Steel before content appears and no preference written.
+- Launch with no preference and the device in light mode. Expect Steel and Blue before content appears and neither preference written.
 - Select Aluminum, close and reopen. Expect Aluminum. Repeat for Steel. Switching the device appearance must leave the selected finish unchanged.
-- Simulate an invalid preference and a denied read. Expect Steel. Deny writes and confirm that switching still works during the session.
+- Simulate each invalid preference and denied read separately. Expect the token default only for the affected field. Test an old Aluminum-only preference and a Rose-only preference. Deny writes and confirm that switching still works during the session.
 - Verify that reset, navigation, exports and temporary preview overrides leave the saved choice untouched.
+- Use the adjacent finish and tint selectors, then relaunch each of the eight combinations. Confirm no initial flash. Switching one preserves the other, the viewport, active edit, selected material and workflow. Names and a check remain available without hue.
+- Test preview and document reset without saving. Verify that an unavailable storage service leaves both controls operable.
+
+## Shell checks
+
+- Compare a matched [instrument crop](reference/shell) or the applicable [quiet patterns](reference/steel/contexts@1x.png) in all eight pairs. Check the 1× and 2× geometry of parts used by the product. Keep layout, key materials, values, focus and status stable. Confirm that a reading surface stays free of grain and shell ornament.
+- Confirm one emphasized group at most per active task and up to two inert fasteners per plate. Check for phantom controls by pointer, keyboard and accessibility tree. Remove hardware before it competes with enlarged or translated text.
+- Where there is a bounded value, exercise the [light strip fixtures](verification/component-checks.json) including 0, 64%, 65%, full, overflow and missing bounds. Check the fixed marker separately. Verify that cancellation, retry and manual takeover update the whole task in the same frame.
+- Measure small text at 4.5∶1 and focus and essential boundaries at 3∶1 or better over the actual painted background. Check the brightest reflection, both ends of a plate and every swatch. In forced colors retain visible names, selection, value, unit, bounds and focus.
 
 ## Acceptance checklist
 
@@ -763,7 +872,7 @@ Follow [workspace math](layout/workspaces.md). The 2D CSS grid in the catalog de
 
 ## Evidence
 
-Record the version, platform, device scale, viewport, theme, workflow, actions, observed outcome and deviations. Track pass, fail and unverified separately. A missing renderer or assistive device leaves that check unverified. Treat lost work, blocked input, duplicate commits and inaccessible primary actions as release blockers. Compare matched component crops, never unrelated full screens. Inspect remaining differences on the actual device.
+Record the version, platform, device scale, viewport, finish, tint, shell treatment, workflow, actions, observed outcome and deviations. Track pass, fail and unverified separately. A missing renderer or assistive device leaves that check unverified. Treat lost work, blocked input, duplicate commits and inaccessible primary actions as release blockers. Compare matched component crops, never unrelated full screens. Inspect remaining differences on the actual device.
 
 ---
 
@@ -776,6 +885,14 @@ Record the version, platform, device scale, viewport, theme, workflow, actions, 
 5. For 3D, orbit and pan to verify the grid remains attached to real coordinates. For reading, remove all ornamental mesh. Judge the usable work bounds against the appropriate family. Report differences per control and workflow rather than a whole-screen score for unrelated products.
 
 The reference catalog is an engineering fixture. Its explanatory text, navigation and fixed demonstration widths are specific to that viewer.
+
+## Matched shell comparisons
+
+For the eight independent palettes load reference/shell/{finish}-{tint}@{scale}x.png and [shared bounds](reference/shell/bounds.json). Use the order and scales from [component-checks](verification/component-checks.json). These are logical rectangles relative to the enclosure, independent of the catalog navigation. The full sections in reference/steel and reference/aluminum use Blue. Inspect assembly for the overall grouping, materials for the enlarged construction and contexts for the quiet alternative.
+
+1. Set the same control state, scale and labels. Compare outer plate, bezel, protected label area, glass, channel, fastener, dial, thumb and grip separately where applicable. Match geometry within one logical unit. Keep geometry invariant across palette changes.
+2. Check flat pigments against resolved values before compositing. Inspect relief, highlights and grain separately at native resolution. With text temporarily hidden and layout unchanged, sample the background under the actual glyph bounds. Check the foreground against the least favorable sample. Restore the text, exercise keyboard focus and confirm the figure remains legible.
+3. Compare the same work area before and after a tint change. Crop out tools. Unchanged paper, content, scene and data colors are part of the expected result. Report captures, differences, fallback decisions and untested states by part.
 
 ## Maintainer regression check
 
@@ -803,10 +920,47 @@ For an empty screen-space draft, start with theme.draft and the tile. Add an ell
 
 ## Direct manipulation
 
-- **Fader** in a 32 high hit region. Recess a rail with radius 3. Center the thumb at 10 + (width − 20) × normalized value. Radius 4. Repeat the three rib colors across 2, 1 and 1 px. Overlay white .60 at top fading by 22%, black .067 at 75% and .13 at the bottom. Outline 1 px #22222299, then shadows (1,2,0) #777777 and (1,4,4) #00000077.
-- **Dial** in an 82 square. Tick ring spans radii 35–39. Mark 1.8° every 13.5° across the sweep. Draw a 62 diameter metal rim with alternating light and dark radial knurling every 3°. Add a 54 diameter grain face with 130° gradient ending at 67%. Rotate only the 3 wide pointer between radii 12 and 25. Angle = −135 + 270 × normalized value. Capture the drag. Add (deltaX − deltaY) × (max − min) / 170 to the starting value, then round to step and clamp. Expose exact entry or step controls. Arrow keys step and Home / End jump to bounds.
-- **Switch** uses a pill well and a circular thumb shaded top to bottom. Add a white 1 px top glint and (0,1,3) black .67 shadow. Use motion.change for the rail and motion.up for thumb travel. Label the whole hit area.
-- **Glass** uses primitives.colors.glass under the matching reflection, dots radius .6 at 3 pitch, rim from materials.glass and inset (0,2,5) black .80. Use an exterior 1 px dark outline and lower glint. Align digits right at −.05 em. Clip the Pilot fill to real progress across a 25-segment track. Use a labeled 8 px pilot light for binary state.
+- **Fader** in a 32 high hit region. Recess a rail with radius 3. Center the thumb at 10 + (width − 20) × normalized value. Radius 4. Repeat the three rib colors across 2, 1 and 1 px. Overlay white .60 at top fading by 22%, black .067 at 75% and .13 at the bottom. Center a 2 wide index at 90% grip height, marker to Signal from top to bottom. Outline 1 px #22222299, then shadows (1,2,0) #777777 and (1,4,4) #00000077.
+- **Dial** in an 82 square. Tick ring spans radii 35–39. Mark 1.8° every 13.5° across the sweep. Draw a 62 diameter metal rim with alternating light and dark radial knurling every 3°. Add a 54 diameter grain face with the selected shell.dial base and 135° dialLight, then a recessed circle inset 12 with the etch shadow. Center the optional stationary 112 groove field behind the ticks. Rotate only the 3 wide pointer between radii 12 and 25. Angle = −135 + 270 × normalized value. Capture the drag. Add (deltaX − deltaY) × (max − min) / 170 to the starting value, then round to step and clamp. Expose exact entry or step controls. Arrow keys step and Home / End jump to bounds.
+- **Switch** uses a pill well and a circular thumb with the fixed 24° alloy sweep. Use a 36 × 20 well with 2 inset, a 16 diameter thumb and 16 travel. Add a white 1 px top glint and (0,1,3) black .67 shadow. Use motion.change for the rail and motion.up for thumb travel. Label the whole hit area.
+- **Plain glass** on a compact standalone reading uses primitives.colors.glass under the matching reflection, dots radius .6 at 3 pitch, rim from materials.glass and inset (0,2,5) black .80. Use an exterior 1 px dark outline and lower glint. Align digits right at −.05 em. Clip the Pilot fill to real progress across a 25-segment track. Use a labeled 8 px pilot light for binary state.
+
+## Fitted shell construction
+
+Use [placement rules](foundations/shell.md) first. In the active finish read S = semantic.shell[tint], M = materials.shell and C = components.shell. Gradient names below refer to M.gradients. See [token formats](tokens/README.md). Paint back to front as listed. A named shadow stack always gives the front shadow first. Keep all reflections fixed in screen space relative to their own part.
+
+### Bed and plates
+
+1. For a persistent rail fill with S.rail, then grain. A small action bank uses S.panel, radius 8, the socket shadow and 4 padding. Keep ordinary rail legends on the neutral end or use a flat S.labelBase patch with S.ink and S.secondary.
+2. In an instrument group, fill the bed with a 157° gradient from S.bed to S.groove at .58 and back to S.bed. Overlay grain. Inset 4 and leave a 3 gap between flush plates. Use this joint instead of the ordinary seam.
+3. Neutral plate corners are 6. Use theme.deck under wash and grain, then M.relief. Use 11 vertical and 14 horizontal padding. Fit related controls inside that space. Keep outer bounds fixed in every state.
+4. For the primary group use C.plate.emphasisRadii, clockwise from top left, 8 / 8 / 16 / 8. Fill with S.panel and grain. Fade S.labelBase vertically from opaque through 12% to clear at 33%, stay clear through 69%, return to opaque at 90%. Add an inset 1 outline #FFFFFF22, inset (0,1,1) #FFFFFF5C and exterior (0,1,0) #010F1A. Set legends in S.ink or S.secondary on the protected ends. If wrapping or zoom moves a legend, extend the opaque backing beneath it. Use S.focus for focus on this surface.
+
+### Optical window
+
+1. Place an S.bezel gradient and grain inside corners 11 / 11 / 22 / 11. Use a 1 outline #0C212E80 and M.bezelEdge. Inset the bezelLight reflection by 2 with corners 10 / 9 / 20 / 10 and inset white lines of 33% at the top and 40% below. Keep the bezel fixed.
+2. Inset the glass 6 on three sides and 19 on the right for the strip. With no strip use 6 all around. Use corners 6 / 6 / 12 / 6. Fill M.glass. Add white #FFFFFF08 dots of radius .6 fading to transparent by .9 on a 3 × 3 pitch. Add a top #FFFFFF12 fade to transparent at 14% and the 115° sheen. Draw a 1 M.rim border, 1 exterior #172434CC line and M.glassInset. Place the type above every reflection.
+3. Inset content 8 vertically and 12 horizontally. Right-align 36 Plex Mono digits with line height 1.2, tracking −.05 em, with a separate unit. Keep label and exact value visible. Clip Pilot to the actual fraction on a 25-cell, 8 high track with 2 gaps. Never quantize this fill to the coarser light strip.
+4. Cut the 6 wide channel 6 from the right, 10 down and 16 up from the bottom of the bezel. Use M.track and the socket shadow. Divide the height equally among a fixed M.marker at the bottom and ten segments above it with 1 gaps. The marker is a physical index and contributes zero to the reading. Count from the bottom. Lit segments use M.segmentOn and a clipped 5 blur M.glow. Others use M.segmentOff. No chasing or pulsing.
+
+```text
+if value, minimum and maximum are finite and maximum > minimum
+    r = clamp((value - minimum) / (maximum - minimum), 0, 1)
+    fill = r
+    lit = floor(C.strip.segments * r + 0.5)
+else
+    omit both scales, report the actual state in words
+```
+
+Update in the same frame as the control and result. At 64% light six, at 65% light seven. At zero keep the marker alone. Suppress duplicate announcements. Retain the real value and range in the semantic control. Omit redundant lights first if the track cannot display all divisions.
+
+### Fixed fittings
+
+- **Fastener** · Draw an 8 circle with the centered angular alloy gradient. Use a .9 M.pinEdge outline, exterior (0,1.5,1) #FFFFFF9C and (0,−1,2) #000000BB, inset (−.8,−1,1) #00000077 and (1,1,1) #FFFFFFE0. Inset the core 1.7 and fill the [recess path](assets/hardware/fastener.svg) with pinCore from its center to the farthest corner.
+- **Recess** · Draw a 42 × 6 capsule, or 24 × 5 short. Fade M.slotShade to #FFFFFF11 vertically and add M.etch. Keep both ends fully rounded.
+- **Grille** · Repeat centered holes on a 6 square pitch within the available end strip. The sample is 96 × 18. Fill M.hole through radius 1, #161D2880 at 1.5 and clear by 1.8. Add a lower 1 glint. Keep only complete cells.
+- **Dial grooves** · Center the 112 field on the 82 dial without enlarging its hit box. Repeat grooves every 3.4 radial units. Multiply opacity by .85 and a radial mask interpolated through 0 at 40, .6 at 41, 1 at 50 and 0 at 56. Omit where another control or text would intersect.
+- **Swatch** · Use a key socket with 6 radius, 32 standard target and the selected sample as face pigment. Draw a white vertical fade from #FFFFFF54 to #FFFFFF02 at .31 and #00000011 at 1. Add a 127° glint through #FFFFFF44 at 0, transparent at .29, #FFFFFF21 at .51, #FFFFFF11 at .52, transparent at .65 and #00000011 at 1. Use the Metal shadow stack. Preserve the sample when selected. Add a contrasting check and 2 outline with 2 gap. Keyboard focus replaces the outline with its own ring and keeps the check. Provide names even without color.
 
 ## Static assets and exact sampling
 
@@ -819,20 +973,53 @@ For renderers without equivalent paint effects, use assets/skins/skins.png and a
 | X | −65, −48, 48, 65 | left−9, left+8, right−8, right+9 |
 | Y | −h−8, −h+8, h−8, h+13 | top−8, top+8, bottom−8, bottom+13 |
 
-Use h = 20 for keys or 26 for glass. Draw the nine rectangles between cuts. Reserve shadow room outside layout. Blend between baked states without translating the whole texture. Move the live label with travel. Draw the dial from its centered 92 square with 5 outset and add a live pointer. Draw icons from centered 32 squares by assets/icons/order.json order and tint. Implement interaction and accessible semantics separately. Never bake in changing text.
+Use h = 20 for keys or 26 for glass. Draw the nine rectangles between cuts. Reserve shadow room outside layout. Blend between baked states without translating the whole texture. Move the live label with travel. Use the shell sheet below for the current dial and add its live pointer. Draw icons from centered 32 squares by assets/icons/order.json order and tint. Implement interaction and accessible semantics separately. Never bake in changing text.
 
-The two reference images are 960 × 642 logical units at 2×. The six material keys each measure 112 × 32. Compare the same isolated parts against these images. Different text rasterizers can change antialiasing and hinting even with identical metrics.
+The original Steel.png and Aluminum.png key sheets are 960 × 642 logical units at 2×. The six material keys each measure 112 × 32. Compare the same isolated parts against these images. Different text rasterizers can change antialiasing and hinting even with identical metrics.
 
 Use [bounds.json](reference/bounds.json) for identical crops in either finish. Each rectangle is the outer layout box, excluding shadows. Multiply coordinates by two for PNG pixels. Round left and top down and right and bottom up. Include at least 9 logical px on the sides, 8 above and 13 below to inspect shadow falloff. The states row uses the label “Preview” on Metal. Use the same label, font, scale and background when comparing that row. Exclude glyphs from a material comparison when using different labels. The fader rectangle includes the entire hit region.
+
+### Shell atlas
+
+Use the separate shell descriptor in [atlas.json](atlas.json) and [transparent sheet](assets/skins/shell.png). It has four columns of 160 × 128 logical cells at 2×, with an upper-left origin, straight alpha and sRGB color. Use the same sampling convention as the key atlas. The vector alternatives live under [assets/hardware](assets/hardware).
+
+1. For a shared part use parts[name].index. For a variant use rows[finish][tint] × columns + variants[name].column. All indices are zero-based. For example Steel / Blue bezel is cell 10.
+2. Find center = (160 × (index mod 4) + 80, 128 × floor(index / 4) + 64). Subtract half the listed size for the layout origin. Expand all sides by outset to retain the shadow. Multiply by scale for physical pixels. The outset adds paint only.
+3. Where inset is supplied, split each axis at −outset, inset, size − inset, size + outset relative to its layout origin. Use the same cuts with the destination size for the target. Preserve corners and keep a zero-length center unstretched. For a slot stretch only along its length. For other parts draw at native size. Repeat complete grille cells. Prefer procedural fills on large expanses to keep grain scale constant.
+4. Center machining behind the dial variant. Draw the pointer over the face. Place the thumb and faderGrip at the live control position. Composite glass inside bezel, then draw all lettering, units, scales, selection and focus at runtime. Never sample adjacent cells or bake actions into the artwork.
+
+Compare [the registered enclosure](reference/shell/bounds.json) with the appropriate 1× or 2× [finish and tint crop](reference/shell). Test all states with real input even when the renderer uses a static fallback.
 
 ---
 
 # Token guide
 
-The quickest integration is [resolved.json](tokens/resolved.json). Read the version and top-level appearance first. Restore a valid saved finish or use appearance.default (steel), then bind to that subtree. The source of this policy is [environment.json](tokens/environment.json). followSystem is false. Both allowSwitching and persistPreference are true. Each application owns its preference storage. Save on explicit selection only. The names are lowercase and case-sensitive. Both contain the same paths. No resolver or build step is required.
+Use [resolved.json](tokens/resolved.json) directly. All eight combinations are concrete. The two finishes have identical paths. There is no runtime dependency, alias resolver, build step or mandated preference API.
+
+## Resolve before the first frame
+
+Read the version and both policies from the root. A failed read returns an absent value for just that field. Use exact lowercase identifiers. The two settings belong to the current app and user.
+
+```text
+f = read existing finish preference
+t = read shell tint preference
+finish = f if f in [steel, aluminum] else tokens.appearance.default
+tint = t if t in tokens.shellTint.choices else tokens.shellTint.default
+base = tokens[finish]
+shell = base.semantic.shell[tint]
+geometry = base.components.shell
+layers = base.materials.shell
+```
+
+The policies in [environment.json](tokens/environment.json) default to Steel and Blue. Ignore OS light/dark changes. Honor accessibility preferences. Present the named tint choices next to the finish picker. On an explicit selection validate, rebind the shared theme, repaint without rebuilding the task and save only the selected field. Keep a failed save in memory. Leave absent values absent on startup. A temporary preview can override a field in memory without persisting it. A document reset leaves both preferences alone.
 
 | Lookup within the finish | Value and use |
 | --- | --- |
+| semantic.shell.blue | Selected structural palette when tint is blue. Includes bezel and rail gradients |
+| semantic.shell.rose.labelBase | Contrast backing for labels on the Rose plate |
+| components.shell | Enclosure, plate, bezel, window, fastener, slot, dial, grille, strip, fader index and swatch dimensions |
+| materials.shell | Shared pigments, gradient recipes, mixing weights and shadow stacks |
+| motion.segmentUpdate | Immediate link to the real value, 0 ms |
 | semantic.chassis | Chassis base, #d5d6d5 or #393d42 |
 | semantic.primary.face | Signal face, #ff601e in both |
 | materials.keys.signal | Complete Signal recipe including layers and shadows |
@@ -851,6 +1038,18 @@ Seven JSON documents make up one object keyed by filename stem. [Schema](tokens/
 A complete string in braces is an alias. For example `{semantic.primary.face}` resolves through the semantic role to the underlying material. The singular `theme` is the currently selected entry of themes. Traverse dot-separated object keys. Resolve intermediate aliases before descending. Cycles, missing keys and partial string interpolation are errors. The only material-local placeholders are `$lip` and `$topHighlight` in the shared rest shadows. Expand per key, using white with rounded 8-bit alpha for the latter. These are already expanded in materials.keys in the resolved export. The semantic role identifies the finish and base values. Read the corresponding materials.keys entry for composite layers.
 
 Use sRGB hex with trailing alpha, logical pixels, milliseconds and clockwise degrees from twelve. Shadow arrays are [inset, dx, dy, blur, color]. A gradient layer begins with its angle followed by [fraction, color] pairs. Layers run front to back. See [paint](PAINT.md). Preserve units until the host boundary, then scale exactly once.
+
+## Deriving the shell during authoring
+
+Only maintainers or independent token compilers need this step. After resolving aliases, each entry in semantic.shell is a tint color from primitives.shellTints. Expand each to a record using the selected theme. Use the [paint order](PAINT.md) for drawing. All weights, angles and offsets below come from materials.shell.
+
+- Let mix(A,B,w) mean the per-channel value floor(A × w + B × (1 − w) + 0.5) on opaque, encoded sRGB bytes. Keep evaluation order consistent. Use the resolved hex for pixel comparison.
+- Copy tint. Set panel = mix(tint, theme.shellBase, .45). Steel uses labelBase = mix(#151b22, panel, .28). Aluminum uses labelBase = panel. For Steel / Blue these are #4b6d80 and #3c5666.
+- Copy ink, secondary, focus, bed and groove from theme.shellInk, shellSecondary, shellFocus, shellBed and shellGroove respectively. Set dial = mix(tint, #081b29, .48).
+- Build a 119° linear bezel from mix(tint, white, .74) at 0, mix(tint, theme.deck, .70) at .25, tint at .54 and dial at 1. Build the 114° rail from labelBase at 0 to theme.plate at .31 and hold the last color.
+- Shell gradients have kind, angle and ordered stops. Linear uses the projected bounds, angular sweeps clockwise from angle, radial uses distance from center. Each stop is [fraction, color]. Extend the endpoint colors. Only grooves repeat, once per dial.pitch. Padding YX means vertical then horizontal. TRBL goes clockwise from top. Radii go clockwise from top left.
+
+Use resolved.json for new integrations. The transition files expose shell palettes at tokens.json → shell → finish → tint, shared paint at surfaces.json → shell and geometry at components.json → shell.
 
 ## Update discipline
 
@@ -914,7 +1113,13 @@ Each block below is one file. Resolve references according to the token guide.
       "draft": "#28578b",
       "grid": "#cdeaff18",
       "major": "#cdeaff23",
-      "trace": "#e3f3ff"
+      "trace": "#e3f3ff",
+      "shellBase": "#e0e1df",
+      "shellBed": "#b6babc",
+      "shellGroove": "#91979b",
+      "shellInk": "#202225",
+      "shellSecondary": "#34404a",
+      "shellFocus": "#005bbc"
     },
     "steel": {
       "deck": "#393d42",
@@ -931,8 +1136,20 @@ Each block below is one file. Resolve references according to the token guide.
       "draft": "#203f61",
       "grid": "#aed4fb14",
       "major": "#aed4fb20",
-      "trace": "#d9ebff"
+      "trace": "#d9ebff",
+      "shellBase": "#373d43",
+      "shellBed": "#23282e",
+      "shellGroove": "#171c21",
+      "shellInk": "#f6f7f8",
+      "shellSecondary": "#e7edf4",
+      "shellFocus": "#d9ebff"
     }
+  },
+  "shellTints": {
+    "blue": "#64a7ca",
+    "rose": "#e8b4bb",
+    "graphite": "#94a1af",
+    "pearl": "#d8d8d2"
   }
 }
 ```
@@ -961,7 +1178,8 @@ Each block below is one file. Resolve references according to the token guide.
   ],
   "travel": "{primitives.size.travel}",
   "soundDefault": false,
-  "hapticsDefault": false
+  "hapticsDefault": false,
+  "segmentUpdate": 0
 }
 ```
 
@@ -986,7 +1204,13 @@ Each block below is one file. Resolve references according to the token guide.
     "draft": "{primitives.palette.aluminum.draft}",
     "grid": "{primitives.palette.aluminum.grid}",
     "major": "{primitives.palette.aluminum.major}",
-    "trace": "{primitives.palette.aluminum.trace}"
+    "trace": "{primitives.palette.aluminum.trace}",
+    "shellBase": "{primitives.palette.aluminum.shellBase}",
+    "shellBed": "{primitives.palette.aluminum.shellBed}",
+    "shellGroove": "{primitives.palette.aluminum.shellGroove}",
+    "shellInk": "{primitives.palette.aluminum.shellInk}",
+    "shellSecondary": "{primitives.palette.aluminum.shellSecondary}",
+    "shellFocus": "{primitives.palette.aluminum.shellFocus}"
   },
   "steel": {
     "deck": "{primitives.palette.steel.deck}",
@@ -1003,7 +1227,13 @@ Each block below is one file. Resolve references according to the token guide.
     "draft": "{primitives.palette.steel.draft}",
     "grid": "{primitives.palette.steel.grid}",
     "major": "{primitives.palette.steel.major}",
-    "trace": "{primitives.palette.steel.trace}"
+    "trace": "{primitives.palette.steel.trace}",
+    "shellBase": "{primitives.palette.steel.shellBase}",
+    "shellBed": "{primitives.palette.steel.shellBed}",
+    "shellGroove": "{primitives.palette.steel.shellGroove}",
+    "shellInk": "{primitives.palette.steel.shellInk}",
+    "shellSecondary": "{primitives.palette.steel.shellSecondary}",
+    "shellFocus": "{primitives.palette.steel.shellFocus}"
   }
 }
 ```
@@ -1377,6 +1607,298 @@ Each block below is one file. Resolve references according to the token guide.
         "{theme.glint}"
       ]
     ]
+  },
+  "shell": {
+    "mix": {
+      "panel": 0.45,
+      "mid": 0.7,
+      "light": 0.74,
+      "deep": 0.48,
+      "deepBase": "#081b29",
+      "labelBase": "#151b22",
+      "steelLabel": 0.28,
+      "lightBase": "#ffffff"
+    },
+    "glass": "#111820",
+    "rim": "#121920",
+    "marker": "#ff672a",
+    "segmentOn": "#f0ffff",
+    "segmentOff": "#eeffff1a",
+    "track": "#03141d88",
+    "glow": "#faffff88",
+    "pinEdge": "#171d24",
+    "hole": "#090e13",
+    "slotShade": "#00000022",
+    "relief": [
+      [
+        true,
+        0,
+        1,
+        1,
+        "#ffffff47"
+      ],
+      [
+        true,
+        0,
+        -1,
+        1,
+        "#00000022"
+      ],
+      [
+        false,
+        0,
+        1,
+        1,
+        "#00000077"
+      ],
+      [
+        false,
+        0,
+        2,
+        1,
+        "#ffffff22"
+      ]
+    ],
+    "etch": [
+      [
+        true,
+        0,
+        1,
+        1,
+        "#00000055"
+      ],
+      [
+        false,
+        0,
+        1,
+        0,
+        "#ffffff33"
+      ]
+    ],
+    "glassInset": [
+      [
+        true,
+        0,
+        2,
+        4,
+        "#07080b"
+      ],
+      [
+        false,
+        0,
+        1,
+        1,
+        "#ffffff88"
+      ]
+    ],
+    "bezelEdge": [
+      [
+        true,
+        1,
+        1,
+        2,
+        "#ffffffc0"
+      ],
+      [
+        true,
+        -1,
+        -2,
+        2,
+        "#00000044"
+      ],
+      [
+        false,
+        0,
+        1,
+        1,
+        "#ffffff50"
+      ]
+    ],
+    "gradients": {
+      "alloy": {
+        "kind": "angular",
+        "angle": 24,
+        "stops": [
+          [
+            0,
+            "#9da4ad"
+          ],
+          [
+            0.11,
+            "#fefefe"
+          ],
+          [
+            0.21,
+            "#c0c6cb"
+          ],
+          [
+            0.27,
+            "#9da5ad"
+          ],
+          [
+            0.42,
+            "#f9fcff"
+          ],
+          [
+            0.52,
+            "#a0a7af"
+          ],
+          [
+            0.63,
+            "#f6f8fb"
+          ],
+          [
+            0.74,
+            "#acb5c0"
+          ],
+          [
+            0.88,
+            "#ecf0f4"
+          ],
+          [
+            1,
+            "#9da4ad"
+          ]
+        ]
+      },
+      "pinCore": {
+        "kind": "radial",
+        "angle": 0,
+        "stops": [
+          [
+            0.32,
+            "#080b11"
+          ],
+          [
+            1,
+            "#313a43"
+          ]
+        ]
+      },
+      "sheen": {
+        "kind": "linear",
+        "angle": 115,
+        "stops": [
+          [
+            0.05,
+            "#ffffff0b"
+          ],
+          [
+            0.35,
+            "#ffffff14"
+          ],
+          [
+            0.355,
+            "#ffffff07"
+          ],
+          [
+            0.46,
+            "#ffffff00"
+          ]
+        ]
+      },
+      "bezelLight": {
+        "kind": "linear",
+        "angle": 120,
+        "stops": [
+          [
+            0.01,
+            "#ffffff3a"
+          ],
+          [
+            0.2,
+            "#ffffff00"
+          ],
+          [
+            0.51,
+            "#ffffff32"
+          ],
+          [
+            0.53,
+            "#ffffff0e"
+          ],
+          [
+            0.74,
+            "#ffffff00"
+          ],
+          [
+            1,
+            "#ffffff1d"
+          ]
+        ]
+      },
+      "wash": {
+        "kind": "linear",
+        "angle": 116,
+        "stops": [
+          [
+            0.11,
+            "#ffffff10"
+          ],
+          [
+            0.5,
+            "#ffffff00"
+          ],
+          [
+            0.92,
+            "#0000000c"
+          ]
+        ]
+      },
+      "dialLight": {
+        "kind": "linear",
+        "angle": 135,
+        "stops": [
+          [
+            0,
+            "#ffffff57"
+          ],
+          [
+            0.49,
+            "#ffffff00"
+          ],
+          [
+            1,
+            "#00000033"
+          ]
+        ]
+      },
+      "grooves": {
+        "kind": "radial",
+        "angle": 0,
+        "stops": [
+          [
+            0,
+            "#ffffff00"
+          ],
+          [
+            0.4412,
+            "#ffffff00"
+          ],
+          [
+            0.5882,
+            "#040e1d70"
+          ],
+          [
+            0.8824,
+            "#ffffff38"
+          ],
+          [
+            1,
+            "#ffffff00"
+          ]
+        ]
+      }
+    },
+    "bezelAngle": 119,
+    "bezelStops": [
+      0,
+      0.25,
+      0.54,
+      1
+    ],
+    "railAngle": 114,
+    "railFade": 0.31
   }
 }
 ```
@@ -1409,7 +1931,13 @@ Each block below is one file. Resolve references according to the token guide.
   "channelB": "{materials.keys.rose}",
   "pilot": "{primitives.colors.pilot}",
   "readout": "{materials.glass}",
-  "selectionWash": 0.1
+  "selectionWash": 0.1,
+  "shell": {
+    "blue": "{primitives.shellTints.blue}",
+    "rose": "{primitives.shellTints.rose}",
+    "graphite": "{primitives.shellTints.graphite}",
+    "pearl": "{primitives.shellTints.pearl}"
+  }
 }
 ```
 
@@ -1694,6 +2222,93 @@ Each block below is one file. Resolve references according to the token guide.
     "emptyWidth": 360,
     "stateGap": 12,
     "placeholderHeight": 12
+  },
+  "shell": {
+    "enclosure": {
+      "inset": 4,
+      "gap": 3
+    },
+    "plate": {
+      "radius": 6,
+      "paddingYX": [
+        11,
+        14
+      ],
+      "emphasisRadii": [
+        8,
+        8,
+        16,
+        8
+      ]
+    },
+    "bezel": {
+      "radii": [
+        11,
+        11,
+        22,
+        11
+      ],
+      "paddingTRBL": [
+        6,
+        19,
+        6,
+        6
+      ],
+      "glintInset": 2
+    },
+    "window": {
+      "radii": [
+        6,
+        6,
+        12,
+        6
+      ],
+      "paddingYX": [
+        8,
+        12
+      ],
+      "border": 1,
+      "digits": 36,
+      "meter": 8
+    },
+    "fastener": {
+      "diameter": 8,
+      "coreInset": 1.7,
+      "edge": 0.9,
+      "clearance": 6,
+      "maxPerPanel": 2
+    },
+    "slot": {
+      "height": 6,
+      "width": 42,
+      "compactHeight": 5,
+      "compactWidth": 24
+    },
+    "dial": {
+      "field": 112,
+      "pitch": 3.4,
+      "innerRadius": 41,
+      "fadeRadius": 50,
+      "outerRadius": 56,
+      "faceInset": 12
+    },
+    "grille": {
+      "pitch": 6,
+      "radius": 1.5,
+      "clearance": 6
+    },
+    "strip": {
+      "width": 6,
+      "segments": 10,
+      "markers": 1,
+      "gap": 1,
+      "top": 10,
+      "right": 6,
+      "bottom": 16,
+      "glow": 5
+    },
+    "faderIndex": 2,
+    "tintTarget": 32
   }
 }
 ```
@@ -1738,7 +2353,18 @@ Each block below is one file. Resolve references according to the token guide.
     "size": 17,
     "stroke": 1.7
   },
-  "densityUnit": "logical px"
+  "densityUnit": "logical px",
+  "shellTint": {
+    "default": "blue",
+    "choices": [
+      "blue",
+      "rose",
+      "graphite",
+      "pearl"
+    ],
+    "persistPreference": true,
+    "allowSwitching": true
+  }
 }
 ```
 
@@ -1817,6 +2443,145 @@ Each block below is one file. Resolve references according to the token guide.
     ],
     "defaultSize": 17,
     "tint": "current foreground"
+  },
+  "shell": {
+    "texture": "assets/skins/shell.png",
+    "scale": 2,
+    "space": "sRGB",
+    "alpha": "straight",
+    "origin": "upper-left",
+    "columns": 4,
+    "cellLogical": [
+      160,
+      128
+    ],
+    "vector": {
+      "fastener": "assets/hardware/fastener.svg",
+      "indent": "assets/hardware/indent.svg",
+      "grille": "assets/hardware/grille.svg",
+      "grooves": "assets/hardware/grooves.svg"
+    },
+    "parts": {
+      "fastener": {
+        "index": 0,
+        "size": [
+          8,
+          8
+        ],
+        "outset": 4
+      },
+      "indent": {
+        "index": 1,
+        "size": [
+          42,
+          6
+        ],
+        "outset": 2,
+        "inset": 3
+      },
+      "perforation": {
+        "index": 2,
+        "size": [
+          96,
+          18
+        ],
+        "outset": 2,
+        "pitch": 6
+      },
+      "machining": {
+        "index": 3,
+        "size": [
+          112,
+          112
+        ],
+        "outset": 0
+      },
+      "thumb": {
+        "index": 4,
+        "size": [
+          16,
+          16
+        ],
+        "outset": 5
+      },
+      "glass": {
+        "index": 5,
+        "size": [
+          144,
+          88
+        ],
+        "outset": 3,
+        "inset": 13
+      },
+      "slotCompact": {
+        "index": 6,
+        "size": [
+          24,
+          5
+        ],
+        "outset": 2
+      },
+      "faderGrip": {
+        "index": 7,
+        "size": [
+          20,
+          25
+        ],
+        "outset": 10
+      }
+    },
+    "rows": {
+      "steel": {
+        "blue": 2,
+        "rose": 3,
+        "graphite": 4,
+        "pearl": 5
+      },
+      "aluminum": {
+        "blue": 6,
+        "rose": 7,
+        "graphite": 8,
+        "pearl": 9
+      }
+    },
+    "variants": {
+      "plate": {
+        "column": 0,
+        "size": [
+          144,
+          100
+        ],
+        "outset": 3,
+        "inset": 7
+      },
+      "emphasis": {
+        "column": 1,
+        "size": [
+          144,
+          100
+        ],
+        "outset": 3,
+        "inset": 17
+      },
+      "bezel": {
+        "column": 2,
+        "size": [
+          144,
+          100
+        ],
+        "outset": 3,
+        "inset": 23
+      },
+      "dial": {
+        "column": 3,
+        "size": [
+          82,
+          82
+        ],
+        "outset": 8,
+        "pointerIncluded": false
+      }
+    }
   }
 }
 ```

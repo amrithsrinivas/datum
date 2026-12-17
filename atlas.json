@@ -68,5 +68,144 @@
     ],
     "defaultSize": 17,
     "tint": "current foreground"
+  },
+  "shell": {
+    "texture": "assets/skins/shell.png",
+    "scale": 2,
+    "space": "sRGB",
+    "alpha": "straight",
+    "origin": "upper-left",
+    "columns": 4,
+    "cellLogical": [
+      160,
+      128
+    ],
+    "vector": {
+      "fastener": "assets/hardware/fastener.svg",
+      "indent": "assets/hardware/indent.svg",
+      "grille": "assets/hardware/grille.svg",
+      "grooves": "assets/hardware/grooves.svg"
+    },
+    "parts": {
+      "fastener": {
+        "index": 0,
+        "size": [
+          8,
+          8
+        ],
+        "outset": 4
+      },
+      "indent": {
+        "index": 1,
+        "size": [
+          42,
+          6
+        ],
+        "outset": 2,
+        "inset": 3
+      },
+      "perforation": {
+        "index": 2,
+        "size": [
+          96,
+          18
+        ],
+        "outset": 2,
+        "pitch": 6
+      },
+      "machining": {
+        "index": 3,
+        "size": [
+          112,
+          112
+        ],
+        "outset": 0
+      },
+      "thumb": {
+        "index": 4,
+        "size": [
+          16,
+          16
+        ],
+        "outset": 5
+      },
+      "glass": {
+        "index": 5,
+        "size": [
+          144,
+          88
+        ],
+        "outset": 3,
+        "inset": 13
+      },
+      "slotCompact": {
+        "index": 6,
+        "size": [
+          24,
+          5
+        ],
+        "outset": 2
+      },
+      "faderGrip": {
+        "index": 7,
+        "size": [
+          20,
+          25
+        ],
+        "outset": 10
+      }
+    },
+    "rows": {
+      "steel": {
+        "blue": 2,
+        "rose": 3,
+        "graphite": 4,
+        "pearl": 5
+      },
+      "aluminum": {
+        "blue": 6,
+        "rose": 7,
+        "graphite": 8,
+        "pearl": 9
+      }
+    },
+    "variants": {
+      "plate": {
+        "column": 0,
+        "size": [
+          144,
+          100
+        ],
+        "outset": 3,
+        "inset": 7
+      },
+      "emphasis": {
+        "column": 1,
+        "size": [
+          144,
+          100
+        ],
+        "outset": 3,
+        "inset": 17
+      },
+      "bezel": {
+        "column": 2,
+        "size": [
+          144,
+          100
+        ],
+        "outset": 3,
+        "inset": 23
+      },
+      "dial": {
+        "column": 3,
+        "size": [
+          82,
+          82
+        ],
+        "outset": 8,
+        "pointerIncluded": false
+      }
+    }
   }
 }

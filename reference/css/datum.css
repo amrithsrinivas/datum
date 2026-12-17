@@ -298,12 +298,12 @@
 .dt .switch input:checked {
   background: var(--dt-signal);
 }
-.dt .switch input:before {
+.dt .alloy-thumb, .dt .switch input:before {
   content: "";
   display: block;
   width: 16px;
   height: 16px;
-  background: linear-gradient(#fcfcfa, #cecfcd);
+  background: var(--dt-shell-alloy);
   border-radius: 50%;
   box-shadow:
     0px 1px 3px #000a,
@@ -323,6 +323,7 @@
   background: transparent;
   --rail: #2a2c30;
   --ribs:
+    linear-gradient(var(--dt-shell-marker),var(--dt-signal)) center/var(--dt-shell-faderIndex) 90% no-repeat,
     linear-gradient(#fff9, transparent 22%, #0001 75%, #0002),
     repeating-linear-gradient(90deg, #e8e9e9 0 2px, #a7a8a9 2px 3px, #f9f9f8 3px 4px);
 }
@@ -338,7 +339,7 @@
   background: var(--rail);
   box-shadow: var(--cut);
 }
-.dt .slider::-webkit-slider-thumb {
+.dt .grip, .dt .slider::-webkit-slider-thumb {
   appearance: none;
   width: 20px;
   height: 25px;
@@ -404,7 +405,7 @@
 }
 .dt .dial:has(input:focus-visible) {
   outline: 2px solid var(--dt-focus);
-  outline-offset: 1px;
+  outline-offset: 3px;
   border-radius: 50%;
 }
 .dt .dial i {
@@ -412,11 +413,18 @@
   inset: 14px;
   z-index: 1;
   border-radius: 50%;
-  background: var(--grain) 0 0 / var(--dt-tile) var(--dt-tile), linear-gradient(130deg, #53555a, #28292c 67%);
+  background: var(--grain) 0 0 / var(--dt-tile) var(--dt-tile), var(--dt-shell-dialLight), var(--dt-shell-dial);
   box-shadow:
     inset 1px 1px 1px #ffffff75,
     0 0 0 1px #111,
     0 2px 2px #000b;
+}
+.dt .dial i:before {
+  content: "";
+  position: absolute;
+  inset: var(--dt-shell-dial-faceInset);
+  border-radius: 50%;
+  box-shadow: var(--dt-shell-etch);
 }
 .dt .dial i:after {
   content: "";
@@ -564,4 +572,176 @@
   .dt .check input{appearance:auto}
   .dt .check input:before{display:none!important}
   .dt .rail a[aria-current],.dt .selected,.dt .tabs [aria-selected=true]{outline:2px solid Highlight;outline-offset:-2px}
+}
+
+/* Fitted structural surfaces. Decorative parts never consume input or imply travel. */
+.dt .shell-rail {
+  color: var(--dt-ink);
+  background: var(--grain) 0 0/var(--dt-tile) var(--dt-tile), var(--dt-shell-rail);
+}
+.dt .shell-bank {
+  --dt-focus:var(--dt-shell-focus);
+  padding: 4px;
+  border-radius: 8px;
+  background: var(--dt-shell-panel);
+  box-shadow: var(--cut);
+}
+.dt .enclosure {
+  display: grid;
+  align-content: start;
+  padding: var(--dt-shell-enclosure-inset);
+  gap: var(--dt-shell-enclosure-gap);
+  background: var(--grain) 0 0/var(--dt-tile) var(--dt-tile),
+    linear-gradient(157deg, var(--dt-shell-bed), var(--dt-shell-groove) 58%, var(--dt-shell-bed));
+}
+.dt .fitted {
+  min-width: 0;
+  position: relative;
+  padding: var(--dt-shell-plate-paddingYX);
+  border-radius: var(--dt-shell-plate-radius);
+  box-shadow: var(--dt-shell-relief);
+  background: var(--grain) 0 0/var(--dt-tile) var(--dt-tile), var(--dt-shell-wash), var(--dt-deck);
+}
+.dt .fitted.emphasis {
+  --dt-focus: var(--dt-shell-focus);
+  --dt-muted: var(--dt-shell-secondary);
+  color: var(--dt-shell-ink);
+  border-radius: var(--dt-shell-plate-emphasisRadii);
+  background: linear-gradient(var(--dt-shell-labelBase) 0 12%,transparent 33% 69%,var(--dt-shell-labelBase) 90%),
+    var(--grain) 0 0/var(--dt-tile) var(--dt-tile), var(--dt-shell-panel);
+  box-shadow: inset 0 0 0 1px #fff2,inset 0 1px 1px #ffffff5c,0 1px #010f1a;
+}
+.dt .shell-label {
+  color:var(--dt-shell-ink);
+  background:var(--dt-shell-labelBase);
+  --dt-muted:var(--dt-shell-secondary);
+  --dt-focus:var(--dt-shell-focus);
+}
+.dt :is(.fastener,.indent,.machining,.perforation,.light-strip) {
+  display:block;
+  pointer-events:none;
+  user-select:none;
+  flex:none;
+}
+.dt .fastener {
+  position:relative;
+  width:var(--dt-shell-fastener-diameter);
+  height:var(--dt-shell-fastener-diameter);
+  border-radius:50%;
+  background:var(--dt-shell-alloy);
+  box-shadow:0 0 0 var(--dt-shell-fastener-edge) var(--dt-shell-pinEdge),0 1.5px 1px #ffffff9c,
+    0 -1px 2px #000b,inset -.8px -1px 1px #0007,inset 1px 1px 1px #ffffffe0;
+}
+.dt .fastener:after {
+  content:"";
+  position:absolute;
+  inset:var(--dt-shell-fastener-coreInset);
+  background:var(--dt-shell-pinCore);
+  clip-path:polygon(44% 0,65% 0,74% 24%,100% 36%,96% 56%,78% 68%,78% 93%,56% 100%,39% 82%,15% 86%,3% 68%,17% 46%,7% 24%,24% 12%,39% 20%);
+}
+.dt .indent {
+  width:var(--dt-shell-slot-width);
+  height:var(--dt-shell-slot-height);
+  background:linear-gradient(var(--dt-shell-slotShade),#fff1);
+  box-shadow:var(--dt-shell-etch);
+  border-radius:9px;
+}
+.dt .indent.short {width:var(--dt-shell-slot-compactWidth);height:var(--dt-shell-slot-compactHeight)}
+.dt .perforation {
+  width:96px;
+  height:18px;
+  background:radial-gradient(circle,var(--dt-shell-hole) 1px,#161d2880 var(--dt-shell-grille-radius),transparent 1.8px)
+    0 0/var(--dt-shell-grille-pitch) var(--dt-shell-grille-pitch);
+  filter:drop-shadow(0 1px var(--dt-glint));
+}
+.dt .machining {
+  width:var(--dt-shell-dial-field);
+  height:var(--dt-shell-dial-field);
+  border-radius:50%;
+  background:var(--dt-shell-grooves);
+  mask:radial-gradient(circle, transparent calc(var(--dt-shell-dial-innerRadius) - 1px),
+    #0009 var(--dt-shell-dial-innerRadius),#000 var(--dt-shell-dial-fadeRadius),transparent var(--dt-shell-dial-outerRadius));
+  opacity:.85;
+}
+.dt .dial .machining {position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+.dt .bezel {
+  isolation:isolate;
+  position:relative;
+  border-radius:var(--dt-shell-bezel-radii);
+  padding:var(--dt-shell-bezel-paddingTRBL);
+  background:var(--grain) 0 0/var(--dt-tile) var(--dt-tile),var(--dt-shell-bezel);
+  box-shadow:0 0 0 1px #0c212e80,var(--dt-shell-bezelEdge);
+}
+.dt .bezel:before {
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:var(--dt-shell-bezel-glintInset);
+  pointer-events:none;
+  border-radius:10px 9px 20px 10px;
+  box-shadow:inset 0 1px #fff5,inset 0 -1px #fff6;
+  background:var(--dt-shell-bezelLight);
+}
+.dt .display.optical {
+  background:var(--dt-shell-sheen),linear-gradient(#ffffff12,transparent 14%),
+    radial-gradient(#ffffff08 .6px,transparent .9px) 0 0/3px 3px,var(--dt-shell-glass);
+  border:var(--dt-shell-window-border) solid var(--dt-shell-rim);
+  padding:var(--dt-shell-window-paddingYX);
+  border-radius:var(--dt-shell-window-radii);
+  box-shadow:0 0 0 1px #172434cc,var(--dt-shell-glassInset);
+}
+.dt .optical .readout {font-size:var(--dt-shell-window-digits)}
+.dt .optical .meter {height:var(--dt-shell-window-meter)}
+.dt .light-strip {
+  position:absolute;
+  display:flex;
+  flex-direction:column-reverse;
+  top:var(--dt-shell-strip-top);
+  right:var(--dt-shell-strip-right);
+  bottom:var(--dt-shell-strip-bottom);
+  width:var(--dt-shell-strip-width);
+  gap:var(--dt-shell-strip-gap);
+  border-radius:1px;
+  overflow:hidden;
+  background:var(--dt-shell-track);
+  box-shadow:var(--cut);
+}
+.dt .light-strip i {flex:1;background:var(--dt-shell-segmentOff)}
+.dt .light-strip i.lit {background:var(--dt-shell-segmentOn);box-shadow:0 0 var(--dt-shell-strip-glow) var(--dt-shell-glow)}
+.dt .light-strip:before {content:"";flex:1;background:var(--dt-shell-marker)}
+.dt .light-strip:empty {display:none}
+.dt .bezel:has(.light-strip[hidden]) {padding-right:6px}
+.dt .swatches {display:flex;gap:10px;flex-wrap:wrap}
+.dt .key.swatch {
+  --size:var(--dt-shell-tintTarget);
+  --radius:6px;
+  --cap:var(--sample);
+  --shadow:var(--dt-metal-shadow);
+  --print:#101820;
+  --face:linear-gradient(127deg,#fff4,transparent 29%,#ffffff21 51%,#ffffff11 52%,transparent 65%,#0001),
+    linear-gradient(#ffffff54,#ffffff02 31%,#0001);
+  width:44px;
+}
+.dt .swatch>span {font-size:16px;padding:0}
+.dt .swatch[aria-pressed=true] {--cap:var(--sample);--print:var(--sample-ink,#101820);outline:2px solid var(--dt-ink);outline-offset:2px}
+.dt .swatch[aria-pressed=true]:focus-visible {outline:2px solid var(--dt-focus);outline-offset:3px}
+.dt .swatch[aria-pressed=true]>span:before {content:"✓"}
+@media(pointer:coarse) {
+  .dt .key.swatch {--size:var(--dt-touch)}
+  .dt .switch {min-height:var(--dt-touch)}
+}
+@media(forced-colors:active) {
+  .dt :is(.fastener,.indent,.machining,.perforation,.light-strip,.meter),.dt .bezel:before {display:none}
+  .dt :is(.fitted,.bezel,.shell-bank,.shell-rail,.shell-label,.enclosure,.optical,.deck,.plate,.draft,.key>span) {
+    background:Canvas!important;color:CanvasText!important;box-shadow:none
+  }
+  .dt .key.swatch[aria-pressed=true] {outline-color:Highlight}
+  .dt .key {border:1px solid ButtonText}
+  .dt .dial input {opacity:1}
+  .dt .shell-rail,.dt .shell-label {--dt-muted:CanvasText}
+  .dt .key.swatch {width:auto;padding:0 8px}
+  .dt .key.swatch>span {display:none}
+  .dt .key.swatch:after {content:attr(aria-label);font-size:13px}
+  .dt .key.swatch[aria-pressed=true]:after {content:"✓ " attr(aria-label)}
+  .dt .key.swatch[aria-pressed=true]>span:before {content:none}
 }

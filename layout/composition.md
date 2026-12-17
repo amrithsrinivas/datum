@@ -3,6 +3,10 @@
 Start with a sentence. “A person changes ___ using ___ and knows it worked when ___.” Put the first blank on the largest surface, the second within direct reach and the third next to the change. If there are several workflows, identify the active one through selection or navigation. A foreground dialog owns the active command while open.
 
 
+## Place the shell
+
+Mark the work, repeated content, persistent tools and primary adjustment separately. Apply [shell placement](../foundations/shell.md) to each. Put a tint fade or a bank on the tool edge. Fit related instruments together in one shallow bed. Give at most one plate per task a strong tint and a real reading. When there is no instrument, keep the rail and let the rest of the work stay quiet. [Compare the three densities](../reference/index.html#contexts).
+
 ## Pick the work surface
 
 | Main activity | Composition | Where depth earns its place |

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 12 12">
+  <defs>
+    <linearGradient id="alloy" x1="0" y1="0" x2="1" y2=".6">
+      <stop stop-color="#9da4ad"/><stop offset=".24" stop-color="#fefefe"/><stop offset=".5" stop-color="#a0a7af"/>
+      <stop offset=".72" stop-color="#ecf0f4"/><stop offset="1" stop-color="#71777e"/>
+    </linearGradient>
+    <radialGradient id="core"><stop offset=".32" stop-color="#080b11"/><stop offset="1" stop-color="#313a43"/></radialGradient>
+  </defs>
+  <circle cx="6" cy="6.6" r="4.9" fill="#fff" opacity=".6"/>
+  <circle cx="6" cy="6" r="4.9" fill="#171d24"/>
+  <circle cx="6" cy="6" r="4" fill="url(#alloy)"/>
+  <path transform="translate(3.7 3.7) scale(.046)" fill="url(#core)" d="M44 0H65L74 24 100 36 96 56 78 68V93L56 100 39 82 15 86 3 68 17 46 7 24 24 12 39 20Z"/>
+</svg>

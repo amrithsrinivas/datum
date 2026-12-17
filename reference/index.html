@@ -7,20 +7,135 @@
 <link rel="stylesheet" href="catalog.css">
 <body class="dt">
 <script src="appearance.js" data-preference="datum-catalog-theme"></script>
-<header class="plate line">
-  <div class="brand line"><i aria-hidden="true"></i>Datum <small class="mono">2.1</small></div>
+<header class="plate line shell-rail">
+  <div class="brand line"><i aria-hidden="true"></i>Datum <small class="mono">3.0</small></div>
   <div class="subtitle">Component library</div>
   <label class="switch push"><input type="checkbox" id="sound">Sound</label>
   <div class="slot" id="themes" aria-label="Finish" role="group">
     <button class="key metal compact" id="aluminum"><span><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg>Aluminum</span></button>
     <button class="key metal compact" id="steel"><span><svg class="ico" viewBox="0 0 24 24"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"/></svg>Steel</span></button>
   </div>
+  <div class="tint-control line"><span class="mono" id="tintName">Blue</span><div class="swatches" id="tints" role="group" aria-label="Shell tint" aria-describedby="tintName"></div></div>
 </header>
 <div id="shell">
 <nav class="rail deck" aria-label="Library" id="index"></nav>
 <main>
 <div id="chapter" class="line plate"><select class="field" aria-label="Section" id="jump"></select><h1>Control bench</h1><span class="legend muted push" id="serial"></span><a id="source" class="mono" href="../DESIGN.md">Guide ↗</a></div>
-<section id="bench" data-title="Control bench">
+<section id="assembly" data-title="Instrument assembly" data-guide="DESIGN.md" data-group="Overview">
+  <div class="instrument">
+    <div class="draft drawing-board">
+      <div class="drawing-title"><span class="legend">Fig. 01 &nbsp; / &nbsp; LA–40</span><h2>Linear actuator</h2></div>
+      <svg id="elevation" viewBox="0 0 700 410" role="img" aria-label="Linear actuator, side elevation">
+        <defs>
+          <linearGradient id="shaft" x2="0" y2="1">
+            <stop stop-color="#777f8c"/><stop offset=".18" stop-color="#f4f9ff"/><stop offset=".28" stop-color="white"/>
+            <stop offset=".46" stop-color="#a4acb7"/><stop offset=".66" stop-color="#666c76"/><stop offset=".93" stop-color="#d6deeb"/><stop offset="1" stop-color="#636e80"/>
+          </linearGradient>
+          <linearGradient id="housingLight" x2="0" y2="1">
+            <stop stop-color="white" stop-opacity=".8"/><stop offset=".06" stop-color="white" stop-opacity=".15"/>
+            <stop offset=".45" stop-color="white" stop-opacity="0"/><stop offset=".89" stop-opacity=".28"/><stop offset=".94" stop-color="white" stop-opacity=".4"/><stop offset="1" stop-opacity=".2"/>
+          </linearGradient>
+          <linearGradient id="drive" x2="0" y2="1">
+            <stop stop-color="#14171c"/><stop offset=".19" stop-color="#525760"/><stop offset=".33" stop-color="#34363b"/>
+            <stop offset=".74" stop-color="#121519"/><stop offset=".96" stop-color="#34373c"/><stop offset="1" stop-color="#15171c"/>
+          </linearGradient>
+          <linearGradient id="ring" x2="0" y2="1"><stop stop-color="#ff5712"/><stop offset=".2" stop-color="#ff9657"/><stop offset=".52" stop-color="#ff591a"/><stop offset=".88" stop-color="#ad3504"/><stop offset="1" stop-color="#fa6324"/></linearGradient>
+          <pattern id="flutes" width="5" height="7" patternUnits="userSpaceOnUse"><path d="M0 1H5" stroke="#ffffff33"/><path d="M0 6H5" stroke="#0009" stroke-width="2"/></pattern>
+          <pattern id="scale-marks" width="16" height="12" patternUnits="userSpaceOnUse"><path d="M0 0v9M4 0v4M8 0v6M12 0v4" stroke="#eaf2fa" stroke-width="1"/></pattern>
+          <pattern id="draft-mesh" width="100" height="100" patternUnits="userSpaceOnUse">
+            <path d="M20 0v100m20-100v100m20-100v100m20-100v100M0 20h100M0 40h100M0 60h100M0 80h100" stroke="var(--dt-grid)"/>
+            <path d="M0 100V0H100" stroke="var(--dt-major)" stroke-width="2" fill="none"/>
+          </pattern>
+          <g id="bolt"><circle r="6" fill="#232832" stroke="#fff9"/><circle r="4" fill="url(#shaft)"/><path d="M-2-1L0-2.3 2-1V1L0 2.3-2 1Z" fill="#0f1318"/></g>
+          <path id="tick" d="M-5 6L5-6" stroke="currentColor" stroke-width="1.4"/>
+          <g id="capPlate"><rect y="-57" width="23" height="114" rx="5" fill="url(#shaft)" stroke="#20252e"/><use href="#bolt" x="11" y="-41"/><use href="#bolt" x="11" y="41"/></g>
+        </defs>
+        <rect x="-600" y="-500" width="1900" height="1600" fill="url(#draft-mesh)"/>
+        <g id="axisLine" stroke="currentColor" opacity=".63" stroke-dasharray="24 4 3 4"><path d="M10 205H690"/></g>
+        <g transform="translate(32 0)">
+        <g transform="translate(0 205)">
+          <g id="rod">
+            <rect x="183" y="-17" width="256" height="34" fill="url(#shaft)"/>
+            <rect x="183" y="-21" width="38" height="42" rx="3" fill="url(#shaft)"/>
+            <rect x="208" y="-21" width="13" height="42" rx="2" fill="url(#drive)"/>
+            <rect x="206" y="-21" width="6" height="42" rx="1" fill="url(#ring)"/>
+            <circle cx="166" r="22" fill="none" stroke="url(#shaft)" stroke-width="14"/>
+            <circle cx="166" r="14" fill="none" stroke="#262c31" stroke-width="4"/>
+            <circle cx="166" r="11" fill="none" stroke="url(#shaft)" stroke-width="3"/>
+          </g>
+          <rect x="525" y="-49" width="113" height="98" rx="10" fill="url(#drive)" stroke="#22242c"/>
+          <rect x="552" y="-48" width="57" height="96" fill="url(#flutes)"/>
+          <rect x="615" y="-49" width="7" height="98" fill="url(#ring)"/>
+          <rect x="633" y="-40" width="7" height="80" rx="3" fill="url(#shaft)"/>
+          <rect x="640" y="-26" width="6" height="52" rx="2" fill="url(#drive)"/>
+          <rect x="243" y="-33" width="34" height="66" rx="4" fill="url(#drive)"/>
+          <rect x="235" y="-28" width="9" height="56" rx="2" fill="url(#shaft)"/>
+          <rect x="250" y="-35" width="10" height="70" fill="url(#ring)"/>
+          <rect x="260" y="-39" width="7" height="78" rx="2" fill="url(#shaft)"/>
+          <rect id="housingPaint" x="280" y="-51" width="255" height="102" fill="var(--dt-silver)"/>
+          <rect x="280" y="-51" width="255" height="102" fill="url(#housingLight)"/>
+          <path d="M286-34H527M286 34H527" stroke="#fff9" stroke-width="6"/>
+          <path d="M286-35H527M286 33H527" stroke="#2d333a" stroke-width="5"/>
+          <rect x="304" y="-48" width="204" height="10" fill="#252a31"/><rect x="308" y="-48" width="196" height="10" fill="url(#scale-marks)"/>
+          <use href="#capPlate" x="267"/><use href="#capPlate" x="523"/>
+          <use href="#bolt" x="308"/><use href="#bolt" x="504"/>
+          <rect x="332" y="-16" width="146" height="32" rx="2" fill="#20242a" stroke="#ecf2f6"/>
+          <path d="M342 8l6-16h5l-6 16zm8 0 6-16h5l-6 16zm8 0 6-16h5l-6 16z" fill="var(--dt-signal)"/>
+          <text x="375" y="6" fill="#fff" font-size="17" font-weight="650" font-style="italic">LA–40</text>
+          <g fill="#e2e6ec" font-size="7" font-family="DatumMono"><text x="438" y="-1">100 mm</text><text x="438" y="8">24 V</text></g>
+        </g>
+        <g id="dimensions" fill="currentColor" font-family="DatumMono" text-anchor="middle" font-size="15">
+          <path id="witness" stroke="currentColor" stroke-dasharray="4 4" opacity=".75"/>
+          <path id="measureLine" stroke="currentColor"/>
+          <use href="#tick" x="235" y="101"/><use href="#tick" id="rodTick" y="101"/>
+          <text id="measureText" y="88"></text>
+          <path d="M267 273V324M546 273V324" stroke="currentColor" stroke-dasharray="4 4" opacity=".75"/>
+          <path d="M267 316H546" stroke="currentColor"/><use href="#tick" x="267" y="316"/><use href="#tick" x="546" y="316"/>
+          <text x="406" y="341">166 mm</text>
+        </g></g>
+      </svg>
+      <div class="line view-bar"><span class="legend">Side elevation</span><span class="mono push">mm</span></div>
+    </div>
+    <div class="enclosure" id="instrumentParts">
+      <div class="line commands"><button class="key metal" id="home"><span>↺ &nbsp;Reset</span></button><button class="key signal" id="run"><span>▶ &nbsp;Run cycle</span></button></div>
+      <div class="fitted emphasis">
+        <h2>Position<i class="indent"></i><small>01</small><i class="fastener"></i></h2>
+        <div class="bezel">
+          <div class="display optical">
+            <div class="line legend">Stroke<span id="motionMode" class="push">Manual</span></div>
+            <div class="digital"><output for="stroke" aria-live="off" class="readout" id="distance">64.0</output> mm</div>
+            <div class="meter" id="travelMeter" aria-hidden="true"></div>
+          </div>
+          <div class="light-strip" aria-hidden="true"></div>
+        </div>
+        <input class="slider" type="range" value="64" min="0" max="100" id="stroke" aria-label="Stroke in millimetres">
+        <div class="scale mono"><span>0</span><span>50</span><span>100</span></div>
+      </div>
+      <div class="fitted tune">
+        <h2>Velocity<i class="indent short push"></i><small>02</small></h2>
+        <div class="line">
+          <label class="dial"><span class="machining"></span><input type="range" min="5" max="100" step="5" value="40" id="velocity" aria-label="Velocity in millimetres per second"><i></i></label>
+          <i class="fastener push"></i>
+          <div class="rate"><output for="velocity" class="readout" id="speed">40</output> <span class="mono">mm/s</span>
+            <div class="slot"><button class="key compact" id="slower" aria-label="Decrease velocity"><span>−</span></button><button class="key compact" id="faster" aria-label="Increase velocity"><span>+</span></button></div>
+          </div>
+        </div>
+      </div>
+      <div class="fitted">
+        <h2>Housing<small class="push">03</small></h2>
+        <div class="swatches" id="housing" role="group" aria-label="Model housing material"></div>
+        <div class="line material-line"><output class="mono muted" id="housingName">Satin silver</output><i class="indent short push"></i><i class="fastener"></i></div>
+      </div>
+      <div class="fitted viewing">
+        <h2>View options<i class="indent short push"></i><small>04</small></h2>
+        <label class="switch">Dimensions<input type="checkbox" checked id="showDims"></label>
+        <label class="switch">Centerline<input type="checkbox" checked id="showAxis"></label>
+      </div>
+      <div class="fitted vent"><i class="fastener"></i><i class="perforation"></i><i class="indent push"></i><i class="fastener"></i></div>
+    </div>
+  </div>
+</section>
+<section id="bench" data-title="Control bench" data-guide="DESIGN.md">
 <div class="draft drawing">
   <div class="legend">Fig. 01 &nbsp; / &nbsp; Key assembly</div>
   <svg viewBox="0 0 700 238" role="img" aria-label="Exploded view of a Signal key showing face, wall, socket and travel">
@@ -65,7 +180,73 @@
 <div class="panel"><h2>Material finishes</h2><div id="finishes"></div></div>
 <div class="panel"><h2>Interaction states</h2><div id="states"></div></div>
 </section>
-<section id="actions" data-title="Actions">
+<section id="materials" data-title="Material layers" data-guide="PAINT.md">
+  <div class="panel">
+    <h2>Optical window</h2>
+    <div class="optics-study">
+      <div class="draft">
+        <div class="exploded-stack" aria-hidden="true">
+          <div class="fitted emphasis"></div>
+          <div class="bezel"></div>
+          <div class="display optical"></div>
+          <div class="reflection"></div>
+        </div>
+      </div>
+      <div class="layer-list">
+        <div><b>04</b><div>Localized reflection<p>115° diagonal. Keep the type above it.</p></div></div>
+        <div><b>03</b><div>Optical glass<p>1 px rim, dot pitch 3, 4 px inset blur.</p></div></div>
+        <div><b>02</b><div>Colored bezel<p>6 px surround with a 19 px light channel.</p></div></div>
+        <div><b>01</b><div>Fitted shell<p>4 px enclosure inset and 3 px between parts.</p></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="panel"><h2>Hardware <small class="mono muted"> / enlarged details</small></h2>
+    <div class="hardware">
+      <figure><div><i class="fastener"></i></div><figcaption>Fastener · Ø 8</figcaption></figure>
+      <figure><div><i class="indent"></i></div><figcaption>Recess · 42 × 6</figcaption></figure>
+      <figure><div><i class="perforation"></i></div><figcaption>Grille · 6 pitch</figcaption></figure>
+      <figure><div><i class="machining"></i></div><figcaption>Grooves · 3.4 pitch</figcaption></figure>
+    </div>
+  </div>
+  <div class="panel"><h2>Shell finishes</h2><div class="pair-grid" id="pairs" aria-label="Finish and tint samples"></div></div>
+</section>
+<section id="contexts" data-title="Application patterns" data-guide="layout/composition.md">
+  <div class="panel">
+    <h2>Match the depth to the work</h2>
+    <div class="contexts">
+      <div class="enclosure recorder">
+        <div class="fitted emphasis"><h3 class="line">Monitor<i class="indent short push"></i><i class="fastener"></i></h3>
+          <div class="bezel"><div class="display optical">
+            <div class="legend">Output level</div>
+            <div class="digital"><output id="gainValue" for="gain" class="readout" aria-live="off">72</output> %</div>
+            <div class="meter" aria-hidden="true"></div>
+          </div><div class="light-strip" aria-hidden="true"></div></div>
+          <input type="range" class="slider" id="gain" value="72" aria-label="Output level in percent">
+        </div>
+        <div class="fitted"><label class="switch">Mute<input type="checkbox" id="gainMute"></label></div>
+      </div>
+      <div class="paper reading">
+        <div class="line shell-rail"><span class="legend">Field notes</span><div class="shell-bank bank push"><button class="key metal compact" id="smallerType" aria-label="Decrease text size"><span>A−</span></button><button class="key metal compact" id="largerType" aria-label="Increase text size"><span>A+</span></button></div></div>
+        <article><h3>Reading a scale</h3><p>Begin at the zero mark. Follow the longer divisions to the nearest whole unit, then count the short strokes between them.</p><p>Keep the scale in the same plane as the object. A small gap can shift the apparent reading.</p></article>
+      </div>
+      <div class="touch-sample paper" data-density="touch">
+        <div class="line shell-rail"><span class="legend">Checklist</span><output class="mono push" id="taskCount">1 / 3</output></div>
+        <label class="check"><input type="checkbox" checked>Calibrate</label>
+        <label class="check"><input type="checkbox">Measure</label>
+        <label class="check"><input type="checkbox">Record</label>
+        <button class="key metal" id="taskUndo" disabled><span>Undo</span></button>
+      </div>
+    </div>
+  </div>
+  <div class="panel"><h2>Where detail belongs</h2>
+    <dl class="density-notes">
+      <dt>Instrument</dt><dd>Put the reading and its control on a fitted plate. Move the slider and watch both scales follow the output.</dd>
+      <dt>Reading</dt><dd>Confine the tint to the tool strip. Adjust the text size while keeping the paper and the text free of grain.</dd>
+      <dt>Touch</dt><dd>Keep the full row available for touch. Use one physical key for recovery and a flat count for orientation.</dd>
+    </dl>
+  </div>
+</section>
+<section data-group="Components" id="actions" data-title="Actions">
 <div class="panel"><h2>Command bank</h2><div class="line">
 <div class="slot"><button class="key metal icon" aria-label="Decrease" id="less"><span>−</span></button><button class="key metal icon" aria-label="Increase" id="more"><span>+</span></button></div>
 <output id="quantity" class="mono">1 copy</output>
@@ -80,12 +261,12 @@
 <label class="check"><input type="checkbox" checked>Labels</label><label class="check"><input type="checkbox">Guides</label><label class="check"><input type="checkbox" disabled>Hidden layers</label>
 <button class="chip push" aria-pressed="true" id="chip">✓ Vector</button></div></div>
 <div class="panel"><h2>Orientation</h2><div class="line"><label class="check"><input name="page" type="radio" checked>Portrait</label><label class="check"><input name="page" type="radio">Landscape</label></div></div>
-<div class="panel"><h2>Modes and independent settings</h2><div class="line"><div class="slot" id="modes"><button class="key" aria-pressed="true"><span>Move</span></button><button class="key" aria-pressed="false"><span>Scale</span></button></div><label class="switch push"><input type="checkbox" checked>Snap to grid</label></div></div>
+<div class="panel"><h2>Modes and independent settings</h2><div class="line"><div class="slot shell-bank" id="modes"><button class="key" aria-pressed="true"><span>Move</span></button><button class="key" aria-pressed="false"><span>Scale</span></button></div><label class="switch push"><input type="checkbox" checked>Snap to grid</label></div></div>
 </section>
 <section id="adjustment" data-title="Adjustment">
 <div class="panel"><h2>Linked controls</h2>
-<div class="line control"><div class="display stretch"><span class="legend">Level</span><div class="readout"><output id="number">65</output> <small>%</small></div><div class="meter" id="meter"></div></div>
-<label class="dial"><input type="range" min="0" max="100" value="65" aria-label="Tune level"><i></i></label>
+<div class="line control"><div class="bezel stretch"><div class="display optical"><span class="legend">Level</span><div class="readout"><output aria-live="off" id="number">65</output> <small>%</small></div><div class="meter" id="meter" aria-hidden="true"></div></div><div class="light-strip" aria-hidden="true"></div></div>
+<label class="dial"><span class="machining"></span><input type="range" min="0" max="100" value="65" aria-label="Tune level"><i></i></label>
 <div class="stretch"><input class="slider" id="fader" type="range" aria-label="Set level" value="65"><div class="line mono">0<span class="push">100</span></div></div></div>
 <div class="line"><label class="line">Exact level <input class="field" id="exact" type="number" min="0" max="100" value="65">%</label><div class="bank push"><button class="key metal icon" id="subtract" aria-label="Lower level"><span>−</span></button><button class="key metal icon" id="add" aria-label="Raise level"><span>+</span></button></div></div></div>
 <div class="panel"><h2>Interval</h2><div class="line"><label class="stretch">Start<input type="range" class="slider" value="25" id="low"></label><label class="stretch">End<input type="range" class="slider" value="80" id="high"></label><output id="interval" class="mono">25–80</output></div></div>
@@ -96,7 +277,7 @@
 <div class="panel"><label class="stack">Notes<textarea class="field" rows="3">Leave the outside edge unpainted.</textarea></label></div>
 </section>
 <section id="navigation" data-title="Navigation">
-<div class="panel"><h2>Breadcrumb and tools</h2><div class="strip plate"><div class="crumbs"><a href="#bench">Library</a> / Navigation</div><a href="#actions" class="push">Actions ↗</a></div></div>
+<div class="panel"><h2>Breadcrumb and tools</h2><div class="strip shell-rail"><div class="crumbs"><a href="#bench">Library</a> / Navigation</div><a href="#actions" class="push">Actions ↗</a></div></div>
 <div class="panel"><h2>Tabs</h2><div class="tabs" role="tablist" aria-label="Layers" id="tabs"><button role="tab" id="front" aria-selected="true" aria-controls="layer">Front</button><button role="tab" id="back" aria-selected="false" aria-controls="layer" tabindex="-1">Back</button></div><div class="paper panel" id="layer" role="tabpanel" aria-labelledby="front" tabindex="0">Front · Printed markings</div></div>
 <div class="panel"><h2>Pagination</h2><div class="line"><button class="key metal" id="prev" disabled><span>Previous</span></button><output id="page" class="mono">1 / 5</output><button class="key metal" id="next"><span>Next</span></button></div></div>
 </section>
@@ -105,7 +286,7 @@
 <div class="panel"><h2>Tree and inspector</h2><details class="tree paper" open><summary>Assembly</summary><div class="tree" id="parts"></div></details><p id="selected" role="status"></p></div>
 </section>
 <section id="feedback" data-title="Feedback">
-<div class="panel"><h2>Progress</h2><div class="display"><div class="line"><i class="led ok"></i><span class="legend">Files checked</span><span class="push readout"><output id="count">13</output> / 25</span></div><div class="meter" id="bar"></div></div><input type="range" class="slider" min="0" max="25" value="13" aria-label="Files checked" id="progress"></div>
+<div class="panel"><h2>Progress</h2><div class="bezel"><div class="display optical"><div class="line"><i class="led ok"></i><span class="legend">Files checked</span><span class="push readout"><output aria-live="off" id="count">13</output> / 25</span></div><div class="meter" id="bar" aria-hidden="true"></div></div><div class="light-strip" aria-hidden="true"></div></div><input type="range" class="slider" min="0" max="25" value="13" aria-label="Files checked" id="progress"></div>
 <div class="panel"><h2>Notifications</h2><div class="notice"><span class="badge">2</span>Changes saved<span class="push success">✓ Current</span></div><div class="notice alert"><span id="retryLabel" role="status">Sync paused. Local copy retained.</span><button class="key compact push" id="retry"><span>Retry</span></button></div></div>
 </section>
 <section id="overlays" data-title="Overlays">
@@ -131,14 +312,14 @@
 <section id="system-states" data-title="System states">
 <div class="panel"><h2>Workspace transitions</h2><div class="line" id="sim"></div></div><div class="panel" id="sampleState"><div class="empty" id="empty" aria-live="polite"></div></div>
 </section>
-<section id="assets" data-title="Type and assets">
+<section data-group="Resources" data-guide="PAINT.md" id="assets" data-title="Type and assets">
 <div class="panel"><h2>Type scale</h2><div class="type"><div class="readout">48.0 mm</div><b>Output settings</b><div>Inter for words and instructions</div><div class="legend">IBM Plex Mono · Labels and units</div></div></div>
 <div class="panel"><h2>Icon set</h2><div id="icons"></div></div>
-<div class="panel"><h2>Textures</h2><div class="line"><a href="../assets/textures/grain.png">Grain tile ↗</a><a href="../assets/skins/skins.png">Control atlas ↗</a><a href="../atlas.json">Coordinates ↗</a></div></div>
+<div class="panel"><h2>Textures</h2><div class="line"><a href="../assets/textures/grain.png">Grain tile ↗</a><a href="../assets/skins/skins.png">Control atlas ↗</a><a href="../assets/skins/shell.png">Shell atlas ↗</a><a href="../atlas.json">Coordinates ↗</a></div></div>
 </section>
 </main>
 </div>
-<footer class="plate line mono"><i class="led ok"></i><span id="status" role="status">Ready</span><span class="push">Datum &nbsp; / &nbsp; 2.1.0</span></footer>
+<footer class="plate shell-rail line mono"><i class="led ok"></i><span id="status" role="status">Ready</span><span class="push">Datum &nbsp; / &nbsp; 3.0.0</span></footer>
 <dialog class="dialog deck" aria-labelledby="dialogTitle" id="dialog"><h2 id="dialogTitle" class="plate">Apply changes?</h2><p id="description">This affects only the local example.</p><form method="dialog" class="line"><button class="key metal push" value="cancel" autofocus><span>Cancel</span></button><button class="key signal" value="ok"><span id="confirmText">Apply</span></button></form></dialog>
-<script src="datum.js"></script><script src="catalog.js"></script>
+<script src="datum.js"></script><script src="catalog.js"></script><script src="assembly.js"></script>
 </body></html>

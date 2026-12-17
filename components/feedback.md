@@ -4,7 +4,9 @@
 
 Use the **glass, meter, feedback** groups under components in the resolved finish. Values below are logical units at standard density. Apply [density](../layout/density.md), [states](../interaction/states.md), [timing](../foundations/motion.md) and [accessible operation](../foundations/accessibility.md) to every variant.
 
-Use a single inset Glass surface for related live information. Place a stage or unit above a right-aligned 38 / 46 reading and the progress track below. Preserve the reading width through sign and digit changes.
+**[Shell treatment](../foundations/shell.md)** Use the optical variant for the primary instrument. Use a 1 rim, 36 digits at 1.2 line height and an 8 high horizontal meter inside the colored bezel. The dimensions below describe standalone glass. The optional right channel has ten segments above one fixed orange marker. Light the nearest count with halves rounded up. Update the reading, continuous fill and strip from one measurement. With an unknown range omit both scales and show the measured value or named stage. Announce once through the control or status. See the [linked example](../reference/index.html#assembly).
+
+For standalone feedback use a single inset Glass surface for related live information. Place a stage or unit above a right-aligned 38 / 46 reading and the progress track below. Preserve the reading width through sign and digit changes.
 
 | Variant | Construction | Meaning |
 | --- | --- | --- |

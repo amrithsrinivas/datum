@@ -44,6 +44,48 @@
           ]
         }
       ]
+    },
+    "shellGradient": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "angle",
+        "stops"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "linear",
+            "radial",
+            "angular"
+          ]
+        },
+        "angle": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 360
+        },
+        "stops": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "prefixItems": [
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              {
+                "$ref": "#/$defs/hex"
+              }
+            ]
+          }
+        }
+      }
     }
   },
   "type": "object",
@@ -63,7 +105,8 @@
       "required": [
         "colors",
         "size",
-        "palette"
+        "palette",
+        "shellTints"
       ],
       "additionalProperties": false,
       "properties": {
@@ -227,7 +270,13 @@
                 "draft",
                 "grid",
                 "major",
-                "trace"
+                "trace",
+                "shellBase",
+                "shellBed",
+                "shellGroove",
+                "shellInk",
+                "shellSecondary",
+                "shellFocus"
               ],
               "additionalProperties": false,
               "properties": {
@@ -274,6 +323,24 @@
                   "$ref": "#/$defs/hex"
                 },
                 "trace": {
+                  "$ref": "#/$defs/hex"
+                },
+                "shellBase": {
+                  "$ref": "#/$defs/hex"
+                },
+                "shellBed": {
+                  "$ref": "#/$defs/hex"
+                },
+                "shellGroove": {
+                  "$ref": "#/$defs/hex"
+                },
+                "shellInk": {
+                  "$ref": "#/$defs/hex"
+                },
+                "shellSecondary": {
+                  "$ref": "#/$defs/hex"
+                },
+                "shellFocus": {
                   "$ref": "#/$defs/hex"
                 }
               }
@@ -295,7 +362,13 @@
                 "draft",
                 "grid",
                 "major",
-                "trace"
+                "trace",
+                "shellBase",
+                "shellBed",
+                "shellGroove",
+                "shellInk",
+                "shellSecondary",
+                "shellFocus"
               ],
               "additionalProperties": false,
               "properties": {
@@ -343,8 +416,50 @@
                 },
                 "trace": {
                   "$ref": "#/$defs/hex"
+                },
+                "shellBase": {
+                  "$ref": "#/$defs/hex"
+                },
+                "shellBed": {
+                  "$ref": "#/$defs/hex"
+                },
+                "shellGroove": {
+                  "$ref": "#/$defs/hex"
+                },
+                "shellInk": {
+                  "$ref": "#/$defs/hex"
+                },
+                "shellSecondary": {
+                  "$ref": "#/$defs/hex"
+                },
+                "shellFocus": {
+                  "$ref": "#/$defs/hex"
                 }
               }
+            }
+          }
+        },
+        "shellTints": {
+          "type": "object",
+          "required": [
+            "blue",
+            "rose",
+            "graphite",
+            "pearl"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "blue": {
+              "$ref": "#/$defs/hex"
+            },
+            "rose": {
+              "$ref": "#/$defs/hex"
+            },
+            "graphite": {
+              "$ref": "#/$defs/hex"
+            },
+            "pearl": {
+              "$ref": "#/$defs/hex"
             }
           }
         }
@@ -361,7 +476,8 @@
         "ease",
         "travel",
         "soundDefault",
-        "hapticsDefault"
+        "hapticsDefault",
+        "segmentUpdate"
       ],
       "additionalProperties": false,
       "properties": {
@@ -435,6 +551,9 @@
         },
         "hapticsDefault": {
           "type": "boolean"
+        },
+        "segmentUpdate": {
+          "const": 0
         }
       }
     },
@@ -463,7 +582,13 @@
             "draft",
             "grid",
             "major",
-            "trace"
+            "trace",
+            "shellBase",
+            "shellBed",
+            "shellGroove",
+            "shellInk",
+            "shellSecondary",
+            "shellFocus"
           ],
           "additionalProperties": false,
           "properties": {
@@ -510,6 +635,24 @@
               "$ref": "#/$defs/ref"
             },
             "trace": {
+              "$ref": "#/$defs/ref"
+            },
+            "shellBase": {
+              "$ref": "#/$defs/ref"
+            },
+            "shellBed": {
+              "$ref": "#/$defs/ref"
+            },
+            "shellGroove": {
+              "$ref": "#/$defs/ref"
+            },
+            "shellInk": {
+              "$ref": "#/$defs/ref"
+            },
+            "shellSecondary": {
+              "$ref": "#/$defs/ref"
+            },
+            "shellFocus": {
               "$ref": "#/$defs/ref"
             }
           }
@@ -531,7 +674,13 @@
             "draft",
             "grid",
             "major",
-            "trace"
+            "trace",
+            "shellBase",
+            "shellBed",
+            "shellGroove",
+            "shellInk",
+            "shellSecondary",
+            "shellFocus"
           ],
           "additionalProperties": false,
           "properties": {
@@ -578,6 +727,24 @@
               "$ref": "#/$defs/ref"
             },
             "trace": {
+              "$ref": "#/$defs/ref"
+            },
+            "shellBase": {
+              "$ref": "#/$defs/ref"
+            },
+            "shellBed": {
+              "$ref": "#/$defs/ref"
+            },
+            "shellGroove": {
+              "$ref": "#/$defs/ref"
+            },
+            "shellInk": {
+              "$ref": "#/$defs/ref"
+            },
+            "shellSecondary": {
+              "$ref": "#/$defs/ref"
+            },
+            "shellFocus": {
               "$ref": "#/$defs/ref"
             }
           }
@@ -601,7 +768,8 @@
         "fader",
         "dial",
         "planes",
-        "rubber"
+        "rubber",
+        "shell"
       ],
       "additionalProperties": false,
       "properties": {
@@ -1591,6 +1759,208 @@
               }
             }
           }
+        },
+        "shell": {
+          "type": "object",
+          "required": [
+            "mix",
+            "glass",
+            "rim",
+            "marker",
+            "segmentOn",
+            "segmentOff",
+            "track",
+            "glow",
+            "pinEdge",
+            "hole",
+            "slotShade",
+            "relief",
+            "etch",
+            "glassInset",
+            "bezelEdge",
+            "gradients",
+            "bezelAngle",
+            "bezelStops",
+            "railAngle",
+            "railFade"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "mix": {
+              "type": "object",
+              "required": [
+                "panel",
+                "mid",
+                "light",
+                "deep",
+                "deepBase",
+                "labelBase",
+                "steelLabel",
+                "lightBase"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "panel": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "mid": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "light": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "deep": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "deepBase": {
+                  "$ref": "#/$defs/hex"
+                },
+                "labelBase": {
+                  "$ref": "#/$defs/hex"
+                },
+                "steelLabel": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "lightBase": {
+                  "$ref": "#/$defs/hex"
+                }
+              }
+            },
+            "glass": {
+              "$ref": "#/$defs/hex"
+            },
+            "rim": {
+              "$ref": "#/$defs/hex"
+            },
+            "marker": {
+              "$ref": "#/$defs/hex"
+            },
+            "segmentOn": {
+              "$ref": "#/$defs/hex"
+            },
+            "segmentOff": {
+              "$ref": "#/$defs/hex"
+            },
+            "track": {
+              "$ref": "#/$defs/hex"
+            },
+            "glow": {
+              "$ref": "#/$defs/hex"
+            },
+            "pinEdge": {
+              "$ref": "#/$defs/hex"
+            },
+            "hole": {
+              "$ref": "#/$defs/hex"
+            },
+            "slotShade": {
+              "$ref": "#/$defs/hex"
+            },
+            "relief": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/$defs/shadow"
+              }
+            },
+            "etch": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/$defs/shadow"
+              }
+            },
+            "glassInset": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/$defs/shadow"
+              }
+            },
+            "bezelEdge": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/$defs/shadow"
+              }
+            },
+            "gradients": {
+              "type": "object",
+              "required": [
+                "alloy",
+                "pinCore",
+                "sheen",
+                "bezelLight",
+                "wash",
+                "dialLight",
+                "grooves"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "alloy": {
+                  "$ref": "#/$defs/shellGradient"
+                },
+                "pinCore": {
+                  "$ref": "#/$defs/shellGradient"
+                },
+                "sheen": {
+                  "$ref": "#/$defs/shellGradient"
+                },
+                "bezelLight": {
+                  "$ref": "#/$defs/shellGradient"
+                },
+                "wash": {
+                  "$ref": "#/$defs/shellGradient"
+                },
+                "dialLight": {
+                  "$ref": "#/$defs/shellGradient"
+                },
+                "grooves": {
+                  "$ref": "#/$defs/shellGradient"
+                }
+              }
+            },
+            "bezelAngle": {
+              "type": "number",
+              "minimum": 0
+            },
+            "bezelStops": {
+              "type": "array",
+              "minItems": 4,
+              "maxItems": 4,
+              "prefixItems": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "number",
+                  "minimum": 0
+                }
+              ]
+            },
+            "railAngle": {
+              "type": "number",
+              "minimum": 0
+            },
+            "railFade": {
+              "type": "number",
+              "minimum": 0
+            }
+          }
         }
       }
     },
@@ -1619,7 +1989,8 @@
         "channelB",
         "pilot",
         "readout",
-        "selectionWash"
+        "selectionWash",
+        "shell"
       ],
       "additionalProperties": false,
       "properties": {
@@ -1693,6 +2064,30 @@
           "type": "number",
           "minimum": 0,
           "maximum": 1
+        },
+        "shell": {
+          "type": "object",
+          "required": [
+            "blue",
+            "rose",
+            "graphite",
+            "pearl"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "blue": {
+              "$ref": "#/$defs/ref"
+            },
+            "rose": {
+              "$ref": "#/$defs/ref"
+            },
+            "graphite": {
+              "$ref": "#/$defs/ref"
+            },
+            "pearl": {
+              "$ref": "#/$defs/ref"
+            }
+          }
         }
       }
     },
@@ -1720,7 +2115,8 @@
         "organization",
         "content",
         "visualization",
-        "system"
+        "system",
+        "shell"
       ],
       "additionalProperties": false,
       "properties": {
@@ -2858,6 +3254,396 @@
               "minimum": 0
             }
           }
+        },
+        "shell": {
+          "type": "object",
+          "required": [
+            "enclosure",
+            "plate",
+            "bezel",
+            "window",
+            "fastener",
+            "slot",
+            "dial",
+            "grille",
+            "strip",
+            "faderIndex",
+            "tintTarget"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "enclosure": {
+              "type": "object",
+              "required": [
+                "inset",
+                "gap"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "inset": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "gap": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              }
+            },
+            "plate": {
+              "type": "object",
+              "required": [
+                "radius",
+                "paddingYX",
+                "emphasisRadii"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "radius": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "paddingYX": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "prefixItems": [
+                    {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    {
+                      "type": "number",
+                      "minimum": 0
+                    }
+                  ]
+                },
+                "emphasisRadii": {
+                  "type": "array",
+                  "minItems": 4,
+                  "maxItems": 4,
+                  "prefixItems": [
+                    {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    {
+                      "type": "number",
+                      "minimum": 0
+                    }
+                  ]
+                }
+              }
+            },
+            "bezel": {
+              "type": "object",
+              "required": [
+                "radii",
+                "paddingTRBL",
+                "glintInset"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "radii": {
+                  "type": "array",
+                  "minItems": 4,
+                  "maxItems": 4,
+                  "prefixItems": [
+                    {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    {
+                      "type": "number",
+                      "minimum": 0
+                    }
+                  ]
+                },
+                "paddingTRBL": {
+                  "type": "array",
+                  "minItems": 4,
+                  "maxItems": 4,
+                  "prefixItems": [
+                    {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    {
+                      "type": "number",
+                      "minimum": 0
+                    }
+                  ]
+                },
+                "glintInset": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              }
+            },
+            "window": {
+              "type": "object",
+              "required": [
+                "radii",
+                "paddingYX",
+                "border",
+                "digits",
+                "meter"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "radii": {
+                  "type": "array",
+                  "minItems": 4,
+                  "maxItems": 4,
+                  "prefixItems": [
+                    {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    {
+                      "type": "number",
+                      "minimum": 0
+                    }
+                  ]
+                },
+                "paddingYX": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "prefixItems": [
+                    {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    {
+                      "type": "number",
+                      "minimum": 0
+                    }
+                  ]
+                },
+                "border": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "digits": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "meter": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              }
+            },
+            "fastener": {
+              "type": "object",
+              "required": [
+                "diameter",
+                "coreInset",
+                "edge",
+                "clearance",
+                "maxPerPanel"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "diameter": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "coreInset": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "edge": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "clearance": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "maxPerPanel": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              }
+            },
+            "slot": {
+              "type": "object",
+              "required": [
+                "height",
+                "width",
+                "compactHeight",
+                "compactWidth"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "height": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "width": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "compactHeight": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "compactWidth": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              }
+            },
+            "dial": {
+              "type": "object",
+              "required": [
+                "field",
+                "pitch",
+                "innerRadius",
+                "fadeRadius",
+                "outerRadius",
+                "faceInset"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "field": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "pitch": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "innerRadius": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "fadeRadius": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "outerRadius": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "faceInset": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              }
+            },
+            "grille": {
+              "type": "object",
+              "required": [
+                "pitch",
+                "radius",
+                "clearance"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "pitch": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "radius": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "clearance": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              }
+            },
+            "strip": {
+              "type": "object",
+              "required": [
+                "width",
+                "segments",
+                "markers",
+                "gap",
+                "top",
+                "right",
+                "bottom",
+                "glow"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "width": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "segments": {
+                  "const": 10
+                },
+                "markers": {
+                  "const": 1
+                },
+                "gap": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "top": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "right": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "bottom": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "glow": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              }
+            },
+            "faderIndex": {
+              "type": "number",
+              "minimum": 0
+            },
+            "tintTarget": {
+              "type": "number",
+              "minimum": 0
+            }
+          }
         }
       }
     },
@@ -2869,7 +3655,8 @@
         "highContrast",
         "icon",
         "densityUnit",
-        "appearance"
+        "appearance",
+        "shellTint"
       ],
       "additionalProperties": false,
       "properties": {
@@ -3025,6 +3812,51 @@
             },
             "allowSwitching": {
               "type": "boolean",
+              "const": true
+            }
+          }
+        },
+        "shellTint": {
+          "type": "object",
+          "required": [
+            "default",
+            "choices",
+            "persistPreference",
+            "allowSwitching"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "default": {
+              "enum": [
+                "blue",
+                "rose",
+                "graphite",
+                "pearl"
+              ]
+            },
+            "choices": {
+              "type": "array",
+              "minItems": 4,
+              "maxItems": 4,
+              "prefixItems": [
+                {
+                  "const": "blue"
+                },
+                {
+                  "const": "rose"
+                },
+                {
+                  "const": "graphite"
+                },
+                {
+                  "const": "pearl"
+                }
+              ]
+            },
+            "persistPreference": {
+              "const": true
+            },
+            "allowSwitching": {
               "const": true
             }
           }

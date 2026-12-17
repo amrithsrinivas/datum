@@ -9,8 +9,8 @@ The signature interaction is a **closed loop**. When the operator moves a fader,
 | Level | Use | Visual cue |
 | --- | --- | --- |
 | 0 | Words, numbers, media, table rows | Flat content, aligned edges |
-| 1 | Deck, rail, chassis | One broad material with one return seam |
-| 2 | Field, track, socket, glass | Recess and inset shadow |
+| 1 | Deck, rail, chassis | One continuous material, a rail fade or [fitted plates](shell.md) in a shared bed |
+| 2 | Field, track, socket, glass | Recess and inset shadow, localized sheen on optical glass |
 | 3 | Pressable command or switch thumb | Edge glint, wall, contact shadow |
 | 4 | Tunable instrument | Visible grip or ticks and direct manipulation |
 

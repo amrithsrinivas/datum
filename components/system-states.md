@@ -4,6 +4,8 @@
 
 Use the **system** groups under components in the resolved finish. Values below are logical units at standard density. Apply [density](../layout/density.md), [states](../interaction/states.md), [timing](../foundations/motion.md) and [accessible operation](../foundations/accessibility.md) to every variant.
 
+**[Shell treatment](../foundations/shell.md)** When idle, retain the shell only around available commands. Show an explicit pending stage while progress is unknown. Never run an ornamental strip or leave a stale fraction glowing. Show retry and cause on an opaque surface. Reconnect, retry and document reset keep both appearance settings.
+
 Design the state surrounding the normal workflow. Retain the same rails and work bounds while data changes. Use a short heading, one explanatory sentence and a real next step within 360 width and a 12 gap. Never discard user input on a transient error.
 
 | State | Surface and cue | Available action |

@@ -4,6 +4,8 @@
 
 Use the **key** groups under components in the resolved finish. Values below are logical units at standard density. Apply [density](../layout/density.md), [states](../interaction/states.md), [timing](../foundations/motion.md) and [accessible operation](../foundations/accessibility.md) to every variant.
 
+**[Shell treatment](../foundations/shell.md)** Seat related commands in one shallow shell bank when they form a persistent toolbar. Keep the standard socket, material, wall and travel. The bank and its markings stay fixed. Preserve Signal on the next action even when a shell or product swatch changes color. Never apply a fastener or window reflection to a moving key.
+
 Use a key for a discrete verb. Put a shortcut or icon beside the word only if it improves recognition. Bind everyday commands to Bone, precision and navigation to Metal, transport to resin and the active forward step to Signal. Separate destructive actions, name the affected object and provide recovery.
 
 | Variant | Construction | Behavior |

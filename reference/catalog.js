@@ -19,7 +19,7 @@ const sections=all('main section');
 const digits=n=>String(n).padStart(2,'0');
 sections.forEach((s,i)=>{
   s.classList.add('deck');
-  if(i===0||i===1||i===13)$('index').append(node('b','legend muted',i===0?'Overview':i===1?'Components':'Resources'));
+  if(s.dataset.group)$('index').append(node('b','legend muted',s.dataset.group));
   const a=node('a','',s.dataset.title);
   a.prepend(node('span','mono muted',digits(i)));
   a.href='#'+s.id;
@@ -27,20 +27,40 @@ sections.forEach((s,i)=>{
   $('jump').add(new Option(s.dataset.title,s.id));
 });
 function show(){
-  const active=sections.find(s=>s.id===location.hash.slice(1))||$('bench');
+  const active=sections.find(s=>s.id===location.hash.slice(1))||$('assembly');
   sections.forEach(s=>s.hidden=s!==active);
   all('nav a').forEach(a=>a.hash==='#'+active.id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   $('jump').value=active.id;
   document.querySelector('h1').textContent=active.dataset.title;
   $('serial').textContent=digits(sections.indexOf(active))+'  /  '+digits(sections.length-1);
-  $('source').href=active.id==='bench'?'../DESIGN.md':active.id==='assets'?'../PAINT.md':'../components/'+active.id+'.md';
+  $('source').href='../'+(active.dataset.guide || 'components/'+active.id+'.md');
   document.querySelector('main').scrollTop=0;
   status('Ready');
 }
 $('jump').onchange=e=>location.hash=e.target.value;
 window.onhashchange=show;
 show();
+const tintNames = getComputedStyle(document.body).getPropertyValue('--dt-tints').trim().split(' ');
+const titleCase = s => s[0].toUpperCase()+s.slice(1);
+function swatch(label, variable, choose) {
+  const b = key('swatch','',choose);
+  b.setAttribute('aria-label',label);
+  b.title = label;
+  b.style.setProperty('--sample','var(--dt-'+variable+')');
+  return b;
+}
+for(const id of tintNames){
+  const b=swatch(titleCase(id),'tint-'+id,()=>{
+    DatumAppearance.chooseTint(id);
+    syncFinish();
+    status(titleCase(id)+' shell');
+  });
+  b.dataset.choice=id;
+  $('tints').append(b);
+}
 function syncFinish(){
+  $('tintName').textContent=titleCase(DatumAppearance.tint);
+  for(const b of $('tints').children)press(b,b.dataset.choice===DatumAppearance.tint);
   for(const name of ['aluminum','steel'])press($(name),DatumAppearance.current===name);
 }
 syncFinish();
@@ -110,12 +130,12 @@ $('single').onclick=()=>{amount(1);options(false)};
 });
 $('chip').onclick=e=>{let on=e.currentTarget.getAttribute('aria-pressed')!=='true';press($('chip'),on);$('chip').textContent=on?'✓ Vector':'Vector'};
 all('#modes button').forEach(b=>b.onclick=()=>all('#modes button').forEach(other=>press(other,b===other)));
-const dial=document.querySelector('.dial input');
+const dial=document.querySelector('#adjustment .dial input');
 function level(value){
   const v=Math.round(Math.min(100,Math.max(0,value)));
   for(const input of [dial,$('fader'),$('exact'),$('number')])input.value=v;
   dial.dispatchEvent(new Event('sync'));
-  $('meter').style.setProperty('--level',v+'%');
+  Datum.level($('meter').closest('.bezel'),v,100);
   $('subtract').disabled=!v;$('add').disabled=v===100;
 }
 dial.oninput=$('fader').oninput=e=>level(+e.target.value);
@@ -166,7 +186,7 @@ $('sort').onclick=()=>{
   $('sort').parentNode.setAttribute('aria-sort',ascending?'ascending':'descending');
   $('sort').textContent='Width '+(ascending?'↑':'↓');
 };
-$('progress').oninput=()=>{$('count').value=$('progress').value;$('bar').style.setProperty('--level',4*$('progress').value+'%')};
+$('progress').oninput=()=>{$('count').value=$('progress').value;Datum.level($('bar').closest('.bezel'),+$('progress').value,25)};
 $('progress').oninput();
 $('retry').onclick=()=>{$('retryLabel').textContent='Demo sync complete';$('retry').disabled=true};
 function dialog(clear){

@@ -1,8 +1,19 @@
 {
-  "version": "2.1.0",
+  "version": "3.0.0",
   "appearance": {
     "default": "steel",
     "followSystem": false,
+    "persistPreference": true,
+    "allowSwitching": true
+  },
+  "shellTint": {
+    "default": "blue",
+    "choices": [
+      "blue",
+      "rose",
+      "graphite",
+      "pearl"
+    ],
     "persistPreference": true,
     "allowSwitching": true
   },
@@ -54,7 +65,13 @@
           "draft": "#28578b",
           "grid": "#cdeaff18",
           "major": "#cdeaff23",
-          "trace": "#e3f3ff"
+          "trace": "#e3f3ff",
+          "shellBase": "#e0e1df",
+          "shellBed": "#b6babc",
+          "shellGroove": "#91979b",
+          "shellInk": "#202225",
+          "shellSecondary": "#34404a",
+          "shellFocus": "#005bbc"
         },
         "steel": {
           "deck": "#393d42",
@@ -71,8 +88,20 @@
           "draft": "#203f61",
           "grid": "#aed4fb14",
           "major": "#aed4fb20",
-          "trace": "#d9ebff"
+          "trace": "#d9ebff",
+          "shellBase": "#373d43",
+          "shellBed": "#23282e",
+          "shellGroove": "#171c21",
+          "shellInk": "#f6f7f8",
+          "shellSecondary": "#e7edf4",
+          "shellFocus": "#d9ebff"
         }
+      },
+      "shellTints": {
+        "blue": "#64a7ca",
+        "rose": "#e8b4bb",
+        "graphite": "#94a1af",
+        "pearl": "#d8d8d2"
       }
     },
     "motion": {
@@ -94,7 +123,8 @@
       ],
       "travel": 2,
       "soundDefault": false,
-      "hapticsDefault": false
+      "hapticsDefault": false,
+      "segmentUpdate": 0
     },
     "materials": {
       "keys": {
@@ -805,6 +835,298 @@
             "#ffffffaa"
           ]
         ]
+      },
+      "shell": {
+        "mix": {
+          "panel": 0.45,
+          "mid": 0.7,
+          "light": 0.74,
+          "deep": 0.48,
+          "deepBase": "#081b29",
+          "labelBase": "#151b22",
+          "steelLabel": 0.28,
+          "lightBase": "#ffffff"
+        },
+        "glass": "#111820",
+        "rim": "#121920",
+        "marker": "#ff672a",
+        "segmentOn": "#f0ffff",
+        "segmentOff": "#eeffff1a",
+        "track": "#03141d88",
+        "glow": "#faffff88",
+        "pinEdge": "#171d24",
+        "hole": "#090e13",
+        "slotShade": "#00000022",
+        "relief": [
+          [
+            true,
+            0,
+            1,
+            1,
+            "#ffffff47"
+          ],
+          [
+            true,
+            0,
+            -1,
+            1,
+            "#00000022"
+          ],
+          [
+            false,
+            0,
+            1,
+            1,
+            "#00000077"
+          ],
+          [
+            false,
+            0,
+            2,
+            1,
+            "#ffffff22"
+          ]
+        ],
+        "etch": [
+          [
+            true,
+            0,
+            1,
+            1,
+            "#00000055"
+          ],
+          [
+            false,
+            0,
+            1,
+            0,
+            "#ffffff33"
+          ]
+        ],
+        "glassInset": [
+          [
+            true,
+            0,
+            2,
+            4,
+            "#07080b"
+          ],
+          [
+            false,
+            0,
+            1,
+            1,
+            "#ffffff88"
+          ]
+        ],
+        "bezelEdge": [
+          [
+            true,
+            1,
+            1,
+            2,
+            "#ffffffc0"
+          ],
+          [
+            true,
+            -1,
+            -2,
+            2,
+            "#00000044"
+          ],
+          [
+            false,
+            0,
+            1,
+            1,
+            "#ffffff50"
+          ]
+        ],
+        "gradients": {
+          "alloy": {
+            "kind": "angular",
+            "angle": 24,
+            "stops": [
+              [
+                0,
+                "#9da4ad"
+              ],
+              [
+                0.11,
+                "#fefefe"
+              ],
+              [
+                0.21,
+                "#c0c6cb"
+              ],
+              [
+                0.27,
+                "#9da5ad"
+              ],
+              [
+                0.42,
+                "#f9fcff"
+              ],
+              [
+                0.52,
+                "#a0a7af"
+              ],
+              [
+                0.63,
+                "#f6f8fb"
+              ],
+              [
+                0.74,
+                "#acb5c0"
+              ],
+              [
+                0.88,
+                "#ecf0f4"
+              ],
+              [
+                1,
+                "#9da4ad"
+              ]
+            ]
+          },
+          "pinCore": {
+            "kind": "radial",
+            "angle": 0,
+            "stops": [
+              [
+                0.32,
+                "#080b11"
+              ],
+              [
+                1,
+                "#313a43"
+              ]
+            ]
+          },
+          "sheen": {
+            "kind": "linear",
+            "angle": 115,
+            "stops": [
+              [
+                0.05,
+                "#ffffff0b"
+              ],
+              [
+                0.35,
+                "#ffffff14"
+              ],
+              [
+                0.355,
+                "#ffffff07"
+              ],
+              [
+                0.46,
+                "#ffffff00"
+              ]
+            ]
+          },
+          "bezelLight": {
+            "kind": "linear",
+            "angle": 120,
+            "stops": [
+              [
+                0.01,
+                "#ffffff3a"
+              ],
+              [
+                0.2,
+                "#ffffff00"
+              ],
+              [
+                0.51,
+                "#ffffff32"
+              ],
+              [
+                0.53,
+                "#ffffff0e"
+              ],
+              [
+                0.74,
+                "#ffffff00"
+              ],
+              [
+                1,
+                "#ffffff1d"
+              ]
+            ]
+          },
+          "wash": {
+            "kind": "linear",
+            "angle": 116,
+            "stops": [
+              [
+                0.11,
+                "#ffffff10"
+              ],
+              [
+                0.5,
+                "#ffffff00"
+              ],
+              [
+                0.92,
+                "#0000000c"
+              ]
+            ]
+          },
+          "dialLight": {
+            "kind": "linear",
+            "angle": 135,
+            "stops": [
+              [
+                0,
+                "#ffffff57"
+              ],
+              [
+                0.49,
+                "#ffffff00"
+              ],
+              [
+                1,
+                "#00000033"
+              ]
+            ]
+          },
+          "grooves": {
+            "kind": "radial",
+            "angle": 0,
+            "stops": [
+              [
+                0,
+                "#ffffff00"
+              ],
+              [
+                0.4412,
+                "#ffffff00"
+              ],
+              [
+                0.5882,
+                "#040e1d70"
+              ],
+              [
+                0.8824,
+                "#ffffff38"
+              ],
+              [
+                1,
+                "#ffffff00"
+              ]
+            ]
+          }
+        },
+        "bezelAngle": 119,
+        "bezelStops": [
+          0,
+          0.25,
+          0.54,
+          1
+        ],
+        "railAngle": 114,
+        "railFade": 0.31
       }
     },
     "semantic": {
@@ -872,7 +1194,197 @@
         "base": "#16191d",
         "ink": "#f6f7f8"
       },
-      "selectionWash": 0.1
+      "selectionWash": 0.1,
+      "shell": {
+        "blue": {
+          "tint": "#64a7ca",
+          "panel": "#a8c7d6",
+          "labelBase": "#a8c7d6",
+          "ink": "#202225",
+          "secondary": "#34404a",
+          "focus": "#005bbc",
+          "bed": "#b6babc",
+          "groove": "#91979b",
+          "dial": "#345e76",
+          "bezel": {
+            "kind": "linear",
+            "angle": 119,
+            "stops": [
+              [
+                0,
+                "#8cbed8"
+              ],
+              [
+                0.25,
+                "#86b5cd"
+              ],
+              [
+                0.54,
+                "#64a7ca"
+              ],
+              [
+                1,
+                "#345e76"
+              ]
+            ]
+          },
+          "rail": {
+            "kind": "linear",
+            "angle": 114,
+            "stops": [
+              [
+                0,
+                "#a8c7d6"
+              ],
+              [
+                0.31,
+                "#e0e1df"
+              ]
+            ]
+          }
+        },
+        "rose": {
+          "tint": "#e8b4bb",
+          "panel": "#e4cdcf",
+          "labelBase": "#e4cdcf",
+          "ink": "#202225",
+          "secondary": "#34404a",
+          "focus": "#005bbc",
+          "bed": "#b6babc",
+          "groove": "#91979b",
+          "dial": "#74646f",
+          "bezel": {
+            "kind": "linear",
+            "angle": 119,
+            "stops": [
+              [
+                0,
+                "#eec8cd"
+              ],
+              [
+                0.25,
+                "#e2bec3"
+              ],
+              [
+                0.54,
+                "#e8b4bb"
+              ],
+              [
+                1,
+                "#74646f"
+              ]
+            ]
+          },
+          "rail": {
+            "kind": "linear",
+            "angle": 114,
+            "stops": [
+              [
+                0,
+                "#e4cdcf"
+              ],
+              [
+                0.31,
+                "#e0e1df"
+              ]
+            ]
+          }
+        },
+        "graphite": {
+          "tint": "#94a1af",
+          "panel": "#bec4c9",
+          "labelBase": "#bec4c9",
+          "ink": "#202225",
+          "secondary": "#34404a",
+          "focus": "#005bbc",
+          "bed": "#b6babc",
+          "groove": "#91979b",
+          "dial": "#4b5b69",
+          "bezel": {
+            "kind": "linear",
+            "angle": 119,
+            "stops": [
+              [
+                0,
+                "#b0b9c4"
+              ],
+              [
+                0.25,
+                "#a8b1ba"
+              ],
+              [
+                0.54,
+                "#94a1af"
+              ],
+              [
+                1,
+                "#4b5b69"
+              ]
+            ]
+          },
+          "rail": {
+            "kind": "linear",
+            "angle": 114,
+            "stops": [
+              [
+                0,
+                "#bec4c9"
+              ],
+              [
+                0.31,
+                "#e0e1df"
+              ]
+            ]
+          }
+        },
+        "pearl": {
+          "tint": "#d8d8d2",
+          "panel": "#dcddd9",
+          "labelBase": "#dcddd9",
+          "ink": "#202225",
+          "secondary": "#34404a",
+          "focus": "#005bbc",
+          "bed": "#b6babc",
+          "groove": "#91979b",
+          "dial": "#6c767a",
+          "bezel": {
+            "kind": "linear",
+            "angle": 119,
+            "stops": [
+              [
+                0,
+                "#e2e2de"
+              ],
+              [
+                0.25,
+                "#d7d7d3"
+              ],
+              [
+                0.54,
+                "#d8d8d2"
+              ],
+              [
+                1,
+                "#6c767a"
+              ]
+            ]
+          },
+          "rail": {
+            "kind": "linear",
+            "angle": 114,
+            "stops": [
+              [
+                0,
+                "#dcddd9"
+              ],
+              [
+                0.31,
+                "#e0e1df"
+              ]
+            ]
+          }
+        }
+      }
     },
     "components": {
       "units": {
@@ -1191,6 +1703,93 @@
         "emptyWidth": 360,
         "stateGap": 12,
         "placeholderHeight": 12
+      },
+      "shell": {
+        "enclosure": {
+          "inset": 4,
+          "gap": 3
+        },
+        "plate": {
+          "radius": 6,
+          "paddingYX": [
+            11,
+            14
+          ],
+          "emphasisRadii": [
+            8,
+            8,
+            16,
+            8
+          ]
+        },
+        "bezel": {
+          "radii": [
+            11,
+            11,
+            22,
+            11
+          ],
+          "paddingTRBL": [
+            6,
+            19,
+            6,
+            6
+          ],
+          "glintInset": 2
+        },
+        "window": {
+          "radii": [
+            6,
+            6,
+            12,
+            6
+          ],
+          "paddingYX": [
+            8,
+            12
+          ],
+          "border": 1,
+          "digits": 36,
+          "meter": 8
+        },
+        "fastener": {
+          "diameter": 8,
+          "coreInset": 1.7,
+          "edge": 0.9,
+          "clearance": 6,
+          "maxPerPanel": 2
+        },
+        "slot": {
+          "height": 6,
+          "width": 42,
+          "compactHeight": 5,
+          "compactWidth": 24
+        },
+        "dial": {
+          "field": 112,
+          "pitch": 3.4,
+          "innerRadius": 41,
+          "fadeRadius": 50,
+          "outerRadius": 56,
+          "faceInset": 12
+        },
+        "grille": {
+          "pitch": 6,
+          "radius": 1.5,
+          "clearance": 6
+        },
+        "strip": {
+          "width": 6,
+          "segments": 10,
+          "markers": 1,
+          "gap": 1,
+          "top": 10,
+          "right": 6,
+          "bottom": 16,
+          "glow": 5
+        },
+        "faderIndex": 2,
+        "tintTarget": 32
       }
     },
     "environment": {
@@ -1237,7 +1836,18 @@
         "size": 17,
         "stroke": 1.7
       },
-      "densityUnit": "logical px"
+      "densityUnit": "logical px",
+      "shellTint": {
+        "default": "blue",
+        "choices": [
+          "blue",
+          "rose",
+          "graphite",
+          "pearl"
+        ],
+        "persistPreference": true,
+        "allowSwitching": true
+      }
     },
     "theme": {
       "deck": "#d5d6d5",
@@ -1254,7 +1864,13 @@
       "draft": "#28578b",
       "grid": "#cdeaff18",
       "major": "#cdeaff23",
-      "trace": "#e3f3ff"
+      "trace": "#e3f3ff",
+      "shellBase": "#e0e1df",
+      "shellBed": "#b6babc",
+      "shellGroove": "#91979b",
+      "shellInk": "#202225",
+      "shellSecondary": "#34404a",
+      "shellFocus": "#005bbc"
     }
   },
   "steel": {
@@ -1305,7 +1921,13 @@
           "draft": "#28578b",
           "grid": "#cdeaff18",
           "major": "#cdeaff23",
-          "trace": "#e3f3ff"
+          "trace": "#e3f3ff",
+          "shellBase": "#e0e1df",
+          "shellBed": "#b6babc",
+          "shellGroove": "#91979b",
+          "shellInk": "#202225",
+          "shellSecondary": "#34404a",
+          "shellFocus": "#005bbc"
         },
         "steel": {
           "deck": "#393d42",
@@ -1322,8 +1944,20 @@
           "draft": "#203f61",
           "grid": "#aed4fb14",
           "major": "#aed4fb20",
-          "trace": "#d9ebff"
+          "trace": "#d9ebff",
+          "shellBase": "#373d43",
+          "shellBed": "#23282e",
+          "shellGroove": "#171c21",
+          "shellInk": "#f6f7f8",
+          "shellSecondary": "#e7edf4",
+          "shellFocus": "#d9ebff"
         }
+      },
+      "shellTints": {
+        "blue": "#64a7ca",
+        "rose": "#e8b4bb",
+        "graphite": "#94a1af",
+        "pearl": "#d8d8d2"
       }
     },
     "motion": {
@@ -1345,7 +1979,8 @@
       ],
       "travel": 2,
       "soundDefault": false,
-      "hapticsDefault": false
+      "hapticsDefault": false,
+      "segmentUpdate": 0
     },
     "materials": {
       "keys": {
@@ -2056,6 +2691,298 @@
             "#ffffff25"
           ]
         ]
+      },
+      "shell": {
+        "mix": {
+          "panel": 0.45,
+          "mid": 0.7,
+          "light": 0.74,
+          "deep": 0.48,
+          "deepBase": "#081b29",
+          "labelBase": "#151b22",
+          "steelLabel": 0.28,
+          "lightBase": "#ffffff"
+        },
+        "glass": "#111820",
+        "rim": "#121920",
+        "marker": "#ff672a",
+        "segmentOn": "#f0ffff",
+        "segmentOff": "#eeffff1a",
+        "track": "#03141d88",
+        "glow": "#faffff88",
+        "pinEdge": "#171d24",
+        "hole": "#090e13",
+        "slotShade": "#00000022",
+        "relief": [
+          [
+            true,
+            0,
+            1,
+            1,
+            "#ffffff47"
+          ],
+          [
+            true,
+            0,
+            -1,
+            1,
+            "#00000022"
+          ],
+          [
+            false,
+            0,
+            1,
+            1,
+            "#00000077"
+          ],
+          [
+            false,
+            0,
+            2,
+            1,
+            "#ffffff22"
+          ]
+        ],
+        "etch": [
+          [
+            true,
+            0,
+            1,
+            1,
+            "#00000055"
+          ],
+          [
+            false,
+            0,
+            1,
+            0,
+            "#ffffff33"
+          ]
+        ],
+        "glassInset": [
+          [
+            true,
+            0,
+            2,
+            4,
+            "#07080b"
+          ],
+          [
+            false,
+            0,
+            1,
+            1,
+            "#ffffff88"
+          ]
+        ],
+        "bezelEdge": [
+          [
+            true,
+            1,
+            1,
+            2,
+            "#ffffffc0"
+          ],
+          [
+            true,
+            -1,
+            -2,
+            2,
+            "#00000044"
+          ],
+          [
+            false,
+            0,
+            1,
+            1,
+            "#ffffff50"
+          ]
+        ],
+        "gradients": {
+          "alloy": {
+            "kind": "angular",
+            "angle": 24,
+            "stops": [
+              [
+                0,
+                "#9da4ad"
+              ],
+              [
+                0.11,
+                "#fefefe"
+              ],
+              [
+                0.21,
+                "#c0c6cb"
+              ],
+              [
+                0.27,
+                "#9da5ad"
+              ],
+              [
+                0.42,
+                "#f9fcff"
+              ],
+              [
+                0.52,
+                "#a0a7af"
+              ],
+              [
+                0.63,
+                "#f6f8fb"
+              ],
+              [
+                0.74,
+                "#acb5c0"
+              ],
+              [
+                0.88,
+                "#ecf0f4"
+              ],
+              [
+                1,
+                "#9da4ad"
+              ]
+            ]
+          },
+          "pinCore": {
+            "kind": "radial",
+            "angle": 0,
+            "stops": [
+              [
+                0.32,
+                "#080b11"
+              ],
+              [
+                1,
+                "#313a43"
+              ]
+            ]
+          },
+          "sheen": {
+            "kind": "linear",
+            "angle": 115,
+            "stops": [
+              [
+                0.05,
+                "#ffffff0b"
+              ],
+              [
+                0.35,
+                "#ffffff14"
+              ],
+              [
+                0.355,
+                "#ffffff07"
+              ],
+              [
+                0.46,
+                "#ffffff00"
+              ]
+            ]
+          },
+          "bezelLight": {
+            "kind": "linear",
+            "angle": 120,
+            "stops": [
+              [
+                0.01,
+                "#ffffff3a"
+              ],
+              [
+                0.2,
+                "#ffffff00"
+              ],
+              [
+                0.51,
+                "#ffffff32"
+              ],
+              [
+                0.53,
+                "#ffffff0e"
+              ],
+              [
+                0.74,
+                "#ffffff00"
+              ],
+              [
+                1,
+                "#ffffff1d"
+              ]
+            ]
+          },
+          "wash": {
+            "kind": "linear",
+            "angle": 116,
+            "stops": [
+              [
+                0.11,
+                "#ffffff10"
+              ],
+              [
+                0.5,
+                "#ffffff00"
+              ],
+              [
+                0.92,
+                "#0000000c"
+              ]
+            ]
+          },
+          "dialLight": {
+            "kind": "linear",
+            "angle": 135,
+            "stops": [
+              [
+                0,
+                "#ffffff57"
+              ],
+              [
+                0.49,
+                "#ffffff00"
+              ],
+              [
+                1,
+                "#00000033"
+              ]
+            ]
+          },
+          "grooves": {
+            "kind": "radial",
+            "angle": 0,
+            "stops": [
+              [
+                0,
+                "#ffffff00"
+              ],
+              [
+                0.4412,
+                "#ffffff00"
+              ],
+              [
+                0.5882,
+                "#040e1d70"
+              ],
+              [
+                0.8824,
+                "#ffffff38"
+              ],
+              [
+                1,
+                "#ffffff00"
+              ]
+            ]
+          }
+        },
+        "bezelAngle": 119,
+        "bezelStops": [
+          0,
+          0.25,
+          0.54,
+          1
+        ],
+        "railAngle": 114,
+        "railFade": 0.31
       }
     },
     "semantic": {
@@ -2123,7 +3050,197 @@
         "base": "#16191d",
         "ink": "#f6f7f8"
       },
-      "selectionWash": 0.1
+      "selectionWash": 0.1,
+      "shell": {
+        "blue": {
+          "tint": "#64a7ca",
+          "panel": "#4b6d80",
+          "labelBase": "#3c5666",
+          "ink": "#f6f7f8",
+          "secondary": "#e7edf4",
+          "focus": "#d9ebff",
+          "bed": "#23282e",
+          "groove": "#171c21",
+          "dial": "#345e76",
+          "bezel": {
+            "kind": "linear",
+            "angle": 119,
+            "stops": [
+              [
+                0,
+                "#8cbed8"
+              ],
+              [
+                0.25,
+                "#5787a1"
+              ],
+              [
+                0.54,
+                "#64a7ca"
+              ],
+              [
+                1,
+                "#345e76"
+              ]
+            ]
+          },
+          "rail": {
+            "kind": "linear",
+            "angle": 114,
+            "stops": [
+              [
+                0,
+                "#3c5666"
+              ],
+              [
+                0.31,
+                "#454a50"
+              ]
+            ]
+          }
+        },
+        "rose": {
+          "tint": "#e8b4bb",
+          "panel": "#877379",
+          "labelBase": "#675a61",
+          "ink": "#f6f7f8",
+          "secondary": "#e7edf4",
+          "focus": "#d9ebff",
+          "bed": "#23282e",
+          "groove": "#171c21",
+          "dial": "#74646f",
+          "bezel": {
+            "kind": "linear",
+            "angle": 119,
+            "stops": [
+              [
+                0,
+                "#eec8cd"
+              ],
+              [
+                0.25,
+                "#b39097"
+              ],
+              [
+                0.54,
+                "#e8b4bb"
+              ],
+              [
+                1,
+                "#74646f"
+              ]
+            ]
+          },
+          "rail": {
+            "kind": "linear",
+            "angle": 114,
+            "stops": [
+              [
+                0,
+                "#675a61"
+              ],
+              [
+                0.31,
+                "#454a50"
+              ]
+            ]
+          }
+        },
+        "graphite": {
+          "tint": "#94a1af",
+          "panel": "#616a74",
+          "labelBase": "#4c545d",
+          "ink": "#f6f7f8",
+          "secondary": "#e7edf4",
+          "focus": "#d9ebff",
+          "bed": "#23282e",
+          "groove": "#171c21",
+          "dial": "#4b5b69",
+          "bezel": {
+            "kind": "linear",
+            "angle": 119,
+            "stops": [
+              [
+                0,
+                "#b0b9c4"
+              ],
+              [
+                0.25,
+                "#79838e"
+              ],
+              [
+                0.54,
+                "#94a1af"
+              ],
+              [
+                1,
+                "#4b5b69"
+              ]
+            ]
+          },
+          "rail": {
+            "kind": "linear",
+            "angle": 114,
+            "stops": [
+              [
+                0,
+                "#4c545d"
+              ],
+              [
+                0.31,
+                "#454a50"
+              ]
+            ]
+          }
+        },
+        "pearl": {
+          "tint": "#d8d8d2",
+          "panel": "#7f8383",
+          "labelBase": "#616668",
+          "ink": "#f6f7f8",
+          "secondary": "#e7edf4",
+          "focus": "#d9ebff",
+          "bed": "#23282e",
+          "groove": "#171c21",
+          "dial": "#6c767a",
+          "bezel": {
+            "kind": "linear",
+            "angle": 119,
+            "stops": [
+              [
+                0,
+                "#e2e2de"
+              ],
+              [
+                0.25,
+                "#a8aaa7"
+              ],
+              [
+                0.54,
+                "#d8d8d2"
+              ],
+              [
+                1,
+                "#6c767a"
+              ]
+            ]
+          },
+          "rail": {
+            "kind": "linear",
+            "angle": 114,
+            "stops": [
+              [
+                0,
+                "#616668"
+              ],
+              [
+                0.31,
+                "#454a50"
+              ]
+            ]
+          }
+        }
+      }
     },
     "components": {
       "units": {
@@ -2442,6 +3559,93 @@
         "emptyWidth": 360,
         "stateGap": 12,
         "placeholderHeight": 12
+      },
+      "shell": {
+        "enclosure": {
+          "inset": 4,
+          "gap": 3
+        },
+        "plate": {
+          "radius": 6,
+          "paddingYX": [
+            11,
+            14
+          ],
+          "emphasisRadii": [
+            8,
+            8,
+            16,
+            8
+          ]
+        },
+        "bezel": {
+          "radii": [
+            11,
+            11,
+            22,
+            11
+          ],
+          "paddingTRBL": [
+            6,
+            19,
+            6,
+            6
+          ],
+          "glintInset": 2
+        },
+        "window": {
+          "radii": [
+            6,
+            6,
+            12,
+            6
+          ],
+          "paddingYX": [
+            8,
+            12
+          ],
+          "border": 1,
+          "digits": 36,
+          "meter": 8
+        },
+        "fastener": {
+          "diameter": 8,
+          "coreInset": 1.7,
+          "edge": 0.9,
+          "clearance": 6,
+          "maxPerPanel": 2
+        },
+        "slot": {
+          "height": 6,
+          "width": 42,
+          "compactHeight": 5,
+          "compactWidth": 24
+        },
+        "dial": {
+          "field": 112,
+          "pitch": 3.4,
+          "innerRadius": 41,
+          "fadeRadius": 50,
+          "outerRadius": 56,
+          "faceInset": 12
+        },
+        "grille": {
+          "pitch": 6,
+          "radius": 1.5,
+          "clearance": 6
+        },
+        "strip": {
+          "width": 6,
+          "segments": 10,
+          "markers": 1,
+          "gap": 1,
+          "top": 10,
+          "right": 6,
+          "bottom": 16,
+          "glow": 5
+        },
+        "faderIndex": 2,
+        "tintTarget": 32
       }
     },
     "environment": {
@@ -2488,7 +3692,18 @@
         "size": 17,
         "stroke": 1.7
       },
-      "densityUnit": "logical px"
+      "densityUnit": "logical px",
+      "shellTint": {
+        "default": "blue",
+        "choices": [
+          "blue",
+          "rose",
+          "graphite",
+          "pearl"
+        ],
+        "persistPreference": true,
+        "allowSwitching": true
+      }
     },
     "theme": {
       "deck": "#393d42",
@@ -2505,7 +3720,13 @@
       "draft": "#203f61",
       "grid": "#aed4fb14",
       "major": "#aed4fb20",
-      "trace": "#d9ebff"
+      "trace": "#d9ebff",
+      "shellBase": "#373d43",
+      "shellBed": "#23282e",
+      "shellGroove": "#171c21",
+      "shellInk": "#f6f7f8",
+      "shellSecondary": "#e7edf4",
+      "shellFocus": "#d9ebff"
     }
   }
 }

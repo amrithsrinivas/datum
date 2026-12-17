@@ -362,5 +362,297 @@
         "{theme.glint}"
       ]
     ]
+  },
+  "shell": {
+    "mix": {
+      "panel": 0.45,
+      "mid": 0.7,
+      "light": 0.74,
+      "deep": 0.48,
+      "deepBase": "#081b29",
+      "labelBase": "#151b22",
+      "steelLabel": 0.28,
+      "lightBase": "#ffffff"
+    },
+    "glass": "#111820",
+    "rim": "#121920",
+    "marker": "#ff672a",
+    "segmentOn": "#f0ffff",
+    "segmentOff": "#eeffff1a",
+    "track": "#03141d88",
+    "glow": "#faffff88",
+    "pinEdge": "#171d24",
+    "hole": "#090e13",
+    "slotShade": "#00000022",
+    "relief": [
+      [
+        true,
+        0,
+        1,
+        1,
+        "#ffffff47"
+      ],
+      [
+        true,
+        0,
+        -1,
+        1,
+        "#00000022"
+      ],
+      [
+        false,
+        0,
+        1,
+        1,
+        "#00000077"
+      ],
+      [
+        false,
+        0,
+        2,
+        1,
+        "#ffffff22"
+      ]
+    ],
+    "etch": [
+      [
+        true,
+        0,
+        1,
+        1,
+        "#00000055"
+      ],
+      [
+        false,
+        0,
+        1,
+        0,
+        "#ffffff33"
+      ]
+    ],
+    "glassInset": [
+      [
+        true,
+        0,
+        2,
+        4,
+        "#07080b"
+      ],
+      [
+        false,
+        0,
+        1,
+        1,
+        "#ffffff88"
+      ]
+    ],
+    "bezelEdge": [
+      [
+        true,
+        1,
+        1,
+        2,
+        "#ffffffc0"
+      ],
+      [
+        true,
+        -1,
+        -2,
+        2,
+        "#00000044"
+      ],
+      [
+        false,
+        0,
+        1,
+        1,
+        "#ffffff50"
+      ]
+    ],
+    "gradients": {
+      "alloy": {
+        "kind": "angular",
+        "angle": 24,
+        "stops": [
+          [
+            0,
+            "#9da4ad"
+          ],
+          [
+            0.11,
+            "#fefefe"
+          ],
+          [
+            0.21,
+            "#c0c6cb"
+          ],
+          [
+            0.27,
+            "#9da5ad"
+          ],
+          [
+            0.42,
+            "#f9fcff"
+          ],
+          [
+            0.52,
+            "#a0a7af"
+          ],
+          [
+            0.63,
+            "#f6f8fb"
+          ],
+          [
+            0.74,
+            "#acb5c0"
+          ],
+          [
+            0.88,
+            "#ecf0f4"
+          ],
+          [
+            1,
+            "#9da4ad"
+          ]
+        ]
+      },
+      "pinCore": {
+        "kind": "radial",
+        "angle": 0,
+        "stops": [
+          [
+            0.32,
+            "#080b11"
+          ],
+          [
+            1,
+            "#313a43"
+          ]
+        ]
+      },
+      "sheen": {
+        "kind": "linear",
+        "angle": 115,
+        "stops": [
+          [
+            0.05,
+            "#ffffff0b"
+          ],
+          [
+            0.35,
+            "#ffffff14"
+          ],
+          [
+            0.355,
+            "#ffffff07"
+          ],
+          [
+            0.46,
+            "#ffffff00"
+          ]
+        ]
+      },
+      "bezelLight": {
+        "kind": "linear",
+        "angle": 120,
+        "stops": [
+          [
+            0.01,
+            "#ffffff3a"
+          ],
+          [
+            0.2,
+            "#ffffff00"
+          ],
+          [
+            0.51,
+            "#ffffff32"
+          ],
+          [
+            0.53,
+            "#ffffff0e"
+          ],
+          [
+            0.74,
+            "#ffffff00"
+          ],
+          [
+            1,
+            "#ffffff1d"
+          ]
+        ]
+      },
+      "wash": {
+        "kind": "linear",
+        "angle": 116,
+        "stops": [
+          [
+            0.11,
+            "#ffffff10"
+          ],
+          [
+            0.5,
+            "#ffffff00"
+          ],
+          [
+            0.92,
+            "#0000000c"
+          ]
+        ]
+      },
+      "dialLight": {
+        "kind": "linear",
+        "angle": 135,
+        "stops": [
+          [
+            0,
+            "#ffffff57"
+          ],
+          [
+            0.49,
+            "#ffffff00"
+          ],
+          [
+            1,
+            "#00000033"
+          ]
+        ]
+      },
+      "grooves": {
+        "kind": "radial",
+        "angle": 0,
+        "stops": [
+          [
+            0,
+            "#ffffff00"
+          ],
+          [
+            0.4412,
+            "#ffffff00"
+          ],
+          [
+            0.5882,
+            "#040e1d70"
+          ],
+          [
+            0.8824,
+            "#ffffff38"
+          ],
+          [
+            1,
+            "#ffffff00"
+          ]
+        ]
+      }
+    },
+    "bezelAngle": 119,
+    "bezelStops": [
+      0,
+      0.25,
+      0.54,
+      1
+    ],
+    "railAngle": 114,
+    "railFade": 0.31
   }
 }

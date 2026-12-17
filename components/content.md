@@ -4,6 +4,8 @@
 
 Use the **content** groups under components in the resolved finish. Values below are logical units at standard density. Apply [density](../layout/density.md), [states](../interaction/states.md), [timing](../foundations/motion.md) and [accessible operation](../foundations/accessibility.md) to every variant.
 
+**[Shell treatment](../foundations/shell.md)** Let the toolbar or reading controls carry the tint. Leave the document, code, thread, captions, images and embedded surfaces untouched. As the toolbar hides, content can occupy the full frame. Increase text size and confirm no fastener, grain, light strip or reflection appears behind the reflowed text. See the [reading example](../reference/index.html#contexts).
+
 The material system lives around the work. Keep paper flat with 14 / 20 body, 16 between blocks, maximum prose width near 68 characters and a 22–24 / 30 object title. Let long lines reflow. Maintain a single readable left or logical start edge.
 
 | Surface | Composition | Interaction |

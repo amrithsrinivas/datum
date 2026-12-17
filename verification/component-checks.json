@@ -103,5 +103,107 @@
         "focus": "trigger"
       }
     ]
-  ]
+  ],
+  "shell": {
+    "finishes": [
+      "steel",
+      "aluminum"
+    ],
+    "tints": [
+      "blue",
+      "rose",
+      "graphite",
+      "pearl"
+    ],
+    "scales": [
+      1,
+      2
+    ],
+    "lightStrip": [
+      {
+        "value": 0,
+        "max": 100,
+        "lit": 0,
+        "visible": true
+      },
+      {
+        "value": 4,
+        "max": 100,
+        "lit": 0,
+        "visible": true
+      },
+      {
+        "value": 5,
+        "max": 100,
+        "lit": 1,
+        "visible": true
+      },
+      {
+        "value": 64,
+        "max": 100,
+        "lit": 6,
+        "visible": true
+      },
+      {
+        "value": 65,
+        "max": 100,
+        "lit": 7,
+        "visible": true
+      },
+      {
+        "value": 100,
+        "max": 100,
+        "lit": 10,
+        "visible": true
+      },
+      {
+        "value": 110,
+        "max": 100,
+        "lit": 10,
+        "visible": true
+      },
+      {
+        "value": -10,
+        "max": 100,
+        "lit": 0,
+        "visible": true
+      },
+      {
+        "value": 1,
+        "max": 0,
+        "lit": null,
+        "visible": false
+      },
+      {
+        "value": 1,
+        "max": null,
+        "lit": null,
+        "visible": false
+      },
+      {
+        "value": null,
+        "max": 100,
+        "lit": null,
+        "visible": false
+      }
+    ],
+    "geometryTolerance": 1,
+    "referenceMeanError": 6,
+    "scenarios": [
+      "fresh-start",
+      "restore-finish-only",
+      "restore-tint-only",
+      "invalid-finish",
+      "invalid-tint",
+      "no-storage",
+      "write-failure",
+      "switch-mid-edit",
+      "reset-document",
+      "preview-without-saving",
+      "reduced-motion",
+      "forced-colors",
+      "translated-labels",
+      "double-text"
+    ]
+  }
 }

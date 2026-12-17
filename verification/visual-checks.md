@@ -8,6 +8,14 @@
 
 The reference catalog is an engineering fixture. Its explanatory text, navigation and fixed demonstration widths are specific to that viewer.
 
+## Matched shell comparisons
+
+For the eight independent palettes load reference/shell/{finish}-{tint}@{scale}x.png and [shared bounds](../reference/shell/bounds.json). Use the order and scales from [component-checks](component-checks.json). These are logical rectangles relative to the enclosure, independent of the catalog navigation. The full sections in reference/steel and reference/aluminum use Blue. Inspect assembly for the overall grouping, materials for the enlarged construction and contexts for the quiet alternative.
+
+1. Set the same control state, scale and labels. Compare outer plate, bezel, protected label area, glass, channel, fastener, dial, thumb and grip separately where applicable. Match geometry within one logical unit. Keep geometry invariant across palette changes.
+2. Check flat pigments against resolved values before compositing. Inspect relief, highlights and grain separately at native resolution. With text temporarily hidden and layout unchanged, sample the background under the actual glyph bounds. Check the foreground against the least favorable sample. Restore the text, exercise keyboard focus and confirm the figure remains legible.
+3. Compare the same work area before and after a tint change. Crop out tools. Unchanged paper, content, scene and data colors are part of the expected result. Report captures, differences, fallback decisions and untested states by part.
+
 ## Maintainer regression check
 
 The catalog test renders 112-wide keys at the original 960 × 642 sheet positions with display scale 2. The artifact test compares each isolated RGB crop with the approved sheet using rounded device coordinates, no registration adjustment and a mean absolute difference below 6 per 8-bit channel averaged over the socket. The compact sample is 28 high and the other samples are 32 high. Geometry, keyboard behavior and timing remain separate checks. This tolerance belongs to the reference regression test. A new platform still requires evaluation in its own context.

@@ -4,6 +4,8 @@
 
 Use the **field** groups under components in the resolved finish. Values below are logical units at standard density. Apply [density](../layout/density.md), [states](../interaction/states.md), [timing](../foundations/motion.md) and [accessible operation](../foundations/accessibility.md) to every variant.
 
+**[Shell treatment](../foundations/shell.md)** Keep related fields on paper or a neutral plate. One persistent action bank can carry the shell tint. Preserve caret, selection, composing text, validation and focus while changing either appearance setting. Place units on an opaque backing and exclude hardware from editable areas, drop targets and error lines.
+
 Use a quiet inset for freely editable content. Place a persistent 13 label above the input with a 4 gap. Minimum height 32, radius 4, padding 5 × 8, paper fill and a 1 rim. Paint the small inset shadow before text. Strengthen the rim to muted ink when needed. Show the focus outline independently of validation.
 
 | Variant | Anatomy | Behavior |

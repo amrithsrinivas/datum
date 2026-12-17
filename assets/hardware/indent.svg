@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="42" height="7" viewBox="0 0 42 7">
+  <defs><linearGradient id="etch" x2="0" y2="1"><stop stop-opacity=".42"/><stop offset=".3" stop-opacity=".12"/><stop offset="1" stop-color="#fff" stop-opacity=".06"/></linearGradient></defs>
+  <path d="M.5 4Q1 6.5 3 6.5H39Q41 6.5 41.5 4" fill="none" stroke="#fff" opacity=".24"/>
+  <rect width="42" height="6" rx="3" fill="url(#etch)"/>
+</svg>

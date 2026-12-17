@@ -4,6 +4,8 @@
 
 Use the **data** groups under components in the resolved finish. Values below are logical units at standard density. Apply [density](../layout/density.md), [states](../interaction/states.md), [timing](../foundations/motion.md) and [accessible operation](../foundations/accessibility.md) to every variant.
 
+**[Shell treatment](../foundations/shell.md)** Place a tinted bank in a persistent filter or batch strip when useful. Keep column headers, cells, sort indicators and selection on neutral surfaces. Preserve the host’s data colors. Compare rows before and after changing the tint. Row heights, status marks, chart series and selection must stay identical.
+
 Make values easy to compare. Keep paper continuous and use real column alignment. Use 30 rows, 32 plate headings, 8 cell padding and a 1 faint rule. Numeric columns align to the trailing edge in mono with common precision. Keep the unit in the heading when shared.
 
 | Variant | Construction | Behavior |

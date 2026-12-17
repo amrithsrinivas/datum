@@ -33,6 +33,50 @@ def dump(obj):
     return json.dumps(obj, ensure_ascii=False, indent=2, allow_nan=False)+'\n'
 
 
+def mix(a, b, weight):
+    """Interpolate encoded sRGB. Round each output channel half up."""
+    return '#' + bytes(int(x*weight + y*(1-weight) + .5)
+                       for x, y in zip(bytes.fromhex(a[1:]), bytes.fromhex(b[1:]), strict=True)).hex()
+
+
+def resolve_shell(result, mode):
+    theme = result['theme']
+    shell = result['materials']['shell']
+    colors = result['semantic']['shell']
+    policy = result['environment']['shellTint']
+    require(set(colors) == set(result['primitives']['shellTints']) == set(policy['choices']), 'Tint keys')
+    m = shell['mix']
+    for name, recipe in shell['gradients'].items():
+        stops = recipe['stops']
+        require(all(x[0] <= y[0] for x, y in zip(stops, stops[1:])), 'Stop order '+name)
+        require(recipe['kind'] == {'alloy':'angular', 'pinCore':'radial', 'grooves':'radial'}.get(name,'linear'),
+                'Wrong gradient type '+name)
+    offsets = shell['bezelStops']
+    require(0 == offsets[0] < offsets[1] < offsets[2] < offsets[3] == 1, 'Bezel stops')
+    require(all(0 <= v <= 1 for v in m.values() if isinstance(v, (int,float))), 'Mix range')
+    require(0 < shell['railFade'] <= 1 and all(0 <= shell[a] <= 360 for a in ['railAngle','bezelAngle']), 'Rail')
+    require(all(re.fullmatch(r'#[0-9a-fA-F]{6}', v) for v in
+                [*colors.values(),theme['shellBase'],theme['deck'],m['deepBase'],m['lightBase'],m['labelBase']]),
+            'Shell blends require opaque RGB')
+    c = result['components']['shell']
+    require(c['fastener']['maxPerPanel'] <= 2 and c['fastener']['coreInset']*2 < c['fastener']['diameter'], 'Pin size')
+    require(0 < c['dial']['innerRadius'] < c['dial']['fadeRadius'] < c['dial']['outerRadius'] == c['dial']['field']/2, 'Groove mask')
+    for name, tint in colors.items():
+        require(tint == result['primitives']['shellTints'][name], 'Misbound tint '+name)
+        panel = mix(tint,theme['shellBase'],m['panel'])
+        label = mix(m['labelBase'],panel,m['steelLabel']) if mode == 'steel' else panel
+        mid = mix(tint,theme['deck'],m['mid'])
+        light = mix(tint,m['lightBase'],m['light'])
+        deep = mix(tint,m['deepBase'],m['deep'])
+        colors[name] = dict(tint=tint, panel=panel, labelBase=label, ink=theme['shellInk'],
+                            secondary=theme['shellSecondary'], focus=theme['shellFocus'],
+                            bed=theme['shellBed'], groove=theme['shellGroove'], dial=deep,
+                            bezel=dict(kind='linear', angle=shell['bezelAngle'],
+                                       stops=list(map(list, zip(offsets, [light,mid,tint,deep])))),
+                            rail=dict(kind='linear', angle=shell['railAngle'],
+                                      stops=[[0,label],[shell['railFade'],theme['plate']]]))
+
+
 def resolve(source, mode):
     root = {**source, 'theme': source['themes'][mode]}
 
@@ -65,6 +109,7 @@ def resolve(source, mode):
             [*row[:-1], {'$lip':material['lip'], '$topHighlight':'#ffffff%02x' % round(255*material['topHighlight'])}.get(row[-1],row[-1])]
             for row in m['rest']]
     del m['rest']
+    resolve_shell(result, mode)
     return result
 
 
@@ -82,6 +127,12 @@ def css(data):
         return ', '.join('linear-gradient('+str(a)+'deg, '+', '.join(f'{color} {pos*100:g}%' for pos,color in stops)+')' for a,*stops in layers)
     def shadow(rows):
         return ', '.join(('inset ' if inside else '')+f'{x}px {y}px {b}px {color}' for inside,x,y,b,color in rows)
+    def paint(recipe):
+        angle = str(recipe['angle'])+'deg'
+        kind = recipe['kind']
+        start = {'linear':'linear-gradient('+angle, 'angular':'conic-gradient(from '+angle,
+                 'radial':'radial-gradient(circle at center'}[kind]
+        return start+', '+', '.join(f'{color} {pos*100:g}%' for pos,color in recipe['stops'])+')'
     base = data['aluminum']
     m = base['materials']
     default = base['environment']['appearance']['default']
@@ -91,6 +142,29 @@ def css(data):
     common['release-curve'] = 'cubic-bezier('+','.join(map(str,base['motion']['releaseCurve']))+')'
     common['socket'] = m['socket']
     common['tile'] = str(m['grain']['tile'])+'px'
+    tint = base['environment']['shellTint']
+    common['segments'] = base['components']['shell']['strip']['segments']
+    common['default-tint'] = tint['default']
+    common['tints'] = ' '.join(tint['choices'])
+    for name, value in base['primitives']['shellTints'].items():
+        common['tint-'+name] = value
+    for name, v in m['shell'].items():
+        if isinstance(v,str):
+            common['shell-'+name] = v
+        elif name in ('etch','relief','glassInset','bezelEdge'):
+            common['shell-'+name] = shadow(v)
+    for name, g in m['shell']['gradients'].items():
+        if name == 'grooves':
+            pitch = base['components']['shell']['dial']['pitch']
+            common['shell-grooves'] = 'repeating-radial-gradient(circle, '+', '.join(
+                f'{col} {pos*pitch:g}px' for pos,col in g['stops'])+')'
+        else:
+            common['shell-'+name] = paint(g)
+    for name, parts in base['components']['shell'].items():
+        for prop, v in (parts.items() if isinstance(parts,dict) else [('',parts)]):
+            if prop in ('segments','markers','maxPerPanel'): continue
+            common['shell-'+name+('-'+prop if prop else '')] = ' '.join(
+                str(x)+'px' for x in (v if isinstance(v,list) else [v]))
     for name, g in m['gradients'].items():
         common['gradient-'+name] = gradient(g)
     for name, key in m['keys'].items():
@@ -103,10 +177,17 @@ def css(data):
     out = '/* Generated by tools/build.py */\n'+block('.dt',common)
     for name, tree in data.items():
         selector = ('.dt, ' if name==default else '')+f'.dt[data-theme="{name}"]'
-        props = {'role-'+k.replace('.','-'):str(v) for k,v in flatten(tree['semantic']) if isinstance(v,str) and v.startswith('#') and not re.search(r'\.\d',k)}
+        props = {'role-'+k.replace('.','-'):str(v) for k,v in flatten(tree['semantic']) if not k.startswith('shell.') and isinstance(v,str) and v.startswith('#') and not re.search(r'\.\d',k)}
         props.update({k.replace('.','-'):f'{v}px' for k,v in flatten(tree['components']) if k.split('.')[0] in ['data','navigation','organization','visualization','system','feedback','selection','field','overlay','layout'] and isinstance(v,(float,int)) and not re.search('Fraction|primaryPerGroup|shadow',k)})
         scheme = 'dark' if name=='steel' else 'light'
         out += block(selector,{'finish':name, **tree['theme'], **props}).replace(' {\n',f' {{\n  color-scheme: {scheme};\n')
+    for name in (default, *[n for n in data if n != default]):
+        for color in (tint['default'], *[k for k in tint['choices'] if k != tint['default']]):
+            selector = '.dt'+(f'[data-theme="{name}"]' if name != default else '')
+            if color != tint['default']:
+                selector += f'[data-tint="{color}"]'
+            values = data[name]['semantic']['shell'][color]
+            out += block(selector, {'shell-'+k:paint(v) if isinstance(v,dict) else v for k,v in values.items()})
     return out
 
 
@@ -161,16 +242,17 @@ def compile_outputs(source):
     require(left.keys()==right.keys(),'Unequal token paths')
     for k in left:
         writer.writerow([k,*[json.dumps(v) if not isinstance(v,str) else v for v in (left[k],right[k])]])
-    legacy = dict(appearance=source['environment']['appearance'],theme={k:modes[k]['theme'] for k in MODES}, colors=light['primitives']['colors'],
+    legacy = dict(appearance=source['environment']['appearance'],shellTint=source['environment']['shellTint'],
+                  shell={k:modes[k]['semantic']['shell'] for k in MODES},theme={k:modes[k]['theme'] for k in MODES}, colors=light['primitives']['colors'],
                   size=light['primitives']['size'],motion={k:light['motion'][k] for k in ('down','up','change','confirm')})
     surfaces = json.loads(re.sub(r'\{primitives\.(colors\.[a-z]+)\}',r'\1',dump(source['materials'])).replace('"$','"'))
-    for k in ('planes','rubber'):surfaces.pop(k)
+    for k in ('planes','rubber','shell'):surfaces.pop(k)
     comp = json.loads(dump(light["components"]))
     material_names = {key["face"]:name for name,key in light["materials"]["keys"].items()}
     comp['key']['materials'] = {role:material_names[spec['face']] for role,spec in comp['key']['materials'].items()}
-    return {'tokens/resolved.json':dump({'version':VERSION,'appearance':source['environment']['appearance'],**modes}),'tokens/tokens.csv':table.getvalue(),
+    return {'tokens/resolved.json':dump({'version':VERSION,'appearance':source['environment']['appearance'],'shellTint':source['environment']['shellTint'],**modes}),'tokens/tokens.csv':table.getvalue(),
             'tokens.json':dump(legacy),'components.json':dump({'version':VERSION,**comp}),
-            'surfaces.json':dump({'version':VERSION,**surfaces}),'reference/css/tokens.css':css(modes),
+            'surfaces.json':dump({'version':VERSION,**surfaces,'shell':light['materials']['shell']}),'reference/css/tokens.css':css(modes),
             'DATUM-COMPLETE.md':guide()}
 
 
@@ -195,6 +277,16 @@ def check_assets():
                 require(target.is_relative_to(ROOT) and target.exists(),f'{f.name} broken dependency {link}')
     atlas = read('atlas.json')
     require((ROOT/atlas['texture']).exists(),'Missing atlas')
+    checks = read('verification/component-checks.json')['shell']
+    shell = atlas['shell']
+    for asset in [shell['texture'],*shell['vector'].values()]:
+        require((ROOT/asset).is_file() and (ROOT/asset).resolve().is_relative_to(ROOT),asset)
+    for theme in MODES:
+        for scale in checks['scales']:
+            for tint in checks['tints']:
+                require((ROOT/f'reference/shell/{theme}-{tint}@{scale}x.png').is_file(),tint)
+            for section in ('assembly','contexts','materials'):
+                require((ROOT/f'reference/{theme}/{section}@{scale}x.png').is_file(),section)
     for name in read(atlas['icons']['order']):
         require((ROOT/'assets/icons'/f'{name}.svg').is_file(),name)
     for case in read('verification/component-checks.json')['families']:

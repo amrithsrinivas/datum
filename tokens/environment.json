@@ -33,5 +33,16 @@
     "size": 17,
     "stroke": 1.7
   },
-  "densityUnit": "logical px"
+  "densityUnit": "logical px",
+  "shellTint": {
+    "default": "blue",
+    "choices": [
+      "blue",
+      "rose",
+      "graphite",
+      "pearl"
+    ],
+    "persistPreference": true,
+    "allowSwitching": true
+  }
 }

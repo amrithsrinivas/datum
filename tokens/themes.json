@@ -14,7 +14,13 @@
     "draft": "{primitives.palette.aluminum.draft}",
     "grid": "{primitives.palette.aluminum.grid}",
     "major": "{primitives.palette.aluminum.major}",
-    "trace": "{primitives.palette.aluminum.trace}"
+    "trace": "{primitives.palette.aluminum.trace}",
+    "shellBase": "{primitives.palette.aluminum.shellBase}",
+    "shellBed": "{primitives.palette.aluminum.shellBed}",
+    "shellGroove": "{primitives.palette.aluminum.shellGroove}",
+    "shellInk": "{primitives.palette.aluminum.shellInk}",
+    "shellSecondary": "{primitives.palette.aluminum.shellSecondary}",
+    "shellFocus": "{primitives.palette.aluminum.shellFocus}"
   },
   "steel": {
     "deck": "{primitives.palette.steel.deck}",
@@ -31,6 +37,12 @@
     "draft": "{primitives.palette.steel.draft}",
     "grid": "{primitives.palette.steel.grid}",
     "major": "{primitives.palette.steel.major}",
-    "trace": "{primitives.palette.steel.trace}"
+    "trace": "{primitives.palette.steel.trace}",
+    "shellBase": "{primitives.palette.steel.shellBase}",
+    "shellBed": "{primitives.palette.steel.shellBed}",
+    "shellGroove": "{primitives.palette.steel.shellGroove}",
+    "shellInk": "{primitives.palette.steel.shellInk}",
+    "shellSecondary": "{primitives.palette.steel.shellSecondary}",
+    "shellFocus": "{primitives.palette.steel.shellFocus}"
   }
 }

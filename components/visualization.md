@@ -4,6 +4,8 @@
 
 Use the **visualization, draft** groups under components in the resolved finish. Values below are logical units at standard density. Apply [density](../layout/density.md), [states](../interaction/states.md), [timing](../foundations/motion.md) and [accessible operation](../foundations/accessibility.md) to every variant.
 
+**[Shell treatment](../foundations/shell.md)** Keep the tint in view tools and the primary inspector. Draw series, traces, selection and annotations with domain roles. Preserve scale and coordinate transforms across appearance changes. For 3D verify the grid by orbiting the camera. For 2D zoom and pan the drawing and its grid together. Spare inactive space around the visualization can host fittings only within actual control panels.
+
 Use calibrated coordinates for meaningful marks. Reserve trace ink for the drafting plane, theme ink on paper and accessible domain colors for data. Separate measured content from decoration.
 
 | View | Geometry | Behavior |

@@ -62,6 +62,27 @@ window.Datum = (() => {
     input.addEventListener("click", (e) => e.preventDefault());
     input.addEventListener("mousedown", (e) => e.preventDefault());
   }
+  // A single normalized input drives both scales. A missing total clears both.
+  function level(bezel, value, maximum = 1) {
+    const known = Number.isFinite(value) && Number.isFinite(maximum) && maximum > 0;
+    const r = known ? Math.min(1, Math.max(0, value / maximum)) : 0;
+    const meter = bezel.querySelector('.meter');
+    const strip = bezel.querySelector('.light-strip');
+    if (meter) {
+      meter.hidden = !known;
+      meter.style.setProperty('--level', (100 * r) + '%');
+    }
+    if (strip) {
+      strip.hidden = !known;
+      if (!strip.childElementCount) {
+        const count = Number(getComputedStyle(bezel).getPropertyValue('--dt-segments'));
+        for (let i = 0; i < count; i++) strip.append(document.createElement('i'));
+      }
+      const lit = Math.floor(r * strip.childElementCount + 0.5);
+      [...strip.children].forEach((cell, i) => cell.classList.toggle('lit', i < lit));
+    }
+  }
+
   function mount(root) {
     root.querySelectorAll(".dial input").forEach(dial);
     let down;
@@ -92,7 +113,7 @@ window.Datum = (() => {
       window.addEventListener(type, release);
   }
   return {
-    mount,
+    mount, level,
     setSound(val) {
       sound = val;
       if (val) tick(true);

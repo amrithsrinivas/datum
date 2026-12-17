@@ -8,10 +8,19 @@
 
 ## Appearance checks
 
-- Launch with no preference and the device in light mode. Expect Steel before content appears and no preference written.
+- Launch with no preference and the device in light mode. Expect Steel and Blue before content appears and neither preference written.
 - Select Aluminum, close and reopen. Expect Aluminum. Repeat for Steel. Switching the device appearance must leave the selected finish unchanged.
-- Simulate an invalid preference and a denied read. Expect Steel. Deny writes and confirm that switching still works during the session.
+- Simulate each invalid preference and denied read separately. Expect the token default only for the affected field. Test an old Aluminum-only preference and a Rose-only preference. Deny writes and confirm that switching still works during the session.
 - Verify that reset, navigation, exports and temporary preview overrides leave the saved choice untouched.
+- Use the adjacent finish and tint selectors, then relaunch each of the eight combinations. Confirm no initial flash. Switching one preserves the other, the viewport, active edit, selected material and workflow. Names and a check remain available without hue.
+- Test preview and document reset without saving. Verify that an unavailable storage service leaves both controls operable.
+
+## Shell checks
+
+- Compare a matched [instrument crop](../reference/shell/) or the applicable [quiet patterns](../reference/steel/contexts@1x.png) in all eight pairs. Check the 1× and 2× geometry of parts used by the product. Keep layout, key materials, values, focus and status stable. Confirm that a reading surface stays free of grain and shell ornament.
+- Confirm one emphasized group at most per active task and up to two inert fasteners per plate. Check for phantom controls by pointer, keyboard and accessibility tree. Remove hardware before it competes with enlarged or translated text.
+- Where there is a bounded value, exercise the [light strip fixtures](component-checks.json) including 0, 64%, 65%, full, overflow and missing bounds. Check the fixed marker separately. Verify that cancellation, retry and manual takeover update the whole task in the same frame.
+- Measure small text at 4.5∶1 and focus and essential boundaries at 3∶1 or better over the actual painted background. Check the brightest reflection, both ends of a plate and every swatch. In forced colors retain visible names, selection, value, unit, bounds and focus.
 
 ## Acceptance checklist
 
@@ -22,4 +31,4 @@
 
 ## Evidence
 
-Record the version, platform, device scale, viewport, theme, workflow, actions, observed outcome and deviations. Track pass, fail and unverified separately. A missing renderer or assistive device leaves that check unverified. Treat lost work, blocked input, duplicate commits and inaccessible primary actions as release blockers. Compare matched component crops, never unrelated full screens. Inspect remaining differences on the actual device.
+Record the version, platform, device scale, viewport, finish, tint, shell treatment, workflow, actions, observed outcome and deviations. Track pass, fail and unverified separately. A missing renderer or assistive device leaves that check unverified. Treat lost work, blocked input, duplicate commits and inaccessible primary actions as release blockers. Compare matched component crops, never unrelated full screens. Inspect remaining differences on the actual device.

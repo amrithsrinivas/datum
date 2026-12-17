@@ -4,6 +4,8 @@
 
 Use the **dial, fader, switch** groups under components in the resolved finish. Values below are logical units at standard density. Apply [density](../layout/density.md), [states](../interaction/states.md), [timing](../foundations/motion.md) and [accessible operation](../foundations/accessibility.md) to every variant.
 
+**[Shell treatment](../foundations/shell.md)** Fit related adjustments onto neutral plates in a shared enclosure. The main one can share its tinted plate with the active reading. Center the optional 112 stationary groove field behind the dial. Tint only the recessed face. Keep the rim, ticks, shadows and etched center fixed while the pointer moves. Center a 2 wide orange index on the ribbed fader grip. Use an alloy thumb on switches. Check that a palette change during an adjustment preserves value, capture, step and unit.
+
 Use a fader for an absolute interval, a dial for relative tuning and a stepper for a bounded discrete value. Display the live number, scale and units next to the grip. Use [input math](../interaction/physics.md) and the [paint layers](../PAINT.md).
 
 | Variant | Construction | Edge behavior |

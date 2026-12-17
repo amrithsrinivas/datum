@@ -45,7 +45,13 @@
       "draft": "#28578b",
       "grid": "#cdeaff18",
       "major": "#cdeaff23",
-      "trace": "#e3f3ff"
+      "trace": "#e3f3ff",
+      "shellBase": "#e0e1df",
+      "shellBed": "#b6babc",
+      "shellGroove": "#91979b",
+      "shellInk": "#202225",
+      "shellSecondary": "#34404a",
+      "shellFocus": "#005bbc"
     },
     "steel": {
       "deck": "#393d42",
@@ -62,7 +68,19 @@
       "draft": "#203f61",
       "grid": "#aed4fb14",
       "major": "#aed4fb20",
-      "trace": "#d9ebff"
+      "trace": "#d9ebff",
+      "shellBase": "#373d43",
+      "shellBed": "#23282e",
+      "shellGroove": "#171c21",
+      "shellInk": "#f6f7f8",
+      "shellSecondary": "#e7edf4",
+      "shellFocus": "#d9ebff"
     }
+  },
+  "shellTints": {
+    "blue": "#64a7ca",
+    "rose": "#e8b4bb",
+    "graphite": "#94a1af",
+    "pearl": "#d8d8d2"
   }
 }

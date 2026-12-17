@@ -1,6 +1,6 @@
 # Steel and Aluminum
 
-Use semantic roles from [tokens.json](../tokens.json). Both modes share the same material colors, spacing, bevel direction and action hierarchy. Aluminum is neutral with a slightly warm paper surface. Steel uses a restrained cool gray. The darker material retains enough value for a black socket to remain visible.
+Use semantic roles from [resolved.json](../tokens/resolved.json). Both modes share the same material colors, spacing, bevel direction and action hierarchy. Aluminum is neutral with a slightly warm paper surface. Steel uses a restrained cool gray. The darker material retains enough value for a black socket to remain visible.
 
 | Role | Aluminum | Steel | Placement |
 | --- | --- | --- | --- |
@@ -29,5 +29,16 @@ Measured contrast of solid colors, rounded to two decimals, before grain, gradie
 | Trace on draft | 6.56∶1 | 8.88∶1 |
 
 Aim for at least 4.5∶1 for small text and 3∶1 for essential non-text boundaries against adjacent surfaces. Check the final composite. Put an opaque local backing behind annotations that cross bright lines. Keep text off translucent seams. The orange key and its ink measure 5.83∶1. Follow [the shared appearance policy](../tokens/environment.json). First launch uses Steel independently of system light or dark mode. Restore a valid per-user, per-app choice before rendering. Offer both finishes and persist only an explicit choice. Missing, invalid or inaccessible storage falls back to Steel. Keep the session usable if persistence fails.
+
+## Independent shell tint
+
+| Preference | Pigment | Role |
+| --- | --- | --- |
+| Blue | #64A7CA | Default housing tint |
+| Rose | #E8B4BB | Warm housing tint |
+| Graphite | #94A1AF | Cool gray housing tint |
+| Pearl | #D8D8D2 | Neutral light housing tint |
+
+Use the [resolved palette](../tokens/README.md) to shade each pigment for its finish. Pick this setting beside the finish selector and remember it independently. Use shell ink, secondary and focus on the matching label backing. Plain deck roles still apply on neutral plates. Distinguish shell pigments from the similar names of product swatches and key materials. Preserve the latter when changing tint.
 
 Treat color as information. Keep warning, price, syntax and chart scales under product roles. Provide symbols, units or labels alongside hue. Test custom series on both paper colors and against each other in monochrome. Preserve imported images and document colors unless the reader explicitly requests recoloring. Do not recolor embedded web pages.

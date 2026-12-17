@@ -4,6 +4,8 @@
 
 Use the **navigation** groups under components in the resolved finish. Values below are logical units at standard density. Apply [density](../layout/density.md), [states](../interaction/states.md), [timing](../foundations/motion.md) and [accessible operation](../foundations/accessibility.md) to every variant.
 
+**[Shell treatment](../foundations/shell.md)** Use the short rail fade on the persistent tool edge or tint one bank. Keep repeated links, breadcrumbs and tab labels quiet. A tint has no navigation meaning. Indicate the current location with the existing selection treatment and explicit semantics. Verify that long destinations wrap without colliding with hardware or changing the active route.
+
 Separate destinations from commands. Use a flat persistent rail for places, tabs for peers within one context and Metal keys for precision navigation. Keep the active location distinguishable during keyboard focus.
 
 | Variant | Construction | Movement |
